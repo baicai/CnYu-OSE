@@ -41,3 +41,9 @@
 脱敏实测证据（仅样本指纹/序号、计数、耗时、资源；无音频或转录正文）：
 - [Sherpa endpoint + 共同事件](../evidence/common-engine-stream-endpoint-20261225.json) SHA256 dbe9b6686ecff036007a70c0b53bfa917b093335e4529b93a752a9b8dfaf5444。
 - [FunASR refiner-only](../evidence/common-engine-refiner-20261225.json) SHA256 c87545e9dff8a73f09cefd21a3088cb21e703ac894c300457fa83d3ece47590d。
+
+### 原语料自然安静段与端点配置（后续约 01:08）
+
+已安装 SDK 2.0.1 的实际 from_transducer 签名确认 endpoint detection 默认关闭，启用后默认 rule1_min_trailing_silence=2.4s、rule2_min_trailing_silence=1.2s、rule3_min_utterance_length=20s。原四个经 SHA 验证的自然录音按20ms PCM RMS 检视，不输出语音或转录、没有生成/填充静音：按16位RMS<300的仅振幅代理，尾部连续安静段分别540、740、60、80ms，最长内部540、740、480、140ms。不能把低振幅当作VAD确认的静音，当前剪裁长度也不足默认有识别内容时1.2s尾端观察。
+
+本轮完成原TSK100三个真实附件及阶段评论读回后，实际可用RAM降到7.69GiB，低于既定单模型8GiB起始门槛。不启动端点阈值试验，不降资源保护，不添加静音或偷偷改变生产端点设置。下次资源允许，可在同一自然录音后做受控SDK rule2较短阈值评估（只研究观察；真实自动端点需另有自然停顿及误切分验证），当前仍是自动端点未验，显式finish保留。
