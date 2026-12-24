@@ -1,6 +1,6 @@
 """Research harness; use pre-existing verified D-drive public WAVs only.
 
-Usage: python -B source/engine/verify_local_engine.py samples_root native_root output.json [stream|refiner|dual]
+Usage: python -B source/engine/verify_local_engine.py samples_root native_root output.json [stream|stream-endpoint|refiner|dual]
 Default stream only. Dual explicitly requires additional RAM headroom.
 No audio/transcript/identifier content written to result. Existing adapters unchanged.
 """
@@ -40,8 +40,8 @@ def edit(a,b):
     return d[-1]
 
 class Stream:
-    def __init__(self,model,temp):
-        self.model=require_d(model);self.temp=require_d(temp);self.p=None;self.q=queue.Queue()
+    def __init__(self,model,temp,observe_endpoint=False):
+        self.model=require_d(model);self.temp=require_d(temp);self.p=None;self.q=queue.Queue();self.observe_endpoint=observe_endpoint;self.endpoint_chunks=[];self.endpoint_finish=False;self.chunks=0
         manifest=json.loads((model/"official-manifest.json").read_text(encoding="utf-8-sig"))
         assert len(manifest)==4
         for x in manifest:
@@ -56,7 +56,7 @@ class Stream:
                    TEMP=str(temp),TMP=str(temp),HF_HUB_OFFLINE="1",TRANSFORMERS_OFFLINE="1",
                    OMP_NUM_THREADS="2",OPENBLAS_NUM_THREADS="2",MKL_NUM_THREADS="2")
         t=time.perf_counter()
-        self.p=subprocess.Popen([str(base/"runtime"/"python.exe"),"-B",str(BENCH/"zipformer-stream-worker.py"),str(model)],
+        self.p=subprocess.Popen([str(base/"runtime"/"python.exe"),"-B",str(BENCH/"zipformer-stream-worker.py"),str(model)]+(["observe-endpoint"] if observe_endpoint else []),
              cwd=temp,env=env,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,text=True,
              encoding="utf-8",bufsize=1,creationflags=subprocess.CREATE_NO_WINDOW|subprocess.BELOW_NORMAL_PRIORITY_CLASS)
         def read():
@@ -76,8 +76,17 @@ class Stream:
         return response
     def request(self,payload):
         self.p.stdin.write(json.dumps(payload)+"\n");self.p.stdin.flush()
-        return self.read(30)["text"]
-    def start(self):assert self.request({"action":"start"})==""
+        response=self.read(30)
+        if self.observe_endpoint:
+            assert isinstance(response.get("endpoint"),bool)
+            if payload["action"]=="chunk":
+                self.chunks+=1
+                if response["endpoint"]:self.endpoint_chunks.append(self.chunks)
+            elif payload["action"]=="finish":self.endpoint_finish=response["endpoint"]
+        return response["text"]
+    def start(self):
+        self.chunks=0;self.endpoint_chunks=[];self.endpoint_finish=False
+        assert self.request({"action":"start"})==""
     def chunk(self,pcm):return self.request({"action":"chunk","pcm":base64.b64encode(pcm).decode("ascii")})
     def finish(self):return self.request({"action":"finish"})
     def close(self):
@@ -93,7 +102,7 @@ class Stream:
 
 def main(samples_root,native_root,out,mode="stream"):
     samples_root=require_d(samples_root);native_root=require_d(native_root);out=require_d(out)
-    if mode not in ("stream","refiner","dual"):raise ValueError("invalid research profile")
+    if mode not in ("stream","stream-endpoint","refiner","dual"):raise ValueError("invalid research profile")
     floor=9 if mode=="dual" else 8
     first_ram=memory_floor(floor);time.sleep(5);memory_floor(floor)
     if not out.parent.is_dir() or not out.is_relative_to((ROOT/"data"/"workspace").resolve()):raise ValueError("choose an existing dedicated D workspace directory")
@@ -108,8 +117,8 @@ def main(samples_root,native_root,out,mode="stream"):
         if mode in ("refiner","dual"):
             native=resident.Session(native_root);native_cold,initial=native.start()
             memory_floor(8 if mode=="dual" else 6)
-        if mode in ("stream","dual"):
-            stream=Stream(samples_root/"zipformer-98590b7",out.parent);stream_cold=stream.cold
+        if mode in ("stream","stream-endpoint","dual"):
+            stream=Stream(samples_root/"zipformer-98590b7",out.parent,mode=="stream-endpoint");stream_cold=stream.cold
             memory_floor(6)
         for i,x in enumerate(items):
             memory_floor(6)
@@ -157,6 +166,8 @@ def main(samples_root,native_root,out,mode="stream"):
                 assert xs[-1].source=="stream" and not any(e.phase=="draft" for e in xs)
                 draft=xs[-1].text
             final=xs[-1].text;units=normalize(ref,mixed)
+            if mode=="stream-endpoint":
+                stats.update(endpoint_observed_in_chunks=len(stream.endpoint_chunks),endpoint_first_chunk=stream.endpoint_chunks[0] if stream.endpoint_chunks else None,endpoint_after_input_finished=stream.endpoint_finish,endpoint_policy="observe_only_sdk_defaults_no_reset")
             partials=[(t,e) for t,e in events if e.phase=="partial"]
             last=normalize(draft,mixed)
             stable=next((t for j,(t,e) in enumerate(partials) if normalize(e.text,mixed) and
@@ -172,13 +183,13 @@ def main(samples_root,native_root,out,mode="stream"):
               "units":len(units),"stream_edits":edit(units,normalize(draft,mixed)),"refiner_edits":edit(units,normalize(final,mixed)) if mode=="dual" else None,
               "raw_text_changed":draft!=final,"scored_units_changed":normalize(draft,mixed)!=normalize(final,mixed),
               "terminal_count":1,**stats})
-        if mode in ("stream","dual"):
+        if mode in ("stream","stream-endpoint","dual"):
             # Actual empty-input control, distinct from natural no-speech audio.
             empty=SpeechSession("empty",stream);assert empty.start()==[]
             assert empty.finish()[0].phase=="error" and stream.p is None
             faults["empty_input_no_commit"]=True
             # Actual cancellation after one verified existing PCM frame. No model/refiner request.
-            memory_floor(6);stream=Stream(samples_root/"zipformer-98590b7",out.parent)
+            memory_floor(6);stream=Stream(samples_root/"zipformer-98590b7",out.parent,mode=="stream-endpoint")
             first=base64.b64decode(items[0]["wavBase64"])
             with wave.open(io.BytesIO(first),"rb") as w:pcm=w.readframes(w.getnframes())
             cancel=SpeechSession("cancel",stream,lambda *a: (_ for _ in ()).throw(AssertionError("refiner called")))
@@ -186,7 +197,7 @@ def main(samples_root,native_root,out,mode="stream"):
             faults["cancel_worker_stopped_no_commit"]=True
         if mode=="dual":
             # Deliberately small deadline on original adapter; retire the timed-out worker.
-            memory_floor(6);stream=Stream(samples_root/"zipformer-98590b7",out.parent)
+            memory_floor(6);stream=Stream(samples_root/"zipformer-98590b7",out.parent,mode=="stream-endpoint")
             def timeout(rid,received):
                 assert received==pcm
                 try:native.request({"requestId":rid,"wavBase64":items[0]["wavBase64"]},deadline=.001)

@@ -28,3 +28,16 @@
 - 精确 next: 实证单模型统一事件、再决定是否能安全复用成熟双遍，随后单独端点/热词 A/B；不新增未经测试的模型或使用私人音频。
 
 无产品代码写入、无微信调用、无外部模型请求、无新音频/权重文件。原工程保持独立。参见 [微信启发](ASR-P0-WeChat-reference-20261225.md) 与 [应用引擎规划](../APPLICATION_ENGINE_PLAN.md)。
+
+## 2026-12-25 01:00 CST：首次真实统一事件试验
+
+实际资源恢复：运行前约10.7GiB可用RAM，CPU约9%，D盘约260GiB空余；各运行前按原隔离脚本两次门槛（间隔5秒）实际通过，运行时最低6GiB保护不变，**两个模型分别启动、串行退出**，没有同时占用资源、没有新下载、没有录音/真实设备操作。
+
+- 真实 Sherpa-ONNX 2.0.1 Zipformer stream-endpoint，固定之前每组首两条（普通话2、真实中英混语2），按源PCM 16k mono 20ms进行实际时间流播。SDK enable_endpoint_detection 和 is_endpoint 原功能直接调用，不重新开发端点模型；只观察SDK决策、不自动reset或截断，不决定最终提交。4条每次仅一条final、partial均不可提交；空输入无提交、取消结束worker两个真实控制通过。SDK默认规则在四条裁剪语料中逐块及input_finished后均没有报告endpoint；这不是自然静音/真实自动端点验收通过，保用户显式finish。
+- 真实冷启动 ready 5870.56ms；首稳定文本分别1079.04、1080.95、440.34、439.08ms（均非300ms内）；按计划音频末尾到显式final分别1.13、1.28、20.51、1.12ms，不等同真实物理按键松键。普通话27参考字符0错误（0/27），混语30参考单位8错误（8/30，26.67%）；不是新增独立模型准确率样本，只是旧固定素材的统一应用接口实证。
+- 退出Zipformer后，独立原生 FunASR-ONNX resident refiner-only 相同四文件、相同参考分母，4/4真实回执。冷ready5273.77ms，暖IPC 39.96–67.10ms，峰值工作集224,514,048B/commit229,724,160B；普通话0/27，混语4/30（13.33%）：其中一条从6/17降2/17，另一条仍2/13。说明整句候选的同分母净机会；并未实际联动成一次双模型session，不能说真实二遍校正或其端到端总时延已验，也不保证每句更准。两个模型均已退出，相关研究worker计数0，最终可用RAM约10.76GiB。
+- 复现：原脚本参数增加 stream-endpoint（模式明确，旧 stream 的默认SDK配置不变）；用同一现有已核模型及样本路径、D workspace。机器有余量才实际验证共同dual事件串行后处理和真实endpoint自然静音/热词，应优先复用SDK的官方2pass/VAD/端点组件而非自造算法；当前不靠合成静音掩盖裁剪语料局限、不更换默认、不动Octop/AITalk/DSH。
+
+脱敏实测证据（仅样本指纹/序号、计数、耗时、资源；无音频或转录正文）：
+- [Sherpa endpoint + 共同事件](../evidence/common-engine-stream-endpoint-20261225.json) SHA256 dbe9b6686ecff036007a70c0b53bfa917b093335e4529b93a752a9b8dfaf5444。
+- [FunASR refiner-only](../evidence/common-engine-refiner-20261225.json) SHA256 c87545e9dff8a73f09cefd21a3088cb21e703ac894c300457fa83d3ece47590d。
