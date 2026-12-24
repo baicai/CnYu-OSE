@@ -47,3 +47,6 @@ Neal 确认的最新目标：不是集成微信，也不是自行从零训练 AS
 
 ### 首稳定结构约束、目标说话人路线（只读实证）
 原官方Zipformer图T39/推进32、Sherpa2.0.1同tag解码门槛印证约400ms首次特征窗，不把20ms输送块当模型解码块或篡改权重；首稳定300ms如需达到须评估官方支持小窗口权重及同分母准确性，未做重复配置试跑。候选目标提取VoxLock（现安装SDK配置存在、无候选权重、3s显式参考门禁），普通增强/diarization/声纹分开；已预选原AISHELL4合法自然重叠0.716s及独立参考标注，尚无对应PCM下载。下一轮先实际合法小样本与成熟已核权重，不将SDK接口、匿名标注准备当分离效果或硬件验收。[证据](reports/ASR-P0-Streaming-window-speaker-target-20261225.md)。
+
+### 160ms streaming release and target-speaker compatibility
+Official X-ASR bilingual 160ms INT8 (134,370,008 bytes no punctuation) is the next bounded same-clip experiment, not an established 300ms result. Installed 2.0.1 supports the X-ASR API but exact model execution awaits verification. VoxLock must use the official 1.1.1 compatible 79,084,924-byte pair, not 1.2; natural overlap acquisition remains blocked by 20MB evidence bounds. No download or default change. [Report](reports/ASR-P0-160ms-streaming-and-speaker-release-20261225.md).
