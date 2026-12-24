@@ -16,10 +16,21 @@ class Event:
     source: str
     text: str = ""
     replaces: int | None = None
+    observation: "VoiceObservation | None" = None
 
     @property
     def committable(self):
         return self.phase == "final" and bool(self.text)
+
+
+@dataclass(frozen=True)
+class VoiceObservation:
+    """Sample-clock metadata only. No text or speech recognition decisions."""
+    phase: str
+    at_sample: int
+    start_sample: int | None = None
+    end_sample: int | None = None
+    active: bool | None = None
 
 
 def checked_text(value):
@@ -35,22 +46,26 @@ class SpeechSession:
     """Adapter: start(), chunk(pcm), finish(), close(); optional refiner(id, PCM).
 
     Stream-only is default. No silent fallback, command execution, model loading,
-    microphone or network. Only final is committable. When publish is supplied,
+    microphone or network. Optional VAD is an explicitly selected side channel.
+    It never resets the stream or substitutes recognition text. Failure is terminal.
+    Only final is committable. When publish is supplied,
     the draft is delivered to it once, before refinement; only terminal events
     are returned. The caller must stop timed-out/cancelled adapters.
     """
-    def __init__(self, request_id, stream, refiner=None):
+    def __init__(self, request_id, stream, refiner=None, *, vad=None):
         if not isinstance(request_id, str) or not REQUEST_ID.fullmatch(request_id):
             raise ValueError("invalid request ID")
         self.request_id, self.stream, self.refiner = request_id, stream, refiner
+        self.vad = vad
+        self.vad_at = self.vad_end = 0
         self.state, self.seq, self.size = "new", 0, 0
         self.last, self.last_seq = "", None
         self.buffer = bytearray() if refiner is not None else None
         self.lock = threading.RLock()
 
-    def _event(self, phase, source, text="", replaces=None):
+    def _event(self, phase, source, text="", replaces=None, observation=None):
         self.seq += 1
-        return Event(self.request_id, self.seq, phase, source, text, replaces)
+        return Event(self.request_id, self.seq, phase, source, text, replaces, observation)
 
     def _terminal(self, phase, source, text="", replaces=None):
         # Called under the session lock. No late competing terminal is emitted.
@@ -61,7 +76,37 @@ class SpeechSession:
             self.buffer.clear()
         return [self._event(phase, source, text, replaces)]
 
+    def _observe(self, observations):
+        observations = tuple(observations)
+        if len(observations) > 128:
+            raise ValueError("too many VAD events")
+        at, end = self.vad_at, self.vad_end
+        for item in observations:
+            if not isinstance(item, VoiceObservation) or type(item.at_sample) is not int or not at <= item.at_sample <= self.size // 2:
+                raise ValueError("invalid VAD clock")
+            at = item.at_sample
+            if item.phase == "activity":
+                if type(item.active) is not bool or item.start_sample is not None or item.end_sample is not None:
+                    raise ValueError("invalid VAD activity")
+            elif item.phase == "segment":
+                if type(item.start_sample) is not int or type(item.end_sample) is not int or item.active is not None or not end <= item.start_sample < item.end_sample <= at:
+                    raise ValueError("invalid VAD span")
+                end = item.end_sample
+            else:
+                raise ValueError("invalid VAD phase")
+        self.vad_at, self.vad_end = at, end
+        return [self._event(item.phase, "vad", observation=item) for item in observations]
+
+    def _close_vad(self):
+        if self.vad is not None:
+            vad, self.vad = self.vad, None
+            vad.close()
+
     def _failure(self):
+        try:
+            self._close_vad()
+        except Exception:
+            pass
         try:
             self.stream.close()
         except Exception:
@@ -75,6 +120,8 @@ class SpeechSession:
                 raise RuntimeError("session already started")
             try:
                 self.stream.start()
+                if self.vad is not None:
+                    self.vad.start()
             except Exception:
                 return self._failure()
             self.state = "active"
@@ -93,13 +140,14 @@ class SpeechSession:
                 self.buffer.extend(pcm)
             try:
                 text = checked_text(self.stream.chunk(pcm))
+                observed = self._observe(self.vad.chunk(pcm)) if self.vad is not None else []
             except Exception:
                 return self._failure()
             if not text or text == self.last:
-                return []
+                return observed
             e = self._event("partial", "stream", text, self.last_seq)
             self.last, self.last_seq = text, e.sequence
-            return [e]
+            return observed + [e]
 
     def finish(self, publish=None):
         with self.lock:
@@ -109,36 +157,57 @@ class SpeechSession:
                 return self._failure()
             self.state = "finishing"
             pcm = bytes(self.buffer) if self.buffer is not None else None
-        prefix = []
+            prefix = []
+            try:
+                if self.vad is not None:
+                    prefix = self._observe(self.vad.finish())
+                    self._close_vad()
+                    if publish is not None:
+                        pending, prefix = prefix, []
+                        for event in pending:
+                            if self.state != "finishing":
+                                return []
+                            publish(event)
+                        if self.state != "finishing":
+                            return []
+            except Exception:
+                return prefix + self._failure()
         try:
             draft = checked_text(self.stream.finish())
             with self.lock:
                 if self.state != "finishing":
                     return []
                 if not draft:
-                    return self._failure()
+                    return prefix + self._failure()
                 if self.refiner is None:
-                    return self._terminal("final", "stream", draft, self.last_seq)
+                    return prefix + self._terminal("final", "stream", draft, self.last_seq)
                 e = self._event("draft", "stream", draft, self.last_seq)
                 if publish is None:
-                    prefix = [e]
+                    prefix.append(e)
                 else:
                     publish(e)
             final = checked_text(self.refiner(self.request_id, pcm))
             with self.lock:
                 if self.state != "finishing":
-                    return prefix
+                    return []
                 if not final:
                     return prefix + self._failure()
                 return prefix + self._terminal("final", "refiner", final, e.sequence)
         except Exception:
-            return prefix + self._failure()
+            with self.lock:
+                if self.state != "finishing":
+                    return []
+                return prefix + self._failure()
 
     def cancel(self):
         with self.lock:
             if self.state not in ("new", "active", "finishing"):
                 raise RuntimeError("inactive session")
             event = self._terminal("cancelled", "engine")
+            try:
+                self._close_vad()
+            except Exception:
+                pass
         try:
             self.stream.close()
         except Exception:

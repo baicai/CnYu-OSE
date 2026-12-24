@@ -65,3 +65,8 @@
 - 决策：优先复用成熟Silero做实时语音段/停顿提示和后续整句校正输入边界候选；阈值保持SDK默认研究配置，不改原产品，最终提交仍由显式finish及原文字session完成。下一阶段需要自然多段长语料与真实带背景/多人/口音及人工边界标注，再做误切与端点延迟业务验收；不重复尝试0.5秒ASR自动提交，不将此内部研究当UI或实际硬件验收。
 - 复现 source/engine/verify_natural_vad.py，原D盘规范下用现有只读SDK和既有公开样本根，独立D输出目录。实测[脱敏结果](../evidence/natural-vad-silero-v5-20261225.json) canonical LF SHA256 ae473f27d4c714fb7bb7d07560b8fcafd4fab779195c8f13d6fa68a78fd2e757，原运行JSON CRLF SHA256 75ed62ac6a7fceb18e14704d9ab0ca41a578c4e23f162479927b272de9593998。仅数值、公开样本SHA/序号和模型制品摘要，不含音频或识别/参考文字。
 - 此前两份自然端点证据的原运行CRLF SHA保留上文，仓库.gitattributes统一LF：default Git字节SHA256 a289f0475f60d1d1863449def5a85cf323374060cb2fbacb42077e6b8adaf6c6；research05 Git字节SHA256 165b1d1bf8ba6dc815a5904e691a47666198ce4ffb5f65ed503ab5de74534a6a。内容完全相同，仅换行规范差异。
+
+### 2026-12-25：统一流式引擎可选 Silero VAD
+- 已实现 `SpeechSession(..., vad=SileroVad.from_model(model))`，默认 `vad=None`；硬件调用方可保持关闭。沿用原 Sherpa 流式引擎，原 PCM 不裁剪、不重置 ASR，不改变原显式 finish 唯一 final。VAD 返回 source=vad、phase=activity/segment 的采样时钟元数据，不包含文本、不能提交，不参与 partial/draft/final 的 replaces 链。显式选择的 VAD 出错时终止会话并释放 provider/stream，不假装成功；取消释放两者，未修改生产默认。
+- 同款已经验证的 Silero VAD v5.0 本地模型与原 Zipformer 真实 5 个公开录音，原 PCM 20ms 顺序比较关闭/开启（同一常驻 ASR，单个小 VAD；无 FunASR）。普通话 1/40 CER、混语 5/18 MER，两组逐次 partial 和 final 原文完全一致，开启有自然段事件3、显式 flush 段事件4；其中内部停顿样本自然切2段、但 ASR 不重置且仍仅显式结束输出1个 final。5/5 全序列相同，无提前提交，实际取消释放两者；9 个单测通过，覆盖原有双通道/错误/取消和 VAD 非提交/显式 finish/refiner callback 序列。启动 RAM 10.16/10.00 GiB、最低9.74 GiB，进程退出。
+- 原音频未修改、无新增音频/模型，结果仅脱敏统计与时间；证据 `doc/evidence/optional-vad-stream-20261225.json`，文件输入加速处理非真实按键延迟。不宣称语音端点识别准确率/已集成物理按键/人工验收；后续真实硬件/噪声/多说话者标注需另验。

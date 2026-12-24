@@ -1,0 +1,295 @@
+{
+  "scope": "five existing public fixtures; 20ms original PCM non-real-time; no physical microphone or key",
+  "model_sha256": "6b99cbfd39246b6706f98ec13c7c50c6b299181f2474fa05cbc8046acc274396",
+  "start_ram_gib": [
+    10.16,
+    10.0
+  ],
+  "min_ram_gib": 9.74,
+  "cancel_closed_both": true,
+  "no_midstream_commit": true,
+  "results": [
+    {
+      "cohort": "aishell",
+      "index": 1,
+      "audio_sha256": "31beabae21bfe78e5d853d64cfde90b90d888a691b925eb7d8f8f5aa8ce8bd6e",
+      "duration_ms": 4014,
+      "quiet_tail_and_longest_ms": {
+        "200": [
+          440,
+          560
+        ],
+        "300": [
+          740,
+          740
+        ],
+        "500": [
+          760,
+          760
+        ]
+      },
+      "recognition_sequence_identical": true,
+      "passes": [
+        {
+          "vad_enabled": false,
+          "reference_units": 10,
+          "edit_errors": 0,
+          "partial_events": 8,
+          "committable_events": 1,
+          "stream_segments": 0,
+          "finish_segments": 0,
+          "activity_events": 0,
+          "segments": [],
+          "processing_wall_ms": 273.1
+        },
+        {
+          "vad_enabled": true,
+          "reference_units": 10,
+          "edit_errors": 0,
+          "partial_events": 8,
+          "committable_events": 1,
+          "stream_segments": 1,
+          "finish_segments": 0,
+          "activity_events": 2,
+          "segments": [
+            {
+              "start_sample": 8160,
+              "end_sample": 54464,
+              "at_sample": 62976,
+              "before_finish": true
+            }
+          ],
+          "processing_wall_ms": 321.55
+        }
+      ]
+    },
+    {
+      "cohort": "aishell",
+      "index": 2,
+      "audio_sha256": "40d9795f338fe65596f77daf8dac2474231764ad2b8b4d708c03b544adf36680",
+      "duration_ms": 4667,
+      "quiet_tail_and_longest_ms": {
+        "200": [
+          640,
+          640
+        ],
+        "300": [
+          680,
+          680
+        ],
+        "500": [
+          720,
+          720
+        ]
+      },
+      "recognition_sequence_identical": true,
+      "passes": [
+        {
+          "vad_enabled": false,
+          "reference_units": 11,
+          "edit_errors": 0,
+          "partial_events": 9,
+          "committable_events": 1,
+          "stream_segments": 0,
+          "finish_segments": 0,
+          "activity_events": 0,
+          "segments": [],
+          "processing_wall_ms": 321.69
+        },
+        {
+          "vad_enabled": true,
+          "reference_units": 11,
+          "edit_errors": 0,
+          "partial_events": 9,
+          "committable_events": 1,
+          "stream_segments": 0,
+          "finish_segments": 1,
+          "activity_events": 2,
+          "segments": [
+            {
+              "start_sample": 8160,
+              "end_sample": 74240,
+              "at_sample": 74672,
+              "before_finish": false
+            }
+          ],
+          "processing_wall_ms": 385.79
+        }
+      ]
+    },
+    {
+      "cohort": "aishell",
+      "index": 6,
+      "audio_sha256": "c757b1da5f062fb424a38c4a07656c25fb2a5edfa5319c170be5a4bb79de3fa7",
+      "duration_ms": 8912,
+      "quiet_tail_and_longest_ms": {
+        "200": [
+          240,
+          700
+        ],
+        "300": [
+          540,
+          1480
+        ],
+        "500": [
+          560,
+          1600
+        ]
+      },
+      "recognition_sequence_identical": true,
+      "passes": [
+        {
+          "vad_enabled": false,
+          "reference_units": 19,
+          "edit_errors": 1,
+          "partial_events": 14,
+          "committable_events": 1,
+          "stream_segments": 0,
+          "finish_segments": 0,
+          "activity_events": 0,
+          "segments": [],
+          "processing_wall_ms": 616.5
+        },
+        {
+          "vad_enabled": true,
+          "reference_units": 19,
+          "edit_errors": 1,
+          "partial_events": 14,
+          "committable_events": 1,
+          "stream_segments": 2,
+          "finish_segments": 1,
+          "activity_events": 6,
+          "segments": [
+            {
+              "start_sample": 8672,
+              "end_sample": 39616,
+              "at_sample": 48128,
+              "before_finish": true
+            },
+            {
+              "start_sample": 51168,
+              "end_sample": 106176,
+              "at_sample": 114688,
+              "before_finish": true
+            },
+            {
+              "start_sample": 126944,
+              "end_sample": 142336,
+              "at_sample": 142594,
+              "before_finish": false
+            }
+          ],
+          "processing_wall_ms": 756.57
+        }
+      ]
+    },
+    {
+      "cohort": "ascend",
+      "index": 0,
+      "audio_sha256": "2a1a75f1a57c20dd89077ef2cefa2c0fd948414196a2c2d4732d8e0c35b7e93a",
+      "duration_ms": 4560,
+      "quiet_tail_and_longest_ms": {
+        "200": [
+          60,
+          420
+        ],
+        "300": [
+          60,
+          480
+        ],
+        "500": [
+          140,
+          520
+        ]
+      },
+      "recognition_sequence_identical": true,
+      "passes": [
+        {
+          "vad_enabled": false,
+          "reference_units": 13,
+          "edit_errors": 2,
+          "partial_events": 6,
+          "committable_events": 1,
+          "stream_segments": 0,
+          "finish_segments": 0,
+          "activity_events": 0,
+          "segments": [],
+          "processing_wall_ms": 324.13
+        },
+        {
+          "vad_enabled": true,
+          "reference_units": 13,
+          "edit_errors": 2,
+          "partial_events": 6,
+          "committable_events": 1,
+          "stream_segments": 0,
+          "finish_segments": 1,
+          "activity_events": 2,
+          "segments": [
+            {
+              "start_sample": 1504,
+              "end_sample": 72704,
+              "at_sample": 72960,
+              "before_finish": false
+            }
+          ],
+          "processing_wall_ms": 366.56
+        }
+      ]
+    },
+    {
+      "cohort": "ascend",
+      "index": 3,
+      "audio_sha256": "78790bf6be2c3513ba1cbb6c4c9da1f92f7fb4dcee9d00490efd47090f6c2014",
+      "duration_ms": 2230,
+      "quiet_tail_and_longest_ms": {
+        "200": [
+          240,
+          240
+        ],
+        "300": [
+          300,
+          320
+        ],
+        "500": [
+          320,
+          400
+        ]
+      },
+      "recognition_sequence_identical": true,
+      "passes": [
+        {
+          "vad_enabled": false,
+          "reference_units": 5,
+          "edit_errors": 3,
+          "partial_events": 4,
+          "committable_events": 1,
+          "stream_segments": 0,
+          "finish_segments": 0,
+          "activity_events": 0,
+          "segments": [],
+          "processing_wall_ms": 152.17
+        },
+        {
+          "vad_enabled": true,
+          "reference_units": 5,
+          "edit_errors": 3,
+          "partial_events": 4,
+          "committable_events": 1,
+          "stream_segments": 0,
+          "finish_segments": 1,
+          "activity_events": 2,
+          "segments": [
+            {
+              "start_sample": 480,
+              "end_sample": 35328,
+              "at_sample": 35683,
+              "before_finish": false
+            }
+          ],
+          "processing_wall_ms": 173.77
+        }
+      ]
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 """Unit tests for state/event semantics only, using opaque non-audio bytes."""
 import unittest, threading
-from session import SpeechSession
+from session import SpeechSession, VoiceObservation
 
 class Stream:
     def __init__(self):
@@ -62,6 +62,57 @@ class EngineTests(unittest.TestCase):
         self.assertEqual(called,[]);self.assertTrue(w.closed);self.assertEqual(s.buffer,b"")
         with self.assertRaises(RuntimeError):s.finish()
         s=SpeechSession("empty",Stream());s.start();self.assertEqual(s.finish()[0].phase,"error")
+
+    def test_vad_observations_do_not_commit_or_replace_text(self):
+        class VAD:
+            def __init__(self): self.calls = []
+            def start(self): self.calls.append("start")
+            def chunk(self, pcm):
+                self.calls.append(pcm)
+                if len(self.calls)==2: return [VoiceObservation("activity",1,active=True)]
+                return [VoiceObservation("segment",2,0,1)]
+            def finish(self): return [VoiceObservation("segment",2,1,2)]
+            def close(self): self.calls.append("close")
+        w=Stream();v=VAD();s=SpeechSession("vad",w,vad=v)
+        s.start();a=s.feed(b"ab");b=s.feed(b"cd");c=s.finish()
+        self.assertEqual([e.phase for e in a+b+c],["activity","partial","segment","segment","final"])
+        self.assertEqual([e.sequence for e in a+b+c],list(range(1,6)))
+        self.assertEqual(c[-1].replaces,2)
+        self.assertEqual(sum(e.committable for e in a+b+c),1)
+        self.assertEqual(v.calls,["start",b"ab",b"cd","close"])
+        self.assertEqual(w.calls,["start","chunk","chunk","finish"])
+
+    def test_vad_cancel_and_failure(self):
+        class VAD:
+            def start(self): self.closed=False
+            def chunk(self,pcm): return [VoiceObservation("segment",9,0,9)]
+            def finish(self): raise AssertionError("must not finish cancelled provider")
+            def close(self): self.closed=True
+        w=Stream();v=VAD();s=SpeechSession("invalid",w,vad=v);s.start()
+        self.assertEqual([e.phase for e in s.feed(b"ab")],["error"])
+        self.assertTrue(v.closed and w.closed)
+        w=Stream();v=VAD();s=SpeechSession("cancelvad",w,vad=v);s.start()
+        self.assertEqual(s.cancel()[0].phase,"cancelled")
+        self.assertTrue(v.closed and w.closed)
+
+    def test_vad_flush_before_draft_and_refinement(self):
+        class VAD:
+            def start(self): pass
+            def chunk(self,pcm):return []
+            def finish(self):return [VoiceObservation("segment",1,0,1)]
+            def close(self):pass
+        seen=[]
+        def refine(rid,pcm):
+            self.assertEqual(pcm,b"ab")
+            self.assertEqual([e.phase for e in seen],["segment","draft"])
+            return "corrected"
+        s=SpeechSession("vadrefine",Stream(),refine,vad=VAD())
+        s.start();partial=s.feed(b"ab");final=s.finish(seen.append)
+        self.assertEqual([e.phase for e in final],["final"])
+        self.assertEqual([e.sequence for e in partial+seen+final],[1,2,3,4])
+        self.assertEqual(seen[1].replaces,1)
+        self.assertEqual(final[0].replaces,3)
+        self.assertEqual(sum(e.committable for e in partial+seen+final),1)
 
 if __name__=="__main__":
     unittest.main()
