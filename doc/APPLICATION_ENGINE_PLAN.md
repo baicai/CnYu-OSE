@@ -1,0 +1,30 @@
+# OSE 应用引擎目标与集成路线（2026-12-25）
+
+Neal 确认的最新目标：不是集成微信，也不是自行从零训练 ASR 模型。利用一个或多个成熟模型/现成引擎组件，做一套可复用的离线应用引擎，随后供 PC 客户端、手机 APP、耳机、眼镜等端侧按硬件能力裁剪。微信观感提供需求启发，并不证明其现网内部技术。此前六条以上同机模型比较是阶段证据，不是最终应用选型。AITalk 仅早期练手，无可验收 Demo。
+
+## 先复用，再补应用层
+
+| 能力层 | 现有资源与直接复用策略 | 本项目职责 / 优先级 |
+|---|---|---|
+| 输入、前处理 | 现有 Octop 音频输入接口和 16k 单声道 PCM/WAV；Sherpa-ONNX 支持独立 VAD API，是否已有适配权重、Windows 音频前处理与回声消除资源仍须核实。成熟增益、降噪、AEC 等项目满足即集成，不重写 DSP。 | 统一采样/格式、设备与时间事件；自然听写端点与物理松键分离；P0 现有音频协议，P1 前处理/VAD 真机与许可样本验收。 |
+| 流式首遍 | 已装 Sherpa-ONNX 2.0.1 + 已验证 Zipformer。实际 introspection 支持 from_transducer 的端点参数、decoding_method、hotwords_file/score，create_stream(hotwords)、is_endpoint/reset；旧测试 greedy_search 且 endpoint disabled。 | 直接使用成熟流式状态和端点、热词接口，应用层协调 partial、稳定前缀及唯一终态；P0 一致事件，下一切片端点/热词实测。不开未验证权重。 |
+| 整句识别 | 已验证常驻 native FunASR-ONNX Paraformer（真实 callback final；原适配器支持 Octop JSONL wavBase64/requestId）。原 Sherpa Paraformer、SenseVoice、Whisper、Vosk 仍保留各自实测边界。 | P0 可选择单 模型默认与明确双模型研究策略。流式 draft 不是终态，整句输出只有在明确策略下可作为 final，且未必更准确。错误/取消/超时绝不提交。 |
+| 上下文、行业词、记忆 | 优先复用 Sherpa 热词 context biasing、成熟词典/语法/语言模型及 FunASR 已支持能力，不从零开发识别模型。现有版本接口存在不是效果证据。 | P1 先固定公开词表 A/B；上下文校正保原始模型候选、逐次明确作用域；词记忆可关闭、更新/撤销，非默认自动跨应用学习。不得把猜测插入指令。 |
+| 方言与语种 | 按公开成熟模型的准确可用性选用，已验证混语不能代表全部方言。 | P1 同分母真实方言/混语小样本、明确自动语种 vs 显式选择及失败边界。 |
+| 主说话人、语音增强 | 区分 VAD（是否存在讲话）、分离（多人分轨）、说话人验证（特定主讲者身份）及降噪（信噪改善）；先查成熟独立模型/SDK的资源和准确率。 | P1 可插拔，不默认采集/保存或重识别声纹；需要目标人身份或监督时明确授权。不能仅用声能或 VAD 推断身份。只有核验真实误拒/误接及噪声后才能启用。 |
+| 宿主 SDK | 优先现有跨端 Sherpa SDK（公开 C API、多种语言与 ONNX 部署），原 Octop IPC 适配；FunASR 工具链可作为第二遍模型候选，不能把 Python 环境直接推给所有设备。 | P0 薄的 session/input/events 与超时/取消，不造模型 runtime 或自建流式协议栈；P2 PC/APP/端侧桥接、资源预算、发布包装。 |
+
+## P0 实际小切片
+同一明确 16k PCM 输入、请求 ID、有序 partial → 结束 draft → 选配整句 final；单模型默认，选配 Zipformer+FunASR 只用于当前研究。复用原已验证两个 worker，应用代码仅协调，不引入新的模型推理平台。每条 final 唯一且有来源，partial/draft 不承诺执行，取消、超时、旧响应失败禁止提交。一个请求内明确模型和作用域；跨请求不保留未经授权的语音/声纹。模型资源、D 盘路径及版本约束沿用现有规范。当前只做内部真公开样本，不对接产品命令或真实硬件。
+
+## 按硬件条件裁剪
+- 低算力端侧：优先单流式轻量模型、必要的本地前处理和固定词表；内存/功耗不满足就裁剪，不强制常驻双模型或全功能。
+- PC / 算力足够的移动端：可评估预热第二遍、可选领域词和上下文校正；必须独立测准确率变化、首稳定字、尾部时延、资源/断网/取消，只有收益证据才开启。
+- 耳机、眼镜：区分设备端实际算力、连手机作为宿主以及纯离线端能力；优先复用成熟设备 SDK，不假设设备支持完整 ONNX 或麦克风并发。
+
+验收目标沿用原正式计划：真实物理松键可见最终结果 P95 ≤500ms、流式稳定首字 P95 ≤300ms、无副作用命令成功率≥98%；普通话/方言/噪声/真实多人语料分层，24h 稳定性需实际完成。已有公开小样本不是硬件验收。若现成项目覆盖一个模块或多模块，直接吸收兼容功能；只在跨模型协调、宿主事件、明确业务策略缺少时增量实现。现有公开 [Sherpa C API](https://k2-fsa.github.io/sherpa/onnx/c-api/html/c-api_8h.html)、[Sherpa hotwords](https://k2-fsa.github.io/sherpa/onnx/hotwords/) 与 [FunASR 官方项目](https://github.com/modelscope/FunASR) 是后续工程入口；此次不新装/下载，不声称未验证 pipeline 已能运行。
+
+### 可直接评估的现成双遍和跨端实现（官方资料，2026-12-25）
+- 首选 Sherpa-ONNX 官方 [Android 目录](https://github.com/k2-fsa/sherpa-onnx/blob/master/android/README.md) 已列 SherpaOnnx2Pass；其 [双遍 APK 设计说明](https://k2-fsa.github.io/sherpa/onnx/android/apk-2pass-cn.html) 明确采用流式首遍、端点后非流式第二遍。应复用成熟实现而非自写解码/端点/模型管线。官方 [Flutter VAD+非流式 ASR 示例](https://github.com/k2-fsa/sherpa-onnx/blob/master/flutter-examples/vad-non-streaming-asr-from-file/README.md) 覆盖 PC 与移动端，但示例使用指定资产，当前不能因此宣称已集成实测。
+- FunASR 官方 [2pass 协议](https://github.com/modelscope/FunASR/blob/main/runtime/docs/websocket_protocol.md) 有 online/2pass-online/2pass-offline、端点、热词和时间戳；[ONNX Runtime C++ 接口](https://github.com/modelscope/FunASR/blob/main/runtime/onnxruntime/include/funasrruntime.h) 直接支持 FunTpassInit/OnlineInit/InferBuffer，并提供 FSMN-VAD、标点及热词 embedding。适合以成熟本地库或经审查的本机管线替换临时研究协调；官方服务端样例不等于本机低资源端能力，也不要求为 OSE 新建服务。
+- Sherpa 官方 [项目功能清单](https://github.com/k2-fsa/sherpa-onnx) 还列出增强/分离、VAD、speaker identification/verification/diarization、语种、KWS、多架构。所有独立能力和具体权重须分别核现有设备、许可和效果，不能把 API 存在冒称已通过。

@@ -28,3 +28,6 @@
 
 ## 2026-12-25：微信技术参考
 按 Neal 的补充提示核证微信智聆 2018 真端侧技术报告、2019 WeChat 云端 ASR 论文、2020 工程分享、当前腾讯云 SDK 与 WeChat AI 公开研究，记录 [微信技术参考](doc/reports/ASR-P0-WeChat-reference-20261225.md)。仅吸收端点/热词/partial-final、真实场景评价和资源约束；当前微信具体架构未知，不更换 OSE 引擎、不下载新模型、不接云。Neal 已明确 AITalk 仅早期练手未成 Demo，历史权重对照保留为实验线索而非选型基准。
+
+## 2026-12-25 应用引擎薄适配阶段
+Neal 明确成熟组件优先直接集成，当前原 OSE 统一 SDK P1-10.01（现有 TSK100）先提前开发：新增轻量 session 确认请求ID、有序partial/draft/final、取消/失败终态与晚到结果栅栏，六条状态单测实际通过。已证实 Sherpa-ONNX 2.0.1 本机端点/热词API和成熟官方双遍/Flutter示例，FunASR 官方二遍C++/协议能力。联合实测初始6.18GiB时 native worker 45s ready timeout，无新样本；随后经8GiB初始保护测7.87GiB单模型不启动。两轮都没有新推理结果，worker已回收；不称新硬件或新引擎验收。后续8GiB稳定时单模型顺序，运行期6GiB硬保护，显式双模型9GiB门槛，不降阈值。 [阶段证据](doc/reports/ASR-P0-COMMON-ENGINE-20261225.md) / [应用引擎方案](doc/APPLICATION_ENGINE_PLAN.md)。
