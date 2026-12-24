@@ -45,3 +45,5 @@ Neal 明确成熟组件优先直接集成，当前原 OSE 统一 SDK P1-10.01（
 - 2026-12-25 真实自然会议单会话双遍：原Zipformer 15个partial→显式finish draft33/54→回收流式worker后同PCM原生FunASR整句替换唯一final12/54，真实首稳定778ms、finish至draft1.82ms、finish至final7.001秒（冷refiner），1个可提交终态、缓冲释放；原9/9状态单测，非真实取消注入。实证准确性提升但冷态延迟不达目标，保持产品默认、不放宽白名单、不宣称融合/暖双模。[报告](doc/reports/ASR-P0-Natural-meeting-two-pass-20261225.md)。
 
 - 2026-12-25 真实预热双模型4条原白名单短录音：SDK finish→唯一final 254–424ms，4/4低于500ms建议阈值（非物理松键）；首稳定461–1143ms全未达300ms。中文CER0/27→0/27；混语MER8/30→4/30。空输入/真实取消/受控1ms超时无提交且worker停止；RAM最低11.162GiB，非自然会议warm、非总体p95、保持原默认。 [报告](doc/reports/ASR-P0-Warm-two-pass-20261225.md)。
+
+- 2026-12-25 Zipformer首稳定约束实核：原INT8 encoder实物T39/stride32、Sherpa2.0.1同tag从图meta读取并等待模型块；10ms特征帧导致首次约400ms特征窗口量级，无法靠任意PCM块设置保证300ms。真实官方TextGrid预选了0.716s同时重叠/独立13.58s匿名目标参考，源录音晚段未下载；安装SDK确有VoxLock、diarization、embedding接口，权重未装/未测，研究不默认自动参考。 [报告](doc/reports/ASR-P0-Streaming-window-speaker-target-20261225.md)。
