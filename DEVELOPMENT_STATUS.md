@@ -1,4 +1,4 @@
-# 研发状态 · 2026-12-24 18:49+08:00
+# 研发状态 · 2026-12-24 18:54+08:00
 
 当前阶段：ASR P0 真实本机研究，不是生产上线、最终选型或商用许可结论。Tasks 37项已建；TSK79为既有三引擎测试/硬件验收相关证据入口（以项目任务实际状态为准）。
 
@@ -17,5 +17,7 @@
 - 18:22需求调整：优先可用性/效果，许可未决不阻塞内部研究。现已真实复核AITalk旧Zipformer FP32 joiner（普通话2.89%、混语24.30%），Whisper tiny INT8 auto及显式zh（中文均52.60%，auto混语50.47%），Paraformer small INT8（普通话2.89%、混语12.15%，81.9MB/峰值WS186.6MiB）。后者兼具准确率与较低资源，但冷启动/尾部时延和无partial仍待应用验收。Sherpa-ONNX是已验证通用推理框架，未排除；不把具体模型结果泛化到框架家族。见 [AITalk/Whisper/Paraformer实测](doc/reports/ASR-P0-AITalk-Whisper-Paraformer-20261224.md)。
 
 - 原生FunASR ONNX已实际完成：500MB初始预检后明确扩展1GiB，35包独立D环境正常安装、原ModelScope graph/config/CMVN精确SHA及8359词表与Sherpa逐字节核对成功。真13+7普通话3.47%、混语12.15%，IPC P95 322/334ms；两段真实worker资源复验工作集约215MiB/commit219MiB，非全量峰值。最终独立环境+模型+小证据522.22MB，无重复归档。候选可用性价值明确，冷启动、硬件松键、流式、长时稳定未验，不改原24h长测或产品默认。
+
+- 原生FunASR研究常驻IPC适配已真实完成：保Octop ready/text/error JSONL合同，4原公开片段8连续请求、5故障同worker恢复、1ms受控timeout终止实际worker再启动，全部短程worker结束。暖态P50/P95 377/921ms，峰值WS/commit约213.5/218.4MiB；真实长尾尚未达到目标，不是硬件松键。仅fixture allowlist研究代码，未改产品，详见 [常驻IPC实测](doc/reports/ASR-FUNASR-resident-IPC-20261224.md)。
 
 下一步：持续等待24h原任务正常收尾，核最终周期/真实墙钟/异常后再进行精确本地资产迁移；进一步取得真实可许可自然噪声样本，并使用受控真实硬件测点验收、完善商用/依赖许可。在验证之前不宣称商用达标。

@@ -1,0 +1,136 @@
+{
+  "scope": "4 predeclared original public fixtures, 8 completed requests on one worker; no independent accuracy recount, no physical mic/key; invalid empty payload rejected, no silent waveform synthesized; timeout uses intentionally tiny test deadline, production caller timeout unchanged",
+  "worker_script_sha256": "5bd97a9669cdb5e6f59e08f3c77c7dbfa632823ffd578faebc892e9a3b3ebc0c",
+  "cold_ready_ms": 7719.066400080919,
+  "initial_resources": {
+    "peakWorkingSetBytes": 223920128,
+    "peakCommitBytes": 229056512
+  },
+  "completed": [
+    {
+      "row": 358,
+      "cohort": "aishell-stratified-20261224",
+      "phase": "first",
+      "fixture_sha256": "ab51c312c06c8769a675ddb7aed31d91b439f427e3f19334d8af0a4ad06ce177",
+      "ipc_ms": 448.9727998152375,
+      "cpu_ms": 531.25,
+      "peakWorkingSetBytes": 223920128,
+      "peakCommitBytes": 229056512
+    },
+    {
+      "row": 1076,
+      "cohort": "aishell-stratified-20261224",
+      "phase": "warm",
+      "fixture_sha256": "31beabae21bfe78e5d853d64cfde90b90d888a691b925eb7d8f8f5aa8ce8bd6e",
+      "ipc_ms": 355.4948999080807,
+      "cpu_ms": 421.875,
+      "peakWorkingSetBytes": 223920128,
+      "peakCommitBytes": 229056512
+    },
+    {
+      "row": 667,
+      "cohort": "ascend-mixed-20261224",
+      "phase": "warm",
+      "fixture_sha256": "2a1a75f1a57c20dd89077ef2cefa2c0fd948414196a2c2d4732d8e0c35b7e93a",
+      "ipc_ms": 406.6874999552965,
+      "cpu_ms": 500.0,
+      "peakWorkingSetBytes": 223920128,
+      "peakCommitBytes": 229056512
+    },
+    {
+      "row": 748,
+      "cohort": "ascend-mixed-20261224",
+      "phase": "warm",
+      "fixture_sha256": "db649e263cad3e365ae184c20151b109ddd3f94083dfdd09982077b86270d39e",
+      "ipc_ms": 374.04879997484386,
+      "cpu_ms": 375.0,
+      "peakWorkingSetBytes": 223920128,
+      "peakCommitBytes": 229056512
+    },
+    {
+      "row": 358,
+      "cohort": "aishell-stratified-20261224",
+      "phase": "warm",
+      "fixture_sha256": "ab51c312c06c8769a675ddb7aed31d91b439f427e3f19334d8af0a4ad06ce177",
+      "ipc_ms": 921.2540001608431,
+      "cpu_ms": 765.625,
+      "peakWorkingSetBytes": 223920128,
+      "peakCommitBytes": 229056512
+    },
+    {
+      "row": 1076,
+      "cohort": "aishell-stratified-20261224",
+      "phase": "warm",
+      "fixture_sha256": "31beabae21bfe78e5d853d64cfde90b90d888a691b925eb7d8f8f5aa8ce8bd6e",
+      "ipc_ms": 376.8640998750925,
+      "cpu_ms": 437.5,
+      "peakWorkingSetBytes": 223920128,
+      "peakCommitBytes": 229056512
+    },
+    {
+      "row": 667,
+      "cohort": "ascend-mixed-20261224",
+      "phase": "warm",
+      "fixture_sha256": "2a1a75f1a57c20dd89077ef2cefa2c0fd948414196a2c2d4732d8e0c35b7e93a",
+      "ipc_ms": 480.49880005419254,
+      "cpu_ms": 562.5,
+      "peakWorkingSetBytes": 223920128,
+      "peakCommitBytes": 229056512
+    },
+    {
+      "row": 748,
+      "cohort": "ascend-mixed-20261224",
+      "phase": "warm",
+      "fixture_sha256": "db649e263cad3e365ae184c20151b109ddd3f94083dfdd09982077b86270d39e",
+      "ipc_ms": 245.08909997530282,
+      "cpu_ms": 343.75,
+      "peakWorkingSetBytes": 223920128,
+      "peakCommitBytes": 229056512
+    }
+  ],
+  "warm_p50_ms": 376.8640998750925,
+  "warm_p95_ms": 921.2540001608431,
+  "warm_count": 7,
+  "peak_ws_bytes": 223920128,
+  "peak_commit_bytes": 229056512,
+  "errors": [
+    {
+      "case": "invalid-json",
+      "rejected": true,
+      "ipc_ms": 0.7251000497490168
+    },
+    {
+      "case": "invalid-base64",
+      "rejected": true,
+      "ipc_ms": 0.18609990365803242
+    },
+    {
+      "case": "empty-audio-payload",
+      "rejected": true,
+      "ipc_ms": 0.1650000922381878
+    },
+    {
+      "case": "no-path-requests",
+      "rejected": true,
+      "ipc_ms": 2.223700052127242
+    },
+    {
+      "case": "invalid-id",
+      "rejected": true,
+      "ipc_ms": 4.351200070232153
+    }
+  ],
+  "same_worker_post_errors_ms": 287.3734999448061,
+  "timeout_test_deadline_ms": 1,
+  "timeout_retired_worker_confirmed": true,
+  "different_worker_after_restart": true,
+  "restart_ready_ms": 5104.82080001384,
+  "restart_resources": {
+    "peakWorkingSetBytes": 223145984,
+    "peakCommitBytes": 228405248
+  },
+  "new_request_after_restart_ms": 831.9520000368357,
+  "all_workers_terminated": true,
+  "unapproved_opaque_content_independently_rejected_before_wav": true,
+  "original_measurement_sha256": "f0a8200a05a3c5cb116559617ad273b774bd58287f476cf48ed567cc95f99865"
+}
