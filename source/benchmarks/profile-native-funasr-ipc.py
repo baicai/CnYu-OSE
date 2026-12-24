@@ -80,6 +80,7 @@ def worker(model):
         except Exception:
             adapter.emit({'error':'recognition-failed'})
 def main(samples,native,out):
+    samples,native,out=map(h.require_d_research_path,(samples,native,out))
     items=harness.fixture_payloads(samples)
     durations={}
     for n in ('aishell-stratified-20261224','ascend-mixed-20261224'):

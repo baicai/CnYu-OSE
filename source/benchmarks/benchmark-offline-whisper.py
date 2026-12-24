@@ -5,6 +5,12 @@ Never stores or prints transcripts; no microphone, synthesis or network.
 import base64, ctypes, hashlib, io, json, math, os, queue, re, statistics, subprocess, sys, threading, time, unicodedata, wave
 from pathlib import Path
 from ctypes import wintypes
+def require_d_research_path(path):
+    """Research writes and new model files in this Windows checkout stay on D."""
+    p=Path(path).resolve()
+    if os.name=='nt' and p.drive.casefold()!='d:':
+        raise ValueError('OSE research path must resolve to D drive')
+    return p
 def sha(path):
     with path.open('rb') as f:
         return hashlib.file_digest(f, 'sha256').hexdigest()
@@ -64,6 +70,7 @@ def pp(v):
     v=sorted(v)
     return {'p50':round(statistics.median(v),3),'p95':round(v[math.ceil(.95*len(v))-1],3)} if v else {}
 def main(root,model,out,mode='auto'):
+    root,model,out=map(require_d_research_path,(root,model,out))
     assert mode in ('auto','zh','paraformer')
     verify_model(model,mode)
     repo=Path(__file__).resolve().parents[2]

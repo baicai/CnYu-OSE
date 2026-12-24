@@ -7,4 +7,11 @@
 - [报告](doc/reports/) · [脱敏汇总与版本证据](doc/evidence/) · [许可证](doc/licenses/)
 - [复现方法与本地数据边界](doc/REPRODUCTION.md) · [研究脚本](source/benchmarks/)
 
-仓库仅存受审核的研究文档、代码、聚合结果、公开来源及散列。模型权重、运行时、音频、原始转录、原始结果、实时 soak 日志、凭据和临时文件全部排除。现已有运行中的原本机 24h 任务，初次归档不会移动、复制或停止其依赖，待完成后逐资产校验再处理本地 data，不影响原研究证据。
+仓库仅存受审核的研究文档、代码、聚合结果、公开来源及散列。模型权重、运行时、音频、原始转录、原始结果、实时 soak 日志、凭据和临时文件全部排除。原24h任务已因资源保护提前结束，真实终态见研发状态和报告；不自动恢复，也不迁移或复制其他工程依赖。
+
+## 本机存储（Windows，D盘）
+
+- 新模型唯一项目目录：D:\models\CnYu-OSE。与已有 D:\models\ollama 独立、不共用目录、不重复下载同一制品。
+- 项目数据/复现样本/原始结果：D:\code\CNYU-OSE\data\workspace；下载和第三方缓存位于 _cache；TEMP/TMP 位于 _tmp；新隔离 Python 环境位于 _venvs。全部为 Git 忽略目录。
+- 每次新研究在 PowerShell 中先 dot-source D:\code\CNYU-OSE\source\tools\Use-OSEStorage.ps1，确保进程与子进程的缓存、临时目录、模型根均在D盘；使用 -CheckOnly 仅预检路径。禁止把测试文件、模型、缓存或venv写入C盘。原C盘已安装的Octop/SenseVoice/runtime可只读复用，禁止迁移、修改或删除。
+- 当前已实测模型仍保原D盘路径（历史复验脚本正在引用），及已安装C资产只读。未为目录调整重复复制大文件。新模型直接放新项目模型目录，最终按实际SHA和版本管理。详见复现规范。

@@ -3,7 +3,8 @@ import base64, ctypes as c, datetime as dt, hashlib, json, os, queue, shutil, su
 from ctypes import wintypes as w
 from pathlib import Path
 here=Path(__file__).resolve().parent; base=here.parent
-root=Path(os.environ.get('CNYU_OSE_OCTOP_ROOT', str(Path.home()/'.octop-demo'))); runtime=root/'portable'/'runtime'/'python.exe'; portable=root/'portable'; sense=root/'speech-models'/'sensevoice-int8'; zipmodel=base/'zipformer-98590b7'
+root=Path(os.environ.get('CNYU_OSE_OCTOP_ROOT', str(Path.home()/'.octop-demo'))); runtime=root/'portable'/'runtime'/'python.exe'; portable=root/'portable'; sense=root/'speech-models'/'sensevoice-int8'; zipmodel=Path(os.environ.get('CNYU_OSE_ZIPFORMER_MODEL_DIR',str(base/'zipformer-98590b7'))).resolve()
+if os.name=='nt' and (here.resolve().drive.casefold()!='d:' or zipmodel.drive.casefold()!='d:'):raise ValueError('OSE soak research must resolve to D drive')
 class Basic(c.Structure):
     _fields_=[('PerProcessUserTimeLimit',c.c_longlong),('PerJobUserTimeLimit',c.c_longlong),('LimitFlags',w.DWORD),('MinimumWorkingSetSize',c.c_size_t),('MaximumWorkingSetSize',c.c_size_t),('ActiveProcessLimit',w.DWORD),('Affinity',c.c_size_t),('PriorityClass',w.DWORD),('SchedulingClass',w.DWORD)]
 class IO(c.Structure):

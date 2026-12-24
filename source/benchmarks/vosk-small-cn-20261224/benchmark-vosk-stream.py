@@ -3,6 +3,7 @@ from pathlib import Path
 from ctypes import wintypes
 root=Path(os.environ.get('CNYU_OSE_OCTOP_ROOT', str(Path.home()/'.octop-demo')))/'portable'
 d=Path(__file__).resolve().parent
+if d.drive and d.drive.casefold()!='d:':raise ValueError('OSE research output must resolve to D drive')
 corpus=sys.argv[1]
 assert corpus in ('aishell-stratified-20261224','ascend-mixed-20261224')
 source=d.parent/corpus

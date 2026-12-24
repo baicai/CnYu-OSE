@@ -1,4 +1,4 @@
-# 研发状态 · 2026-12-24 19:47+08:00
+# 研发状态 · 2026-12-24 22:53+08:00
 
 当前阶段：ASR P0 真实本机研究，不是生产上线、最终选型或商用许可结论。Tasks 37项已建；TSK79为既有三引擎测试/硬件验收相关证据入口（以项目任务实际状态为准）。
 
@@ -21,5 +21,7 @@
 - 原生FunASR研究常驻IPC适配已真实完成：保Octop ready/text/error JSONL合同，4原公开片段8连续请求、5故障同worker恢复、1ms受控timeout终止实际worker再启动，全部短程worker结束。暖态P50/P95 377/921ms，峰值WS/commit约213.5/218.4MiB；真实长尾尚未达到目标，不是硬件松键。仅fixture allowlist研究代码，未改产品，详见 [常驻IPC实测](doc/reports/ASR-FUNASR-resident-IPC-20261224.md)。
 
 - FunASR常驻长尾阶段实证：同4原公开片段交替控制/profile，8次、4对逐字完全一致。历史同文件921ms本轮未复现，不能猜原根因；本轮ORT实际run占IPC86.5–93.3%，输入校验0.7–2.9ms/PCM转换0.1–0.4ms，安全拷贝不是主瓶颈。不做无证据微优化，转真实硬件/负载长尾分阶段验证。见 [阶段profile](doc/reports/ASR-FUNASR-stage-profile-20261224.md)。
+
+- 22:46本机存储要求落实：新增 D:\models\CnYu-OSE 专属新模型目录（原 D:\models\ollama 不动），正式项目忽略 data/workspace/_cache、_tmp、_venvs 供所有后续研究缓存/临时/独立环境。进程级 Use-OSEStorage.ps1 和写结果脚本D盘守卫已真实路径预检、20 Python AST通过；C路径拒绝，无ASR调用/模型下载。现有已测资产保原D位置，C盘已安装Octop只读，不迁移或重复复制。
 
 下一步：原24h研究已保护终止，保现有复现资产路径且不复制大文件；优先真实受控硬件测点/负载下长尾及可许可自然噪声，后续资源窗口充分才另行安排完整长时验收。对外分发前独立核完整依赖/许可，目前不称商用或硬件达标。

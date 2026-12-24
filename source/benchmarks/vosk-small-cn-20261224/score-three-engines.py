@@ -1,6 +1,7 @@
 import json,math,statistics,re,unicodedata
 from pathlib import Path
 d=Path(__file__).resolve().parent
+if d.drive and d.drive.casefold()!='d:':raise ValueError('OSE research output must resolve to D drive')
 def load(p):return json.loads(p.read_text(encoding='utf-8-sig'))
 def tok(s):
     s=unicodedata.normalize('NFKC',s).casefold().replace('’',"'")

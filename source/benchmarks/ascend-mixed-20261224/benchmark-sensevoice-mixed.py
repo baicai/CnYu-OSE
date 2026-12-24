@@ -3,6 +3,7 @@ from pathlib import Path
 from ctypes import wintypes
 root=Path(os.environ.get('CNYU_OSE_OCTOP_ROOT', str(Path.home()/'.octop-demo')))
 sample_dir=Path(__file__).resolve().parent
+if os.name=='nt' and sample_dir.drive.casefold()!='d:':raise ValueError('OSE research output must resolve to D drive')
 portable=root/'portable'
 model=root/'speech-models'/'sensevoice-int8'
 expected={'model.int8.onnx':'c71f0ce00bec95b07744e116345e33d8cbbe08cef896382cf907bf4b51a2cd51',

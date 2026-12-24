@@ -3,7 +3,8 @@ from pathlib import Path
 from ctypes import wintypes
 root=Path(os.environ.get('CNYU_OSE_OCTOP_ROOT', str(Path.home()/'.octop-demo')))/'portable'
 d=Path(__file__).resolve().parent
-model=d/'zipformer-98590b7'
+model=Path(os.environ.get('CNYU_OSE_ZIPFORMER_MODEL_DIR',str(d/'zipformer-98590b7'))).resolve()
+if os.name=='nt' and (model.drive.casefold()!='d:' or d.resolve().drive.casefold()!='d:'):raise ValueError('OSE research path must resolve to D drive')
 def sha(p):
     with p.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
 def git_blob(p):

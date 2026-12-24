@@ -29,6 +29,7 @@ def worker(model):
         if a=='finish':s=None
         print(json.dumps({'text':text,'worker_wall_ms':(time.perf_counter()-t)*1000,'worker_cpu_ms':(time.process_time()-c)*1000}),flush=True)
 def main(root,model,out):
+    root,model,out=map(h.require_d_research_path,(root,model,out))
     assert all(h.sha(model/k)==v for k,v in HASHES.items())
     repo=Path(__file__).resolve().parents[2]
     portable=Path(os.environ.get('CNYU_OSE_OCTOP_ROOT',str(Path.home()/'.octop-demo')))/'portable'

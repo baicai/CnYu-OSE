@@ -1,6 +1,7 @@
 import re,unicodedata,json,math,statistics
 from pathlib import Path
 d=Path(__file__).resolve().parent
+if d.drive and d.drive.casefold()!='d:':raise ValueError('OSE research output must resolve to D drive')
 def tokenize(s):
     s=unicodedata.normalize('NFKC',s).casefold().replace('’',"'")
     return re.findall(r"[\u3400-\u9fff]|[a-z]+(?:'[a-z]+)?|[0-9]+",s)

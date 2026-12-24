@@ -34,7 +34,8 @@ def worker(model):
         proc._handle=h.ctypes.windll.kernel32.GetCurrentProcess()
         print(json.dumps({'text':text,'cpu_ms':cpu_ms,**h.memory(proc)},ensure_ascii=False),flush=True)
 def main(root,runroot,out,resource_only=False):
-    model=runroot/'model'
+    root,runroot,out=map(h.require_d_research_path,(root,runroot,out))
+    model=h.require_d_research_path(os.environ.get('CNYU_OSE_NATIVE_FUNASR_MODEL_DIR',str(runroot/'model')))
     assert all(h.sha(model/k)==v for k,v in HASHES.items())
     repo=Path(__file__).resolve().parents[2]
     python=runroot/'venv'/'Scripts'/'python.exe'

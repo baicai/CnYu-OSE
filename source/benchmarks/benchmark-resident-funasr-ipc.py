@@ -13,6 +13,11 @@ K.GetProcessId.argtypes=[wintypes.HANDLE];K.GetProcessId.restype=wintypes.DWORD
 K.WaitForSingleObject.argtypes=[wintypes.HANDLE,wintypes.DWORD];K.WaitForSingleObject.restype=wintypes.DWORD
 K.TerminateProcess.argtypes=[wintypes.HANDLE,wintypes.UINT];K.TerminateProcess.restype=wintypes.BOOL
 K.CloseHandle.argtypes=[wintypes.HANDLE];K.CloseHandle.restype=wintypes.BOOL
+def require_d_research_path(path):
+    p=Path(path).resolve()
+    if os.name=='nt' and p.drive.casefold()!='d:':
+        raise ValueError('OSE research path must resolve to D drive')
+    return p
 def sha(p):
     with p.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
 def fixture_payloads(root):
@@ -31,7 +36,7 @@ def fixture_payloads(root):
     return items
 class Session:
     def __init__(self,native):
-        self.native=native;self.p=None;self.h=None;self.q=queue.Queue();self.pid=None
+        self.native=require_d_research_path(native);self.p=None;self.h=None;self.q=queue.Queue();self.pid=None
     def start(self):
         import ctypes as c
         class MS(c.Structure):
@@ -40,7 +45,7 @@ class Session:
         env=os.environ.copy();env.update(PYTHONDONTWRITEBYTECODE='1',PYTHONUTF8='1',PYTHONNOUSERSITE='1',PYTHONIOENCODING='utf-8',TEMP=str(self.native),TMP=str(self.native),NUMBA_CACHE_DIR=str(self.native/'numba'),HF_HUB_OFFLINE='1',TRANSFORMERS_OFFLINE='1',OMP_NUM_THREADS='2',OPENBLAS_NUM_THREADS='2',MKL_NUM_THREADS='2')
         env.pop('PYTHONPATH',None)
         t=time.perf_counter()
-        self.p=subprocess.Popen([str(self.native/'venv'/'Scripts'/'python.exe'),'-B',str(WORKER),str(self.native/'model')],cwd=self.native,env=env,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,text=True,encoding='utf8',bufsize=1,creationflags=subprocess.CREATE_NO_WINDOW|subprocess.BELOW_NORMAL_PRIORITY_CLASS)
+        self.p=subprocess.Popen([str(self.native/'venv'/'Scripts'/'python.exe'),'-B',str(WORKER),str(require_d_research_path(os.environ.get('CNYU_OSE_NATIVE_FUNASR_MODEL_DIR',str(self.native/'model'))))],cwd=self.native,env=env,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,text=True,encoding='utf8',bufsize=1,creationflags=subprocess.CREATE_NO_WINDOW|subprocess.BELOW_NORMAL_PRIORITY_CLASS)
         def read():
             for s in self.p.stdout:self.q.put(s)
             self.q.put(None)
@@ -102,6 +107,7 @@ def verify_unapproved_content():
     except ValueError as e:assert str(e)=='fixture not approved for research'
     else:raise AssertionError('opaque input incorrectly admitted')
 def main(samples,native,out):
+    samples,native,out=map(require_d_research_path,(samples,native,out))
     verify_unapproved_content()
     items=fixture_payloads(samples)
     a=Session(native);b=None;results=[];faults=[]

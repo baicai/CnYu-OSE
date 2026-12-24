@@ -1,6 +1,7 @@
 import hashlib,json,os,shutil,stat,zipfile
 from pathlib import Path,PurePosixPath
 d=Path(__file__).resolve().parent
+if d.drive and d.drive.casefold()!='d:':raise ValueError('OSE research output must resolve to D drive')
 manifest=json.loads((d/'download-manifest.json').read_text(encoding='utf-8-sig'))
 def sha(p):
     with p.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
