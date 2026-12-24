@@ -39,3 +39,5 @@ Neal 明确成熟组件优先直接集成，当前原 OSE 统一 SDK P1-10.01（
 - 2026-12-25 独立成熟VAD实际实证：官方Silero v5.0（Sherpa官方文档推荐的固定上游tag，2313101B，D盘真实制品SHA已核）通过已装Sherpa 2.0.1 单模型真实20公开录音。20/20检测段、23段，4自然流中（其中仅一条完整自然尾候选，另3之后有新段）、19显式flush；长内部间隔及另一低振幅段确有拆分，混语7条均没有流中提前分段。真实SDK事件输入时钟段末等待532ms，原统一SpeechSession 20次0可提交；无ASR/硬件验收、最低RAM8.92GiB。仅作非提交语音分段提示，最终仍显式finish；不擅用自动结句、不调整默认产品。详见共同引擎报告及脱敏实测。
 
 - 2026-12-25 可选 Silero VAD 与统一流式 SpeechSession 代码已实现，本地真实公开录音同 PCM 5/5 前后识别序列未变，活动/段落事件非提交，取消释放；9/9 session 单测通过。默认不变，无实际硬件验收或产品部署。详见 `doc/reports/ASR-P0-COMMON-ENGINE-20261225.md` 与 `doc/evidence/optional-vad-stream-20261225.json`。
+
+- 2026-12-25 真实自然远场会议小样本：官方AISHELL-4 CC BY-SA4.0，精确206范围6MiB，单原始通道20.19s、5人7个轮换标注无重叠。同一54字符 Zipformer33/54、原生FunASR独立整句12/54；Silero VAD漏3.0秒/15.495秒（19.36%）。真实切片揭示短语音漏检和流式漏字，不能宣称主讲人排除/降噪/硬件达标或双遍执行；保持原模型默认和研究resident白名单不变。[报告](doc/reports/ASR-P0-Natural-meeting-20261225.md) / [数值证据](doc/evidence/natural-meeting-20261225.json)。
