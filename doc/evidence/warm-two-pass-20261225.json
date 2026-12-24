@@ -1,0 +1,127 @@
+{
+  "scope": "4 pre-declared existing public fixtures, no physical microphone or key; streaming profiles use 20ms wall-clock PCM; fault controls not independent accuracy samples; no text stored",
+  "profile": "dual",
+  "initial_available_GiB": 11.726749420166016,
+  "stream_cold_ms": 4032.6917998027056,
+  "refiner_cold_ms": 4959.139100043103,
+  "refiner_initial_resources": {
+    "peakWorkingSetBytes": 224239616,
+    "peakCommitBytes": 229449728
+  },
+  "completed": [
+    {
+      "cohort": "aishell-stratified-20261224",
+      "row": 358,
+      "fixture_sha256": "ab51c312c06c8769a675ddb7aed31d91b439f427e3f19334d8af0a4ad06ce177",
+      "seconds": 5.4760625,
+      "partial_events": 13,
+      "first_partial_from_clip_start_ms": 1103.4613000229,
+      "first_stable_against_stream_draft_ms": 1103.4613000229,
+      "draft_after_planned_end_ms": 11.178100015968084,
+      "final_after_planned_end_ms": 341.4310000371188,
+      "units": 17,
+      "stream_edits": 0,
+      "refiner_edits": 0,
+      "raw_text_changed": false,
+      "scored_units_changed": false,
+      "terminal_count": 1,
+      "refine_ms": 327.391300117597,
+      "refiner_resources": {
+        "peakWorkingSetBytes": 224239616,
+        "peakCommitBytes": 229449728
+      },
+      "finish_signal_to_draft_ms": 0.5695999134331942,
+      "finish_signal_to_final_ms": 330.81829990260303
+    },
+    {
+      "cohort": "aishell-stratified-20261224",
+      "row": 1076,
+      "fixture_sha256": "31beabae21bfe78e5d853d64cfde90b90d888a691b925eb7d8f8f5aa8ce8bd6e",
+      "seconds": 4.014,
+      "partial_events": 8,
+      "first_partial_from_clip_start_ms": 1142.7342002280056,
+      "first_stable_against_stream_draft_ms": 1142.7342002280056,
+      "draft_after_planned_end_ms": 1.6992001328617334,
+      "final_after_planned_end_ms": 297.10070020519197,
+      "units": 10,
+      "stream_edits": 0,
+      "refiner_edits": 0,
+      "raw_text_changed": false,
+      "scored_units_changed": false,
+      "terminal_count": 1,
+      "refine_ms": 293.56719995848835,
+      "refiner_resources": {
+        "peakWorkingSetBytes": 224239616,
+        "peakCommitBytes": 229449728
+      },
+      "finish_signal_to_draft_ms": 0.5014000926166773,
+      "finish_signal_to_final_ms": 295.89900001883507
+    },
+    {
+      "cohort": "ascend-mixed-20261224",
+      "row": 667,
+      "fixture_sha256": "2a1a75f1a57c20dd89077ef2cefa2c0fd948414196a2c2d4732d8e0c35b7e93a",
+      "seconds": 4.56,
+      "partial_events": 6,
+      "first_partial_from_clip_start_ms": 461.501199984923,
+      "first_stable_against_stream_draft_ms": 461.501199984923,
+      "draft_after_planned_end_ms": 41.44649999216199,
+      "final_after_planned_end_ms": 424.66360004618764,
+      "units": 13,
+      "stream_edits": 2,
+      "refiner_edits": 2,
+      "raw_text_changed": true,
+      "scored_units_changed": true,
+      "terminal_count": 1,
+      "refine_ms": 379.8607001081109,
+      "refiner_resources": {
+        "peakWorkingSetBytes": 224239616,
+        "peakCommitBytes": 229449728
+      },
+      "finish_signal_to_draft_ms": 40.51700001582503,
+      "finish_signal_to_final_ms": 423.73129981569946
+    },
+    {
+      "cohort": "ascend-mixed-20261224",
+      "row": 748,
+      "fixture_sha256": "db649e263cad3e365ae184c20151b109ddd3f94083dfdd09982077b86270d39e",
+      "seconds": 3.18,
+      "partial_events": 8,
+      "first_partial_from_clip_start_ms": 507.0603999774903,
+      "first_stable_against_stream_draft_ms": 507.0603999774903,
+      "draft_after_planned_end_ms": 1.1865999549627304,
+      "final_after_planned_end_ms": 254.9648000858724,
+      "units": 17,
+      "stream_edits": 6,
+      "refiner_edits": 2,
+      "raw_text_changed": true,
+      "scored_units_changed": true,
+      "terminal_count": 1,
+      "refine_ms": 252.9041999951005,
+      "refiner_resources": {
+        "peakWorkingSetBytes": 224239616,
+        "peakCommitBytes": 229449728
+      },
+      "finish_signal_to_draft_ms": 0.3237000200897455,
+      "finish_signal_to_final_ms": 254.09800000488758
+    }
+  ],
+  "faults": {
+    "empty_input_no_commit": true,
+    "cancel_worker_stopped_no_commit": true,
+    "timeout_worker_stopped": true,
+    "timeout_no_commit": true
+  },
+  "natural_no_speech_not_tested": true,
+  "preflight_available_gib": [
+    11.71432876586914,
+    11.718696594238281,
+    11.697784423828125
+  ],
+  "min_monitored_available_gib": 11.16170883178711,
+  "monitor_interval_ms": 200,
+  "hard_stop_gib": 6.01,
+  "both_resident_post_ready_floor_gib": 9,
+  "memory_guard_stopped": false,
+  "latency_scope": "actual finish signal measured in original SpeechSession; resident model prewarm excluded; no physical key"
+}

@@ -43,3 +43,5 @@ Neal 明确成熟组件优先直接集成，当前原 OSE 统一 SDK P1-10.01（
 - 2026-12-25 真实自然远场会议小样本：官方AISHELL-4 CC BY-SA4.0，精确206范围6MiB，单原始通道20.19s、5人7个轮换标注无重叠。同一54字符 Zipformer33/54、原生FunASR独立整句12/54；Silero VAD漏3.0秒/15.495秒（19.36%）。真实切片揭示短语音漏检和流式漏字，不能宣称主讲人排除/降噪/硬件达标或双遍执行；保持原模型默认和研究resident白名单不变。[报告](doc/reports/ASR-P0-Natural-meeting-20261225.md) / [数值证据](doc/evidence/natural-meeting-20261225.json)。
 
 - 2026-12-25 真实自然会议单会话双遍：原Zipformer 15个partial→显式finish draft33/54→回收流式worker后同PCM原生FunASR整句替换唯一final12/54，真实首稳定778ms、finish至draft1.82ms、finish至final7.001秒（冷refiner），1个可提交终态、缓冲释放；原9/9状态单测，非真实取消注入。实证准确性提升但冷态延迟不达目标，保持产品默认、不放宽白名单、不宣称融合/暖双模。[报告](doc/reports/ASR-P0-Natural-meeting-two-pass-20261225.md)。
+
+- 2026-12-25 真实预热双模型4条原白名单短录音：SDK finish→唯一final 254–424ms，4/4低于500ms建议阈值（非物理松键）；首稳定461–1143ms全未达300ms。中文CER0/27→0/27；混语MER8/30→4/30。空输入/真实取消/受控1ms超时无提交且worker停止；RAM最低11.162GiB，非自然会议warm、非总体p95、保持原默认。 [报告](doc/reports/ASR-P0-Warm-two-pass-20261225.md)。
