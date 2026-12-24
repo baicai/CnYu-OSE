@@ -1,0 +1,181 @@
+{
+  "scope": "4 pre-declared existing public fixtures, no physical microphone or key; streaming profiles use 20ms wall-clock PCM; fault controls not independent accuracy samples; no text stored",
+  "profile": "stream-endpoint",
+  "initial_available_GiB": 11.73196792602539,
+  "stream_cold_ms": 10638.226199895144,
+  "refiner_cold_ms": null,
+  "refiner_initial_resources": null,
+  "completed": [
+    {
+      "cohort": "aishell-stratified-20261224",
+      "row": 358,
+      "fixture_sha256": "ab51c312c06c8769a675ddb7aed31d91b439f427e3f19334d8af0a4ad06ce177",
+      "seconds": 5.4760625,
+      "partial_events": 15,
+      "first_partial_from_clip_start_ms": 1355.5741000454873,
+      "first_stable_against_stream_draft_ms": 1355.5741000454873,
+      "draft_after_planned_end_ms": null,
+      "final_after_planned_end_ms": 10.560400085523725,
+      "units": 17,
+      "stream_edits": 2,
+      "refiner_edits": null,
+      "raw_text_changed": false,
+      "scored_units_changed": false,
+      "terminal_count": 1,
+      "endpoint_observed_in_chunks": 0,
+      "endpoint_first_chunk": null,
+      "endpoint_after_input_finished": false,
+      "endpoint_policy": "observe_only_sdk_defaults_no_reset",
+      "finish_signal_to_final_ms": 0.4859999753534794
+    },
+    {
+      "cohort": "aishell-stratified-20261224",
+      "row": 1076,
+      "fixture_sha256": "31beabae21bfe78e5d853d64cfde90b90d888a691b925eb7d8f8f5aa8ce8bd6e",
+      "seconds": 4.014,
+      "partial_events": 9,
+      "first_partial_from_clip_start_ms": 1345.2362001407892,
+      "first_stable_against_stream_draft_ms": 1345.2362001407892,
+      "draft_after_planned_end_ms": null,
+      "final_after_planned_end_ms": 41.52200021781027,
+      "units": 10,
+      "stream_edits": 1,
+      "refiner_edits": null,
+      "raw_text_changed": false,
+      "scored_units_changed": false,
+      "terminal_count": 1,
+      "endpoint_observed_in_chunks": 0,
+      "endpoint_first_chunk": null,
+      "endpoint_after_input_finished": false,
+      "endpoint_policy": "observe_only_sdk_defaults_no_reset",
+      "finish_signal_to_final_ms": 0.6019000429660082
+    },
+    {
+      "cohort": "ascend-mixed-20261224",
+      "row": 667,
+      "fixture_sha256": "2a1a75f1a57c20dd89077ef2cefa2c0fd948414196a2c2d4732d8e0c35b7e93a",
+      "seconds": 4.56,
+      "partial_events": 10,
+      "first_partial_from_clip_start_ms": 713.5678001213819,
+      "first_stable_against_stream_draft_ms": 713.5678001213819,
+      "draft_after_planned_end_ms": null,
+      "final_after_planned_end_ms": 256.74379989504814,
+      "units": 13,
+      "stream_edits": 1,
+      "refiner_edits": null,
+      "raw_text_changed": false,
+      "scored_units_changed": false,
+      "terminal_count": 1,
+      "endpoint_observed_in_chunks": 0,
+      "endpoint_first_chunk": null,
+      "endpoint_after_input_finished": false,
+      "endpoint_policy": "observe_only_sdk_defaults_no_reset",
+      "finish_signal_to_final_ms": 0.30349986627697945
+    },
+    {
+      "cohort": "ascend-mixed-20261224",
+      "row": 748,
+      "fixture_sha256": "db649e263cad3e365ae184c20151b109ddd3f94083dfdd09982077b86270d39e",
+      "seconds": 3.18,
+      "partial_events": 12,
+      "first_partial_from_clip_start_ms": 690.251899883151,
+      "first_stable_against_stream_draft_ms": 690.251899883151,
+      "draft_after_planned_end_ms": null,
+      "final_after_planned_end_ms": 63.18640010431409,
+      "units": 17,
+      "stream_edits": 4,
+      "refiner_edits": null,
+      "raw_text_changed": false,
+      "scored_units_changed": false,
+      "terminal_count": 1,
+      "endpoint_observed_in_chunks": 0,
+      "endpoint_first_chunk": null,
+      "endpoint_after_input_finished": false,
+      "endpoint_policy": "observe_only_sdk_defaults_no_reset",
+      "finish_signal_to_final_ms": 62.247300054877996
+    }
+  ],
+  "faults": {
+    "empty_input_no_commit": true,
+    "cancel_worker_stopped_no_commit": true
+  },
+  "natural_no_speech_not_tested": true,
+  "artifact": {
+    "archive_sha256": "bdf2c0f2474d34bf479871b0f298c74a6f6bf15f24a492dc5401aa3041811915",
+    "archive_bytes": 134370008,
+    "files": [
+      {
+        "name": "encoder.int8.onnx",
+        "size": 155278641,
+        "sha256": "aad87c04ae3a6332f14560f602b830bafa669e6d8f0db9879debc7c5071765c8"
+      },
+      {
+        "name": "decoder.onnx",
+        "size": 11309084,
+        "sha256": "fd2ac10c5936a1411f7a68e669e8cfec882b17791dd2ca44ab9baf69bb8ab855"
+      },
+      {
+        "name": "joiner.int8.onnx",
+        "size": 2581422,
+        "sha256": "82e88dad29301e29144565cd3b7347fa163f07ddb30ea60346b7c4c536adf4ba"
+      },
+      {
+        "name": "tokens.txt",
+        "size": 59240,
+        "sha256": "ad0df596d9cc60c90795409549ccf7d1c4f901bdc060dd6b2b067d9ef2fddfaf"
+      },
+      {
+        "name": "bpe.model",
+        "size": 359499,
+        "sha256": "f3858eb428e082d7e89f13b0711c7a2ce195fa98dd5b80879645d346fb3e01e7"
+      }
+    ],
+    "metadata": {
+      "encoder.int8.onnx": {
+        "onnx.infer": "onnxruntime.quant",
+        "model_type": "zipformer2",
+        "version": "1",
+        "model_author": "k2-fsa",
+        "comment": "streaming zipformer2",
+        "decode_chunk_len": "16",
+        "T": "29",
+        "num_encoder_layers": "2,2,4,5,4,2",
+        "encoder_dims": "192,256,512,768,512,256",
+        "cnn_module_kernels": "31,31,15,15,15,31",
+        "left_context_len": "256,128,64,32,64,128",
+        "query_head_dims": "32,32,32,32,32,32",
+        "value_head_dims": "12,12,12,12,12,12",
+        "num_heads": "4,4,4,8,4,4"
+      },
+      "decoder.onnx": {
+        "context_size": "2",
+        "vocab_size": "5000"
+      },
+      "joiner.int8.onnx": {
+        "onnx.infer": "onnxruntime.quant",
+        "joiner_dim": "512"
+      }
+    },
+    "source": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-x-asr-160ms-streaming-zipformer-transducer-zh-en-int8-2026-06-05.tar.bz2"
+  },
+  "preflight_available_gib": [
+    11.832374572753906,
+    11.782501220703125,
+    11.724754333496094
+  ],
+  "min_monitored_available_gib": 11.380783081054688,
+  "monitor_interval_ms": 200,
+  "hard_stop_gib": 6.01,
+  "model_worker_resources": [
+    {
+      "peak_ws_bytes": 303005696,
+      "peak_commit_bytes": 317820928
+    },
+    {
+      "peak_ws_bytes": 304635904,
+      "peak_commit_bytes": 318984192
+    }
+  ],
+  "memory_guard_stopped": false,
+  "filename_adapter": "hardlinks only; original decoder config and worker unchanged; no product or allowlist change"
+}

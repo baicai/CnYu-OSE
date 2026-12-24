@@ -50,3 +50,5 @@ Neal 确认的最新目标：不是集成微信，也不是自行从零训练 AS
 
 ### 160ms streaming release and target-speaker compatibility
 Official X-ASR bilingual 160ms INT8 (134,370,008 bytes no punctuation) is the next bounded same-clip experiment, not an established 300ms result. Installed 2.0.1 supports the X-ASR API but exact model execution awaits verification. VoxLock must use the official 1.1.1 compatible 79,084,924-byte pair, not 1.2; natural overlap acquisition remains blocked by 20MB evidence bounds. No download or default change. [Report](reports/ASR-P0-160ms-streaming-and-speaker-release-20261225.md).
+
+Official X-ASR 160ms verified actual four short clips: T29/stride16, all first stable 690-1356ms (all slower than prior), Mandarin CER 3/27 vs 0/27, mixed MER 5/30 vs 8/30. Preserve current default; smaller export stride does not equal faster stable first token. [Real test](reports/ASR-P0-X-ASR-160ms-real-comparison-20261225.md).
