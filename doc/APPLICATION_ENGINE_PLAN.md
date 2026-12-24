@@ -55,3 +55,6 @@ Official X-ASR 160ms verified actual four short clips: T29/stride16, all first s
 
 ### Real simultaneous overlap and target isolation: no default promotion
 Bounded actual source Range/FLAC frame CRC and exact sample offset now yields genuine 0.716s simultaneous labeled Mandarin with independent target reference under 3.48MB transfer. Compatible VoxLock 1.1.1 real output length matched but target ASR worsened 5/9 → 9/9 (empty), and isolation RTF approximately 4.89; do not count vanished interfering words as success. No compulsory isolation or new default; further separate opt-in research needs enrollment fidelity and multiple natural cases. [Evidence](reports/ASR-P0-Natural-overlap-voxlock-20261225.md).
+
+### Environment enhancement real streaming test
+Exact DPDFNet baseline online CPU 20.19s natural far-field sample: integrated raw 33/54 vs enhanced 38/54 CER, first stable 755→757ms, enhancement RTF ~0.117 but recognition deteriorates. No compulsory noise filter/default, no calibrated noise label. [Real evidence](reports/ASR-P0-Natural-meeting-DPDFNet-20261225.md).

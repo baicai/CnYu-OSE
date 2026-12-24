@@ -1,0 +1,60 @@
+{
+  "scope": "same fixed original natural AISHELL4 meeting, 7 sequential labeled intervals, five speakers, no overlap; direct 20ms paced SDK denoiser+ASR streaming, no hardware/mic, no waveform or transcript output; no known calibrated noise SNR",
+  "model_sha256": "debaf0e8893479fca91b8b4c1eae8db195aa8980ccc9012f5809fde2b738151a",
+  "sdk": "2.0.1",
+  "wav_sha256": "d970a80e4c46e4ffd014bb77b0c84f0c26fe3d10bb048b58e6b071804269e255",
+  "seconds": 20.19,
+  "asr_cold_ms": 1097.0910999458283,
+  "denoiser_cold_ms": 75.62969997525215,
+  "denoiser_frame_shift_samples": 160,
+  "raw": {
+    "reference_units": 54,
+    "edit_errors": 33,
+    "output_units": 21,
+    "partial_events": 15,
+    "first_nonempty_ms": 754.9670001026243,
+    "first_stable_ms": 754.9670001026243,
+    "finish_to_final_ms": 0.04160008393228054,
+    "clip_end_to_final_ms": 0.5084000900374974,
+    "total_wall_ms": 20190.50840009004,
+    "asr_compute_ms": 962.4488984700292,
+    "denoiser_compute_ms": 0.0,
+    "denoiser_flush_ms": 0.0,
+    "first_input_to_asr_audio_ms": 20.354700041934848,
+    "input_samples": 323040,
+    "asr_input_samples": 323040,
+    "committable_final_count": 1
+  },
+  "enhanced": {
+    "reference_units": 54,
+    "edit_errors": 38,
+    "output_units": 16,
+    "partial_events": 10,
+    "first_nonempty_ms": 756.7912000231445,
+    "first_stable_ms": 756.7912000231445,
+    "finish_to_final_ms": 1.2751000467687845,
+    "clip_end_to_final_ms": 2.3190001398312177,
+    "total_wall_ms": 20192.319000139832,
+    "asr_compute_ms": 953.699097968638,
+    "denoiser_compute_ms": 2367.3275993205607,
+    "denoiser_flush_ms": 1.1406000703573227,
+    "first_input_to_asr_audio_ms": 23.485700134187937,
+    "input_samples": 323040,
+    "asr_input_samples": 323040,
+    "committable_final_count": 1
+  },
+  "preflight_available_gib": [
+    10.752056121826172,
+    10.830657958984375,
+    10.734718322753906
+  ],
+  "min_available_gib": 10.346004486083984,
+  "resources": {
+    "peak_ws_bytes": 312172544,
+    "peak_commit_bytes": 327692288
+  },
+  "monitor_interval_ms": 200,
+  "hard_stop_gib": 6.01,
+  "worker_exit": 0,
+  "stderr_bytes": 0
+}

@@ -51,3 +51,5 @@ Neal 明确成熟组件优先直接集成，当前原 OSE 统一 SDK P1-10.01（
 - 2026-12-25: official X-ASR 160ms single-model candidate real Windows CPU 4/4; no default promotion. First stable 690-1356ms all slower, Mandarin 3/27 vs 0/27, mixed 5/30 vs 8/30, cold ready 10.64s. [Evidence](doc/reports/ASR-P0-X-ASR-160ms-real-comparison-20261225.md).
 
 - 2026-12-25: natural simultaneous AISHELL4 overlap acquired by exact bounded FLAC ranges, tested official VoxLock1.1.1 compatible SDK. Target CER 5/9→9/9, empty ASR after isolation, 2.665s source needed 13.20s isolation wall time. No default promotion. [Real report](doc/reports/ASR-P0-Natural-overlap-voxlock-20261225.md).
+
+- 2026-12-25: DPDFNet baseline genuine real-time online enhancement test on original 20.19s public meeting. CER 33/54→38/54, first stable 755→757ms; real-time light but no promotion. [Report](doc/reports/ASR-P0-Natural-meeting-DPDFNet-20261225.md).
