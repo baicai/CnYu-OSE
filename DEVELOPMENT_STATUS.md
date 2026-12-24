@@ -33,3 +33,5 @@
 Neal 明确成熟组件优先直接集成，当前原 OSE 统一 SDK P1-10.01（现有 TSK100）先提前开发：新增轻量 session 确认请求ID、有序partial/draft/final、取消/失败终态与晚到结果栅栏，六条状态单测实际通过。已证实 Sherpa-ONNX 2.0.1 本机端点/热词API和成熟官方双遍/Flutter示例，FunASR 官方二遍C++/协议能力。联合实测初始6.18GiB时 native worker 45s ready timeout，无新样本；随后经8GiB初始保护测7.87GiB单模型不启动。两轮都没有新推理结果，worker已回收；不称新硬件或新引擎验收。后续8GiB稳定时单模型顺序，运行期6GiB硬保护，显式双模型9GiB门槛，不降阈值。 [阶段证据](doc/reports/ASR-P0-COMMON-ENGINE-20261225.md) / [应用引擎方案](doc/APPLICATION_ENGINE_PLAN.md)。
 
 2026-12-25 后续真实研究：初始RAM恢复后，现有共同 session 通过Sherpa SDK endpoint观察模式的固定4样本（0/27普通话、8/30中英，首稳定439–1081ms、唯一final及真实空输入/取消通过；四个剪裁样本无SDK自动endpoint报告）。再独立串行FunASR refiner-only同四文件真实0/27、4/30、暖IPC40–67ms；一个混语样本更准，非同次双模型联动结果。所有研究进程退出，没有新下载；无默认产品变更。见[真实阶段证据](doc/reports/ASR-P0-COMMON-ENGINE-20261225.md)。
+
+- 2026-12-25 自然端点实际负结果：同5个固定公开原始样本、已核Sherpa 2.0.1/Zipformer单模型串行，SDK rule2从1.2秒缩至研究0.5秒，流中端点2→5（每个事件后仍有实际原录音高振幅内容）；AISHELL内部1.48秒反例及ASCEND短尾出现更多疑似过早拆分。两配置完整原句合并CER均1/40、MER均5/18，无准确率改善；两条≥0.68秒RMS代理自然尾均无流中端点。保显式finish，不采用0.5秒或把SDK片段自动提交。最低运行RAM9.53GiB、两进程退出。优先成熟独立VAD真实权重及自然数据验证，当前没有新下载，详见共同引擎报告。

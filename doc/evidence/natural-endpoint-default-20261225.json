@@ -1,0 +1,578 @@
+{
+  "sdk": "sherpa-onnx 2.0.1",
+  "profile": "default",
+  "rule1": 2.4,
+  "rule2": 1.2,
+  "rule3": 20.0,
+  "cold_ready_ms": 1428.18,
+  "start_available_gib": [
+    10.3,
+    10.3
+  ],
+  "min_running_available_gib": 9.93,
+  "model_sha256": {
+    "tokens.txt": "a8e0e4ec53810e433789b54a5c0134a7eaa2ffca595a6334d54c00da858841d3",
+    "joiner-epoch-99-avg-1.int8.onnx": "1ed689c5ed19dbaa725d9d191bb4822b5f4855a39e1ffd28cbc1f340d25b2ee0",
+    "decoder-epoch-99-avg-1.onnx": "2e3b5ec371f8899ee6acd829fd753ba45772df57a91bdf37cde3136354e7db7d",
+    "encoder-epoch-99-avg-1.int8.onnx": "8fa764187a261844f859d7143ebaa563af5d10adfece4c18a8f414c88cba2a9b"
+  },
+  "natural_quiet_proxy_all_20": [
+    {
+      "cohort": "aishell",
+      "index": 0,
+      "audio_sha256": "ab51c312c06c8769a675ddb7aed31d91b439f427e3f19334d8af0a4ad06ce177",
+      "duration_ms": 5476,
+      "quiet_tail_and_longest_ms": {
+        "200": [
+          0,
+          480
+        ],
+        "300": [
+          540,
+          540
+        ],
+        "500": [
+          880,
+          880
+        ]
+      }
+    },
+    {
+      "cohort": "aishell",
+      "index": 1,
+      "audio_sha256": "31beabae21bfe78e5d853d64cfde90b90d888a691b925eb7d8f8f5aa8ce8bd6e",
+      "duration_ms": 4014,
+      "quiet_tail_and_longest_ms": {
+        "200": [
+          440,
+          560
+        ],
+        "300": [
+          740,
+          740
+        ],
+        "500": [
+          760,
+          760
+        ]
+      }
+    },
+    {
+      "cohort": "aishell",
+      "index": 2,
+      "audio_sha256": "40d9795f338fe65596f77daf8dac2474231764ad2b8b4d708c03b544adf36680",
+      "duration_ms": 4667,
+      "quiet_tail_and_longest_ms": {
+        "200": [
+          640,
+          640
+        ],
+        "300": [
+          680,
+          680
+        ],
+        "500": [
+          720,
+          720
+        ]
+      }
+    },
+    {
+      "cohort": "aishell",
+      "index": 3,
+      "audio_sha256": "6dd7cb82808d9eca80869396eb466911563ecba1814f6d9e06139834fc204af8",
+      "duration_ms": 3885,
+      "quiet_tail_and_longest_ms": {
+        "200": [
+          660,
+          660
+        ],
+        "300": [
+          660,
+          660
+        ],
+        "500": [
+          980,
+          980
+        ]
+      }
+    },
+    {
+      "cohort": "aishell",
+      "index": 4,
+      "audio_sha256": "6366306fd4b114cb771ad0e36f4a7261ad6ec7a829f30b916ec52042b651e69d",
+      "duration_ms": 3091,
+      "quiet_tail_and_longest_ms": {
+        "200": [
+          520,
+          560
+        ],
+        "300": [
+          600,
+          600
+        ],
+        "500": [
+          620,
+          620
+        ]
+      }
+    },
+    {
+      "cohort": "aishell",
+      "index": 5,
+      "audio_sha256": "60df44735bbc6e734bd0d9681da769061e56a0185981a4b816da36219fb14a47",
+      "duration_ms": 2512,
+      "quiet_tail_and_longest_ms": {
+        "200": [
+          560,
+          620
+        ],
+        "300": [
+          600,
+          620
+        ],
+        "500": [
+          940,
+          940
+        ]
+      }
+    },
+    {
+      "cohort": "aishell",
+      "index": 6,
+      "audio_sha256": "c757b1da5f062fb424a38c4a07656c25fb2a5edfa5319c170be5a4bb79de3fa7",
+      "duration_ms": 8912,
+      "quiet_tail_and_longest_ms": {
+        "200": [
+          240,
+          700
+        ],
+        "300": [
+          540,
+          1480
+        ],
+        "500": [
+          560,
+          1600
+        ]
+      }
+    },
+    {
+      "cohort": "aishell",
+      "index": 7,
+      "audio_sha256": "03afb62eb667a325b311118fd9072afcfa2e165ccce1179cdf9a63b2ad98ae06",
+      "duration_ms": 3741,
+      "quiet_tail_and_longest_ms": {
+        "200": [
+          320,
+          480
+        ],
+        "300": [
+          560,
+          600
+        ],
+        "500": [
+          600,
+          620
+        ]
+      }
+    },
+    {
+      "cohort": "aishell",
+      "index": 8,
+      "audio_sha256": "9807a8778094a10078b95de571a0e2e57bd89121afa12cecf29a7afe4f422bdd",
+      "duration_ms": 6236,
+      "quiet_tail_and_longest_ms": {
+        "200": [
+          420,
+          680
+        ],
+        "300": [
+          560,
+          820
+        ],
+        "500": [
+          640,
+          880
+        ]
+      }
+    },
+    {
+      "cohort": "aishell",
+      "index": 9,
+      "audio_sha256": "b1f95a9403e0d1ce35f35ed8134fb20ac1a4065d7e702c87df3e5515f3a6be0c",
+      "duration_ms": 3555,
+      "quiet_tail_and_longest_ms": {
+        "200": [
+          360,
+          360
+        ],
+        "300": [
+          360,
+          360
+        ],
+        "500": [
+          540,
+          540
+        ]
+      }
+    },
+    {
+      "cohort": "aishell",
+      "index": 10,
+      "audio_sha256": "07f11c9ce39b84ba273931f57bc01900f22a401cc672fef1a16079ec1f0f1a6c",
+      "duration_ms": 3277,
+      "quiet_tail_and_longest_ms": {
+        "200": [
+          180,
+          240
+        ],
+        "300": [
+          360,
+          360
+        ],
+        "500": [
+          440,
+          520
+        ]
+      }
+    },
+    {
+      "cohort": "aishell",
+      "index": 11,
+      "audio_sha256": "e82664aa7727e386357fa404cdc237adf359d29a98cd970379f716816305c008",
+      "duration_ms": 5473,
+      "quiet_tail_and_longest_ms": {
+        "200": [
+          500,
+          580
+        ],
+        "300": [
+          520,
+          580
+        ],
+        "500": [
+          520,
+          580
+        ]
+      }
+    },
+    {
+      "cohort": "aishell",
+      "index": 12,
+      "audio_sha256": "d192715682932b2d3ec54be0c9a786247b3c0d3ca68c45a7c7d0ccb79394b81c",
+      "duration_ms": 5976,
+      "quiet_tail_and_longest_ms": {
+        "200": [
+          260,
+          520
+        ],
+        "300": [
+          660,
+          660
+        ],
+        "500": [
+          680,
+          680
+        ]
+      }
+    },
+    {
+      "cohort": "ascend",
+      "index": 0,
+      "audio_sha256": "2a1a75f1a57c20dd89077ef2cefa2c0fd948414196a2c2d4732d8e0c35b7e93a",
+      "duration_ms": 4560,
+      "quiet_tail_and_longest_ms": {
+        "200": [
+          60,
+          420
+        ],
+        "300": [
+          60,
+          480
+        ],
+        "500": [
+          140,
+          520
+        ]
+      }
+    },
+    {
+      "cohort": "ascend",
+      "index": 1,
+      "audio_sha256": "db649e263cad3e365ae184c20151b109ddd3f94083dfdd09982077b86270d39e",
+      "duration_ms": 3180,
+      "quiet_tail_and_longest_ms": {
+        "200": [
+          80,
+          140
+        ],
+        "300": [
+          80,
+          140
+        ],
+        "500": [
+          100,
+          180
+        ]
+      }
+    },
+    {
+      "cohort": "ascend",
+      "index": 2,
+      "audio_sha256": "e180871a973b8653370f82cd2210ce7c97fcedae4e6cba24c06d41abc6ae6b83",
+      "duration_ms": 3920,
+      "quiet_tail_and_longest_ms": {
+        "200": [
+          40,
+          220
+        ],
+        "300": [
+          40,
+          220
+        ],
+        "500": [
+          60,
+          420
+        ]
+      }
+    },
+    {
+      "cohort": "ascend",
+      "index": 3,
+      "audio_sha256": "78790bf6be2c3513ba1cbb6c4c9da1f92f7fb4dcee9d00490efd47090f6c2014",
+      "duration_ms": 2230,
+      "quiet_tail_and_longest_ms": {
+        "200": [
+          240,
+          240
+        ],
+        "300": [
+          300,
+          320
+        ],
+        "500": [
+          320,
+          400
+        ]
+      }
+    },
+    {
+      "cohort": "ascend",
+      "index": 4,
+      "audio_sha256": "69a3abe94210dfe8a55b64e602de0e74388b151c86dfdbfdbe47050e2d31cf7c",
+      "duration_ms": 6860,
+      "quiet_tail_and_longest_ms": {
+        "200": [
+          220,
+          260
+        ],
+        "300": [
+          240,
+          280
+        ],
+        "500": [
+          240,
+          300
+        ]
+      }
+    },
+    {
+      "cohort": "ascend",
+      "index": 5,
+      "audio_sha256": "77bb8feebc49cb50e22a39a951c0ccd2ea33c774583801d4e2948d78b420324b",
+      "duration_ms": 4450,
+      "quiet_tail_and_longest_ms": {
+        "200": [
+          100,
+          360
+        ],
+        "300": [
+          100,
+          380
+        ],
+        "500": [
+          160,
+          420
+        ]
+      }
+    },
+    {
+      "cohort": "ascend",
+      "index": 6,
+      "audio_sha256": "62cddb61b488fffebf2968c768269429a23d42d550d3d402ea713b8348ccd6da",
+      "duration_ms": 4700,
+      "quiet_tail_and_longest_ms": {
+        "200": [
+          0,
+          320
+        ],
+        "300": [
+          0,
+          360
+        ],
+        "500": [
+          0,
+          380
+        ]
+      }
+    }
+  ],
+  "results": [
+    {
+      "cohort": "aishell",
+      "index": 1,
+      "audio_sha256": "31beabae21bfe78e5d853d64cfde90b90d888a691b925eb7d8f8f5aa8ce8bd6e",
+      "duration_ms": 4014,
+      "quiet_tail_and_longest_ms": {
+        "200": [
+          440,
+          560
+        ],
+        "300": [
+          740,
+          740
+        ],
+        "500": [
+          760,
+          760
+        ]
+      },
+      "sdk_endpoints_before_finish": [],
+      "sdk_endpoint_after_explicit_finish": false,
+      "final_segment_units": 10,
+      "reference_units": 10,
+      "edit_errors": 0,
+      "emitted_segments": 1,
+      "processing_wall_ms": 216.91
+    },
+    {
+      "cohort": "aishell",
+      "index": 2,
+      "audio_sha256": "40d9795f338fe65596f77daf8dac2474231764ad2b8b4d708c03b544adf36680",
+      "duration_ms": 4667,
+      "quiet_tail_and_longest_ms": {
+        "200": [
+          640,
+          640
+        ],
+        "300": [
+          680,
+          680
+        ],
+        "500": [
+          720,
+          720
+        ]
+      },
+      "sdk_endpoints_before_finish": [],
+      "sdk_endpoint_after_explicit_finish": false,
+      "final_segment_units": 11,
+      "reference_units": 11,
+      "edit_errors": 0,
+      "emitted_segments": 1,
+      "processing_wall_ms": 284.73
+    },
+    {
+      "cohort": "aishell",
+      "index": 6,
+      "audio_sha256": "c757b1da5f062fb424a38c4a07656c25fb2a5edfa5319c170be5a4bb79de3fa7",
+      "duration_ms": 8912,
+      "quiet_tail_and_longest_ms": {
+        "200": [
+          240,
+          700
+        ],
+        "300": [
+          540,
+          1480
+        ],
+        "500": [
+          560,
+          1600
+        ]
+      },
+      "sdk_endpoints_before_finish": [
+        {
+          "input_ms": 3940,
+          "remaining_ms": 4972,
+          "later_above_rms300_proxy_ms": 2140,
+          "decoded_segment_units": 7
+        },
+        {
+          "input_ms": 7780,
+          "remaining_ms": 1132,
+          "later_above_rms300_proxy_ms": 380,
+          "decoded_segment_units": 10
+        }
+      ],
+      "sdk_endpoint_after_explicit_finish": false,
+      "final_segment_units": 2,
+      "reference_units": 19,
+      "edit_errors": 1,
+      "emitted_segments": 3,
+      "processing_wall_ms": 542.01
+    },
+    {
+      "cohort": "ascend",
+      "index": 0,
+      "audio_sha256": "2a1a75f1a57c20dd89077ef2cefa2c0fd948414196a2c2d4732d8e0c35b7e93a",
+      "duration_ms": 4560,
+      "quiet_tail_and_longest_ms": {
+        "200": [
+          60,
+          420
+        ],
+        "300": [
+          60,
+          480
+        ],
+        "500": [
+          140,
+          520
+        ]
+      },
+      "sdk_endpoints_before_finish": [],
+      "sdk_endpoint_after_explicit_finish": false,
+      "final_segment_units": 13,
+      "reference_units": 13,
+      "edit_errors": 2,
+      "emitted_segments": 1,
+      "processing_wall_ms": 284.84
+    },
+    {
+      "cohort": "ascend",
+      "index": 3,
+      "audio_sha256": "78790bf6be2c3513ba1cbb6c4c9da1f92f7fb4dcee9d00490efd47090f6c2014",
+      "duration_ms": 2230,
+      "quiet_tail_and_longest_ms": {
+        "200": [
+          240,
+          240
+        ],
+        "300": [
+          300,
+          320
+        ],
+        "500": [
+          320,
+          400
+        ]
+      },
+      "sdk_endpoints_before_finish": [],
+      "sdk_endpoint_after_explicit_finish": false,
+      "final_segment_units": 5,
+      "reference_units": 5,
+      "edit_errors": 3,
+      "emitted_segments": 1,
+      "processing_wall_ms": 103.31
+    }
+  ],
+  "limitations": [
+    "20ms RMS proxy is not VAD truth",
+    "no appended silence",
+    "audio fed in file order without physical real-time pacing",
+    "no hardware or product acceptance",
+    "research profile not a recommended default"
+  ]
+}

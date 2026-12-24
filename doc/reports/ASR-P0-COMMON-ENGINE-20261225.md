@@ -47,3 +47,11 @@
 已安装 SDK 2.0.1 的实际 from_transducer 签名确认 endpoint detection 默认关闭，启用后默认 rule1_min_trailing_silence=2.4s、rule2_min_trailing_silence=1.2s、rule3_min_utterance_length=20s。原四个经 SHA 验证的自然录音按20ms PCM RMS 检视，不输出语音或转录、没有生成/填充静音：按16位RMS<300的仅振幅代理，尾部连续安静段分别540、740、60、80ms，最长内部540、740、480、140ms。不能把低振幅当作VAD确认的静音，当前剪裁长度也不足默认有识别内容时1.2s尾端观察。
 
 本轮完成原TSK100三个真实附件及阶段评论读回后，实际可用RAM降到7.69GiB，低于既定单模型8GiB起始门槛。不启动端点阈值试验，不降资源保护，不添加静音或偷偷改变生产端点设置。下次资源允许，可在同一自然录音后做受控SDK rule2较短阈值评估（只研究观察；真实自动端点需另有自然停顿及误切分验证），当前仍是自动端点未验，显式finish保留。
+
+## 原始自然录音端点反例实测（2026-12-25，单模型串行）
+
+- 原 AISHELL-1 13条、ASCEND 7条固定公开 WAV 经原manifest及逐条SHA核验；不补静音、不改原输入。20ms PCM RMS<300仅代理：20条最长尾740ms，未满足SDK正常有识别内容的1.2s尾条件；AISHELL序号6存在内部最长1480ms且尾540ms。固定取AISHELL序号1/2（较长原始自然尾）、6（真实长内部间隔反例）和ASCEND序号0/3（较短尾对照）。同一已核Zipformer模型和已安装Sherpa 2.0.1，单模型独立进程、按原始PCM顺序输入；研究仅以SDK实际 is_endpoint/reset 观察段落，显式 input_finished 后结果单独统计。无模型下载、无个人录音、无物理设备实测。两进程独立退出；起始10.30/10.30和10.19/9.90GiB，最低运行9.93/9.53GiB，未触发8/6GiB资源保护。
+- SDK默认rule1=2.4、rule2=1.2、rule3=20s；对照仅rule2缩成研究0.5s。真实流中端点从2增至5；所有事件之后原录音仍存在明显振幅内容（RMS≥300代理，不能证明均为实际语音）。AISHELL长内部间隔反例默认在3940/7780ms分段；0.5s在1700/3300/7140ms，共多1段。两条740/680ms自然尾样本在两配置均无流中endpoint；ASCEND序号0研究阈值多2次分段，分别剩1900/620ms原录音，后续高振幅代理1140/460ms。未观察到足以证明真正自然收尾且无余音的SDK事件。
+- 同分母合并完整原句准确率：普通话两配置均1/40 CER=2.50%；混语均5/18 MER=27.78%。研究缩短阈值未改善全句识别，且更多疑似过早切分；不采用0.5s、不自动把任一SDK分段作为用户最终提交。保原显式finish和原SDK默认，不改现有产品。文件按顺序喂入未做真实物理按键或实时声音实验，不把冷ready或处理耗时当松键时延。
+- 下一优先：实际独立成熟VAD区分语音与非语音与自然末段，避免继续无证据调ASR端点阈值。官方 [Sherpa Silero VAD](https://k2-fsa.github.io/sherpa/onnx/vad/silero-vad.html) 提供16/8 kHz v5 ONNX约2.22MB；官方 [VAD + ASR 文件示例](https://github.com/k2-fsa/sherpa-onnx/blob/master/python-api-examples/vad-with-non-streaming-asr.py) 复用 VoiceActivityDetector，不自行发明检测器。当前未获取/核哈希该权重，实际匹配及许可仍未证，不进行新下载或宣称VAD已验。
+- 可复现脚本 source/engine/verify_natural_endpoint.py；每次按项目 D盘存储预检、原授权公开样本根/现有只读SDK环境，分别显式运行 default、research05，前者进程退出后才启动后者。实测聚合 [default](../evidence/natural-endpoint-default-20261225.json) SHA d3d7db76d82e89d1483b8a8d999a279dce824e36d95c15f788eb811cc1b45231、[research05](../evidence/natural-endpoint-research05-20261225.json) SHA 0a7f4da700e1414912311fcfcf15cd7234e52d2f2951b8d1a1e6f8b6aa03d179。只含数值、公开样本序号/指纹和模型SHA，不含语音、识别/参考文本、私人设备信息。
