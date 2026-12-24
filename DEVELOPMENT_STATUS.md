@@ -49,3 +49,5 @@ Neal 明确成熟组件优先直接集成，当前原 OSE 统一 SDK P1-10.01（
 - 2026-12-25 Zipformer首稳定约束实核：原INT8 encoder实物T39/stride32、Sherpa2.0.1同tag从图meta读取并等待模型块；10ms特征帧导致首次约400ms特征窗口量级，无法靠任意PCM块设置保证300ms。真实官方TextGrid预选了0.716s同时重叠/独立13.58s匿名目标参考，源录音晚段未下载；安装SDK确有VoxLock、diarization、embedding接口，权重未装/未测，研究不默认自动参考。 [报告](doc/reports/ASR-P0-Streaming-window-speaker-target-20261225.md)。
 
 - 2026-12-25: official X-ASR 160ms single-model candidate real Windows CPU 4/4; no default promotion. First stable 690-1356ms all slower, Mandarin 3/27 vs 0/27, mixed 5/30 vs 8/30, cold ready 10.64s. [Evidence](doc/reports/ASR-P0-X-ASR-160ms-real-comparison-20261225.md).
+
+- 2026-12-25: natural simultaneous AISHELL4 overlap acquired by exact bounded FLAC ranges, tested official VoxLock1.1.1 compatible SDK. Target CER 5/9→9/9, empty ASR after isolation, 2.665s source needed 13.20s isolation wall time. No default promotion. [Real report](doc/reports/ASR-P0-Natural-overlap-voxlock-20261225.md).

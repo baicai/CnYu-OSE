@@ -1,0 +1,55 @@
+{
+  "scope": "one fixed original natural simultaneous two-voice meeting excerpt, anonymous independent 3s same-target reference; offline local warm replay, no physical key, no waveform or transcript output",
+  "sdk": "2.0.1",
+  "model_version": "1.1.1",
+  "input_samples": 42636,
+  "output_samples": 42636,
+  "reference_samples": 48000,
+  "denoiser_cold_ms": 4382.647899910808,
+  "denoiser_first_output_ms": 224.9952000565827,
+  "denoiser_run_compute_ms": 13019.92930052802,
+  "denoiser_flush_ms": 136.87589997425675,
+  "denoiser_total_wall_ms": 13201.215200126171,
+  "asr_cold_ms": 3112.4017001129687,
+  "original": {
+    "output_units": 7,
+    "target_edits": 5,
+    "target_units": 9,
+    "interferer_full_phrase_present": false,
+    "interferer_unique_chars_present_count": 1,
+    "interferer_unique_chars_reference_count": 3,
+    "first_stable_ms": 781.0716999229044,
+    "first_nonempty_ms": 781.0716999229044,
+    "finish_to_final_ms": 0.13819988816976547,
+    "clip_end_to_final_ms": 60.57629990018904
+  },
+  "isolated": {
+    "output_units": 0,
+    "target_edits": 9,
+    "target_units": 9,
+    "interferer_full_phrase_present": false,
+    "interferer_unique_chars_present_count": 0,
+    "interferer_unique_chars_reference_count": 3,
+    "first_stable_ms": null,
+    "first_nonempty_ms": null,
+    "finish_to_final_ms": 0.1314000692218542,
+    "clip_end_to_final_ms": 34.59880011714995
+  },
+  "denoiser_output_float32_pcm_sha256": "7fca2c834f20bb79ae3193fbb1ac70882eed060f9071e78d5b81563b3d527f01",
+  "asr_after_separation_not_combined_realtime_pipeline": true,
+  "preflight_available_gib": [
+    11.972728729248047,
+    11.967231750488281,
+    11.915550231933594
+  ],
+  "min_available_gib": 11.56728744506836,
+  "resources": {
+    "peak_ws_bytes": 320000000,
+    "peak_commit_bytes": 331493376
+  },
+  "monitor_interval_ms": 200,
+  "hard_stop_gib": 6.01,
+  "worker_exit": 0,
+  "stderr_bytes": 0,
+  "reference_fallback_warning": false
+}

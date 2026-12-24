@@ -1,0 +1,258 @@
+{
+  "dataset": "AISHELL-4 OpenSLR111 CC BY-SA4.0",
+  "revision": "c059452",
+  "source_record": "S_R004S01C01",
+  "source_bytes": 239206836,
+  "etag": "\"0d1acc0af9a3e25135bc661b1bee8ec62f7c6907717d0ac1e700cd4e72e38362\"",
+  "network_audio_bytes": 3324610,
+  "annotation_bytes": 88876,
+  "annotation_sha256": "0cad5eb74526f99cc72e330f83cd59115298c2cadc60eaa71e3102d6d62ec51f",
+  "reference_ordinal": 0,
+  "interferer_ordinal": 2,
+  "reference": {
+    "samples": [
+      490042,
+      538042
+    ],
+    "source_encoded_frames": [
+      425,
+      467
+    ],
+    "byte_range": [
+      3242132,
+      3592981
+    ],
+    "range_sha256": "d18a4df86ffba0c72d87270adc3a8a915307c624489333e2ad950fd0ceb571d2",
+    "pcm_sha256": "04453d1fcec75be2af28f6986e600fb3b6603e24b4e2b74d37485b6d8a8246fd",
+    "sample_count": 48000
+  },
+  "overlap": {
+    "samples": [
+      8057343,
+      8099979
+    ],
+    "source_encoded_frames": [
+      6994,
+      7031
+    ],
+    "byte_range": [
+      52405409,
+      52676610
+    ],
+    "range_sha256": "748f2bf706a3de9d6aed18869bbea0fcbca942cb67268ae6039999de24647b2b",
+    "pcm_sha256": "af6dcf436480f794b21309df1fe5563acb9a9c1f58ac8c19fdaec5863be628ac",
+    "sample_count": 42636
+  },
+  "target_label_seconds": [
+    504.04911726966134,
+    506.2487
+  ],
+  "interferer_label_seconds": [
+    503.58391,
+    504.76501089539875
+  ],
+  "reference_label_seconds": [
+    30.62762,
+    44.20657
+  ],
+  "overlap_seconds": 0.715893625737408,
+  "selected_channel": 0,
+  "source_channels": 8,
+  "range_requests": [
+    {
+      "range": [
+        0,
+        65535
+      ],
+      "sha256": "38cb9b659930dd5e30c7f9b855c77f40c6e1f01806a2f2d5ce2ac50d3cb38891",
+      "bytes": 65536
+    },
+    {
+      "range": [
+        8288,
+        23869
+      ],
+      "sha256": "0051c6b22a3e752b50e3f9c001a704642acf8d56ed75f09042e019f74e31dddf",
+      "bytes": 15582
+    },
+    {
+      "range": [
+        119500701,
+        119631772
+      ],
+      "sha256": "03f54135c2773c3f79f64b4eb15a0e3d7f20bfbbb5d51887f0227ba35a2f683f",
+      "bytes": 131072
+    },
+    {
+      "range": [
+        59714325,
+        59845396
+      ],
+      "sha256": "e29791800138979f07ecf649d868f525a2a503d7b8e31688441baa02be1311d3",
+      "bytes": 131072
+    },
+    {
+      "range": [
+        29820621,
+        29951692
+      ],
+      "sha256": "f42df83facf42c39e10d7b41b7e893ac920b70fb7852b6487eb704f9d955c409",
+      "bytes": 131072
+    },
+    {
+      "range": [
+        14875158,
+        15006229
+      ],
+      "sha256": "6a86526c4d8519c507e7ac35df778ccecbb6d7067cb8e51ea85f53806f7898e9",
+      "bytes": 131072
+    },
+    {
+      "range": [
+        7401429,
+        7532500
+      ],
+      "sha256": "d760e2d939086afe35e014eb366859a10c3b5743ba774b377a286df47e5f6a71",
+      "bytes": 131072
+    },
+    {
+      "range": [
+        3664351,
+        3795422
+      ],
+      "sha256": "cc55049ca0d302f8b4f5b15bd356ae1d4b8475bc2db81f9297253d720e68c2ef",
+      "bytes": 131072
+    },
+    {
+      "range": [
+        1797566,
+        1928637
+      ],
+      "sha256": "9352de7bdf8b553ad58410aaf516ae4c542becea0b44a45066161b7602e895e8",
+      "bytes": 131072
+    },
+    {
+      "range": [
+        2731961,
+        2863032
+      ],
+      "sha256": "83134a90dd4992e76a174119f9d7a6661939a0f984991af28dcf96b74df702c3",
+      "bytes": 131072
+    },
+    {
+      "range": [
+        3200134,
+        3331205
+      ],
+      "sha256": "93259e3305bb56c27b85295c6f8e63d5398f3b49332b1a395143e028362248a6",
+      "bytes": 131072
+    },
+    {
+      "range": [
+        3430012,
+        3561083
+      ],
+      "sha256": "bb089fa03b04554336ccf2f1cf0ec5338aad82badeb28b9e21fe08873b421d55",
+      "bytes": 131072
+    },
+    {
+      "range": [
+        3548921,
+        3679992
+      ],
+      "sha256": "83ebb8eefa485cd04db98af6707a425f535e8955baa1c11f0beae086e99cd82d",
+      "bytes": 131072
+    },
+    {
+      "range": [
+        3242132,
+        3592981
+      ],
+      "sha256": "d18a4df86ffba0c72d87270adc3a8a915307c624489333e2ad950fd0ceb571d2",
+      "bytes": 350850
+    },
+    {
+      "range": [
+        44762604,
+        44893675
+      ],
+      "sha256": "f9f62448164a898c59888b5cfbad9d1de00ae6981096643ad08381ab23a55524",
+      "bytes": 131072
+    },
+    {
+      "range": [
+        52238090,
+        52369161
+      ],
+      "sha256": "9b0ceec12dc35d29683a0a5b56cd6c1a03f8033a88f397fe2e01f74dfee02f61",
+      "bytes": 131072
+    },
+    {
+      "range": [
+        55974472,
+        56105543
+      ],
+      "sha256": "7230867ce91c35551b11d70c13d29a6ad8eaec74cf8e4dc2479387bb9ee8040e",
+      "bytes": 131072
+    },
+    {
+      "range": [
+        54106938,
+        54238009
+      ],
+      "sha256": "983797fb52579cd05d15c2faddfc1be99530b5db41e447443e697e71d1bb608b",
+      "bytes": 131072
+    },
+    {
+      "range": [
+        53172675,
+        53303746
+      ],
+      "sha256": "20f3ad4666bc925800eb3a1e1933e88824a0bc84d29fb68fdad262a72cb1d4a7",
+      "bytes": 131072
+    },
+    {
+      "range": [
+        52704801,
+        52835872
+      ],
+      "sha256": "50624cb51aff0d5e226b0ff5e9a3c7756869ac277f59a109b6cd0a98b2b233f5",
+      "bytes": 131072
+    },
+    {
+      "range": [
+        52470960,
+        52602031
+      ],
+      "sha256": "92309c68a60fb8dce7ef796c35cfc17032a201e90b7ef7b8521380b873abafe4",
+      "bytes": 131072
+    },
+    {
+      "range": [
+        52354481,
+        52485552
+      ],
+      "sha256": "51fd13e31cb15c28a01e130ba37c9d5ac80556c6610c6ae63fa11a338c41965d",
+      "bytes": 131072
+    },
+    {
+      "range": [
+        52583377,
+        52714448
+      ],
+      "sha256": "b11f79d6fcb5d422c14022d5cfc330b57dfdb61b108c2a75ade30b04805f6ed1",
+      "bytes": 131072
+    },
+    {
+      "range": [
+        52405409,
+        52676610
+      ],
+      "sha256": "748f2bf706a3de9d6aed18869bbea0fcbca942cb67268ae6039999de24647b2b",
+      "bytes": 271202
+    }
+  ],
+  "initial_prefix_control_equal": true,
+  "target_chars": 9,
+  "interferer_chars": 3
+}
