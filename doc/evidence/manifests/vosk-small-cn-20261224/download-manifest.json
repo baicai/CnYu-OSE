@@ -1,0 +1,18 @@
+[
+  {
+    "name": "vosk-model-small-cn-0.22.zip",
+    "size": 43898754,
+    "url": "https://alphacephei.com/vosk/models/vosk-model-small-cn-0.22.zip",
+    "sourceETag": "626ecdbc-29dd782",
+    "publishedSha256": "",
+    "localSha256": "3af8b0e7e0f835ae9d414ce5df580237a3cfb08d586c9fbbb0f7ff29ad5b14ba"
+  },
+  {
+    "name": "vosk-0.3.45-py3-none-win_amd64.whl",
+    "size": 13997596,
+    "url": "https://files.pythonhosted.org/packages/c0/4c/deb0861f7da9696f8a255f1731bb73e9412cca29c4b3888a3fcb2a930a59/vosk-0.3.45-py3-none-win_amd64.whl",
+    "sourceETag": "9cdb7f2ec1d2d595e1e210c1687aef66",
+    "publishedSha256": "6994ddc68556c7e5730c3b6f6bad13320e3519b13ce3ed2aa25a86724e7c10ac",
+    "localSha256": "6994ddc68556c7e5730c3b6f6bad13320e3519b13ce3ed2aa25a86724e7c10ac"
+  }
+]

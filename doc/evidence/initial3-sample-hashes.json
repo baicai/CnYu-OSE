@@ -1,0 +1,20 @@
+{
+  "source_manifest_sha256": "517e3992d9cf155d4f8986524ff4e27475756796113133f2f8fc584865b0e87a",
+  "samples": [
+    {
+      "public_row_index": 0,
+      "audio_sha256": "46dbc998c9d1d48111267c40741dd3200f2e5bcf4075f8c4c97f4451160dce50",
+      "bytes": 134570
+    },
+    {
+      "public_row_index": 1,
+      "audio_sha256": "5760c7ace0923a499f605d373011c7aaf658e304a0999a493c63669c756384e1",
+      "bytes": 131724
+    },
+    {
+      "public_row_index": 2,
+      "audio_sha256": "2c566703c6b1b075568cac56810846a48bb127c740d7a36de66084816035dd42",
+      "bytes": 128044
+    }
+  ]
+}

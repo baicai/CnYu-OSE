@@ -1,0 +1,40 @@
+{
+  "source_manifest_sha256": "4b6e2ff1ed116a81d1002fde09cd5918bc57e3b3f484700340286c2cffd6e305",
+  "samples": [
+    {
+      "public_row_index": 667,
+      "audio_sha256": "2a1a75f1a57c20dd89077ef2cefa2c0fd948414196a2c2d4732d8e0c35b7e93a",
+      "bytes": 145964
+    },
+    {
+      "public_row_index": 748,
+      "audio_sha256": "db649e263cad3e365ae184c20151b109ddd3f94083dfdd09982077b86270d39e",
+      "bytes": 101804
+    },
+    {
+      "public_row_index": 917,
+      "audio_sha256": "e180871a973b8653370f82cd2210ce7c97fcedae4e6cba24c06d41abc6ae6b83",
+      "bytes": 125482
+    },
+    {
+      "public_row_index": 989,
+      "audio_sha256": "78790bf6be2c3513ba1cbb6c4c9da1f92f7fb4dcee9d00490efd47090f6c2014",
+      "bytes": 71410
+    },
+    {
+      "public_row_index": 1081,
+      "audio_sha256": "69a3abe94210dfe8a55b64e602de0e74388b151c86dfdbfdbe47050e2d31cf7c",
+      "bytes": 219564
+    },
+    {
+      "public_row_index": 1153,
+      "audio_sha256": "77bb8feebc49cb50e22a39a951c0ccd2ea33c774583801d4e2948d78b420324b",
+      "bytes": 142444
+    },
+    {
+      "public_row_index": 1247,
+      "audio_sha256": "62cddb61b488fffebf2968c768269429a23d42d550d3d402ea713b8348ccd6da",
+      "bytes": 150444
+    }
+  ]
+}

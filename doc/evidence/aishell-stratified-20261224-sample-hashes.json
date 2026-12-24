@@ -1,0 +1,70 @@
+{
+  "source_manifest_sha256": "c36d177fcda607fb58c8db82718de74d342b2b0ecdfacbc112486ed0030fa45d",
+  "samples": [
+    {
+      "public_row_index": 358,
+      "audio_sha256": "ab51c312c06c8769a675ddb7aed31d91b439f427e3f19334d8af0a4ad06ce177",
+      "bytes": 175278
+    },
+    {
+      "public_row_index": 1076,
+      "audio_sha256": "31beabae21bfe78e5d853d64cfde90b90d888a691b925eb7d8f8f5aa8ce8bd6e",
+      "bytes": 128492
+    },
+    {
+      "public_row_index": 1794,
+      "audio_sha256": "40d9795f338fe65596f77daf8dac2474231764ad2b8b4d708c03b544adf36680",
+      "bytes": 149388
+    },
+    {
+      "public_row_index": 2511,
+      "audio_sha256": "6dd7cb82808d9eca80869396eb466911563ecba1814f6d9e06139834fc204af8",
+      "bytes": 124364
+    },
+    {
+      "public_row_index": 3229,
+      "audio_sha256": "6366306fd4b114cb771ad0e36f4a7261ad6ec7a829f30b916ec52042b651e69d",
+      "bytes": 98950
+    },
+    {
+      "public_row_index": 3946,
+      "audio_sha256": "60df44735bbc6e734bd0d9681da769061e56a0185981a4b816da36219fb14a47",
+      "bytes": 80428
+    },
+    {
+      "public_row_index": 4664,
+      "audio_sha256": "c757b1da5f062fb424a38c4a07656c25fb2a5edfa5319c170be5a4bb79de3fa7",
+      "bytes": 285232
+    },
+    {
+      "public_row_index": 5382,
+      "audio_sha256": "03afb62eb667a325b311118fd9072afcfa2e165ccce1179cdf9a63b2ad98ae06",
+      "bytes": 119756
+    },
+    {
+      "public_row_index": 6099,
+      "audio_sha256": "9807a8778094a10078b95de571a0e2e57bd89121afa12cecf29a7afe4f422bdd",
+      "bytes": 199598
+    },
+    {
+      "public_row_index": 6817,
+      "audio_sha256": "b1f95a9403e0d1ce35f35ed8134fb20ac1a4065d7e702c87df3e5515f3a6be0c",
+      "bytes": 113804
+    },
+    {
+      "public_row_index": 119,
+      "audio_sha256": "07f11c9ce39b84ba273931f57bc01900f22a401cc672fef1a16079ec1f0f1a6c",
+      "bytes": 104908
+    },
+    {
+      "public_row_index": 837,
+      "audio_sha256": "e82664aa7727e386357fa404cdc237adf359d29a98cd970379f716816305c008",
+      "bytes": 175176
+    },
+    {
+      "public_row_index": 1554,
+      "audio_sha256": "d192715682932b2d3ec54be0c9a786247b3c0d3ca68c45a7c7d0ccb79394b81c",
+      "bytes": 191278
+    }
+  ]
+}

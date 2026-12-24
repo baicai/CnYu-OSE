@@ -1,0 +1,117 @@
+{
+  "source_sha256": {
+    "three_engine": "da0a4af1c5742d26082976bd3c1d1a4b1b27045c4ec402e9f32e245ab2e49d6b",
+    "mixed_pair": "74eeae13f9c7346c2ca8072c88b6058049e00df4a8f8cceac35a00d26f0b6f3b"
+  },
+  "mandarin": {
+    "first10": {
+      "n": 10,
+      "ref_characters": 123,
+      "sensevoice": {
+        "errors": 10,
+        "cer": 0.08130081300813008
+      },
+      "zipformer": {
+        "errors": 2,
+        "cer": 0.016260162601626018
+      },
+      "vosk": {
+        "errors": 12,
+        "cer": 0.0975609756097561
+      }
+    },
+    "all13": {
+      "n": 13,
+      "ref_characters": 173,
+      "sensevoice": {
+        "errors": 10,
+        "cer": 0.057803468208092484
+      },
+      "zipformer": {
+        "errors": 3,
+        "cer": 0.017341040462427744
+      },
+      "vosk": {
+        "errors": 16,
+        "cer": 0.09248554913294797
+      }
+    }
+  },
+  "mixed": {
+    "sensevoice": {
+      "ref_units": 107,
+      "edits": 13,
+      "mer": 0.12149532710280374,
+      "ref_counts": {
+        "han": 91,
+        "latin": 16,
+        "num": 0
+      },
+      "stream_edits": {
+        "han": 4,
+        "latin": 10,
+        "num": 0
+      }
+    },
+    "zipformer": {
+      "ref_units": 107,
+      "edits": 27,
+      "mer": 0.2523364485981308,
+      "ref_counts": {
+        "han": 91,
+        "latin": 16,
+        "num": 0
+      },
+      "stream_edits": {
+        "han": 17,
+        "latin": 13,
+        "num": 0
+      }
+    },
+    "vosk": {
+      "ref_units": 107,
+      "edits": 49,
+      "mer": 0.45794392523364486,
+      "ref_counts": {
+        "han": 91,
+        "latin": 16,
+        "num": 0
+      },
+      "stream_edits": {
+        "han": 46,
+        "latin": 16,
+        "num": 0
+      }
+    }
+  },
+  "mixed_latency": {
+    "sv_whole_ipc_ms": [
+      318.616,
+      347.646
+    ],
+    "sv_rtf": [
+      0.072,
+      0.1
+    ],
+    "sv_worker_cpu_ms": [
+      421.875,
+      656.25
+    ],
+    "zip_first_stable_ms": [
+      754.542,
+      1075.203
+    ],
+    "zip_planned_end_ms": [
+      1.263,
+      23.244
+    ],
+    "zip_ipc_rtf": [
+      0.064,
+      0.072
+    ],
+    "zip_worker_cpu_ms": [
+      734.375,
+      1078.125
+    ]
+  }
+}

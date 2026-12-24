@@ -1,0 +1,170 @@
+[
+  {
+    "kind": "report",
+    "file": "doc/reports/ASR-P0-installed-SenseVoice-baseline-20261224.md",
+    "source_sha256": "f3261895115cf9b29704b175f19d91f9fa3c5f5809177f1cf79941ab4bf1273e",
+    "repo_sha256": "f499f0479ca92e43a1f62a4e3866d152125c2704252455cecc03f62816115cdb"
+  },
+  {
+    "kind": "report",
+    "file": "doc/reports/ASR-P0-Zipformer-streaming-baseline-20261224.md",
+    "source_sha256": "25644b8d52d39b615eb5abe07db5c683ee0df4e8576daf595d452137a3e7737f",
+    "repo_sha256": "06191c81e16b641eab71cc7e3dbffd4cccbff2ea01d65e05b920ed455290e229"
+  },
+  {
+    "kind": "report",
+    "file": "doc/reports/ASR-P0-paired-AISHELL-evaluation-20261224.md",
+    "source_sha256": "3e1cf45bdbe52538eaf09cd475bd0bc11bc32342f5efb8658352227a5920fb44",
+    "repo_sha256": "8438b562aaad2a05315bdbc4879fe3c18f59cf48bb27bb71bc4b2f210f1e7ca7"
+  },
+  {
+    "kind": "report",
+    "file": "doc/reports/ASR-P0-ASCEND-mixed-conversation-20261224.md",
+    "source_sha256": "85987795532252f3f1db5d136ebcc802cc38c2225007bd4550d541ced2bd66dd",
+    "repo_sha256": "0df95ea105ada7349af9e96f1d90c456564e5c1449b2c92bc41d959d9a2d1cb8"
+  },
+  {
+    "kind": "report",
+    "file": "doc/reports/ASR-HARDWARE-TIMING-20261224.md",
+    "source_sha256": "8a8ff39db610ae3986d06e28edaabf584ad0eafc2b4bcfd21901a18741da5b52",
+    "repo_sha256": "cf0553226cde89ed60ad6c6e6fc6f44aa909770bcd99e883bf6a7d7cccdc2483"
+  },
+  {
+    "kind": "report",
+    "file": "doc/reports/ASR-P0-three-engine-Vosk-comparison-20261224.md",
+    "source_sha256": "352258cde67a401394c47bceb6a9c57dac199fb29bc48353c217ce34664a3196",
+    "repo_sha256": "ea1db36ff89db7726c8c8151922b61b5f9b5f5da393d337e11a36b1613438595"
+  },
+  {
+    "kind": "report",
+    "file": "doc/reports/ASR-P0-framework-license-benchmark-20261224.md",
+    "source_sha256": "83f0b89c7731534c071c40cfe9386ec4614346e8dccc61becbceb7c842b98bed",
+    "repo_sha256": "14173b62c4e0db2e7f2ee63531d2003c741d0b9afc8a247d16145ad310558d90"
+  },
+  {
+    "kind": "research_script",
+    "file": "source/benchmarks/benchmark-installed-worker.py",
+    "source_sha256": "fbdbde1f3300b6b9f1fe273545ba2accc8b33845b4a1adfe4cea2004364f6fa9",
+    "repo_sha256": "b8a86b0532527d7975081c70b42ae9087cdabf7f51981b40021235f6b32e2bc2"
+  },
+  {
+    "kind": "research_script",
+    "file": "source/benchmarks/benchmark-zipformer-stream.py",
+    "source_sha256": "c9a07ccab604a165f679d01371f9a0a043593e4930197db21f3278b5b0ec6a73",
+    "repo_sha256": "b615ecba4ef731ea70efe80e6e5e66d6d7685397cf04042b058d9cbb99eaaca6"
+  },
+  {
+    "kind": "research_script",
+    "file": "source/benchmarks/zipformer-stream-worker.py",
+    "source_sha256": "6e6acd21a0c72ee28d808cf0c0edf51fec59955cc4287fbf757a3bdb365d2eaf",
+    "repo_sha256": "6a20214374968d2ee0eb219bc033b6e86405cb1087d90c7bdf79c984f2911013"
+  },
+  {
+    "kind": "research_script",
+    "file": "source/benchmarks/aishell-stratified-20261224/benchmark-sensevoice-stratified.py",
+    "source_sha256": "3237a9b1060c5389ab53ae76ec692e636bd1e3bb6ed8e99343dfe12734ec7821",
+    "repo_sha256": "6723acff6c09a3aa90270f51e91d8522be46a25837968be5751fc138668a5b70"
+  },
+  {
+    "kind": "research_script",
+    "file": "source/benchmarks/aishell-stratified-20261224/benchmark-zipformer-stratified.py",
+    "source_sha256": "bb4ebf2850a5d590b5b2c71e657b8dc7e44f982093e4d77dbe6738dbce2a90de",
+    "repo_sha256": "d9a58670ef0fb22e704cde449a6e88419b20a0d198ad46260706ecc90faddb1f"
+  },
+  {
+    "kind": "research_script",
+    "file": "source/benchmarks/ascend-mixed-20261224/benchmark-sensevoice-mixed.py",
+    "source_sha256": "dd22907e9933633b5c6c2ea2dd05e90b30d5bb775664f16fc173c79409c29aa9",
+    "repo_sha256": "adc4ee856224156adc411dbc30a69bdcac65f5a98e2139bb941c85d4d19dd163"
+  },
+  {
+    "kind": "research_script",
+    "file": "source/benchmarks/ascend-mixed-20261224/benchmark-zipformer-mixed.py",
+    "source_sha256": "da62968cce3c919ffd39bfd384ec77de81e2e41f08f65cee8642db4d0fa56aec",
+    "repo_sha256": "cdd93cd5d44ab3f842d8e42d12a060e682fa4a0da41dc30d806b111f68401884"
+  },
+  {
+    "kind": "research_script",
+    "file": "source/benchmarks/ascend-mixed-20261224/score-mixed-pairs.py",
+    "source_sha256": "986700801db29cbee4792c75098d58614d3a1f4585c1b231a0002960bcd616c9",
+    "repo_sha256": "26df925365d7faec6f68b1ae8c829d12d66cd1701465f64eb0253b933614ba56"
+  },
+  {
+    "kind": "research_script",
+    "file": "source/benchmarks/hardware-timing-20261224/parse_timing.py",
+    "source_sha256": "03c160c5b590b52958add95e679cff034554f63c3d9f5ef8e3b25e580aead518",
+    "repo_sha256": "6110d4e9edb55433d39d1774ff217c46ea783ccd806f40ff71f61d7a97fab99e"
+  },
+  {
+    "kind": "research_script",
+    "file": "source/benchmarks/vosk-small-cn-20261224/benchmark-vosk-stream.py",
+    "source_sha256": "2a5f4fce1176cc1259061877c572606ac12c4de2cb5961e572333a6aee336bf6",
+    "repo_sha256": "dc7a27199013fefb1c5a25e33d19938b65116732d22adee82e353deeeaa9ddc4"
+  },
+  {
+    "kind": "research_script",
+    "file": "source/benchmarks/vosk-small-cn-20261224/extract-official-vosk.py",
+    "source_sha256": "2b7f48ac5649aae16b8d3a49af33088769eb0b724c7930eba959a3103c5b8792",
+    "repo_sha256": "c3d2bc2b3bd1f7a76ff5443aa389470181905195ee3e186c9a3251c81789a8da"
+  },
+  {
+    "kind": "research_script",
+    "file": "source/benchmarks/vosk-small-cn-20261224/score-three-engines.py",
+    "source_sha256": "98659e51a840e81efbf2722d85d5d6778521e48223729ed91bdc4397bbbbf3cc",
+    "repo_sha256": "026d4188334bd5ddddeec9deffef98d6e51049b28f6a56c48303fa944a1f0768"
+  },
+  {
+    "kind": "research_script",
+    "file": "source/benchmarks/vosk-small-cn-20261224/vosk-stream-worker.py",
+    "source_sha256": "0296e3ba5aa8834d2029637925ed5efa2ed0a78577fefe18fecc7945770dd115",
+    "repo_sha256": "d33765511fe36bb85a589076ebf08ba440b1baf759eecb007e4679fe9dc11d01"
+  },
+  {
+    "kind": "research_script",
+    "file": "source/benchmarks/soak-20261224/soak.py",
+    "source_sha256": "da493684883dc6a1ca796c3b668749ff89c95bbddaf140a296cf984e0dfd0620",
+    "repo_sha256": "dc53aa8de913778dee80710227080186bcddc9fed52c308246bf4dcdac0c42d6"
+  },
+  {
+    "kind": "plan",
+    "file": "doc/RESEARCH_PLAN.md",
+    "source_sha256": "b4af2f5eeae4b4cd5ad386f2547b0f8733f61a883a01e79efd86fde1c8aab04f",
+    "repo_sha256": "6789ca9f45d301163420a6708bbe360753be9bee6428c71373871b6f48360412"
+  },
+  {
+    "kind": "manifest",
+    "file": "doc/evidence/manifests/zipformer-98590b7/official-manifest.json",
+    "source_sha256": "de7aa4e36d4f7c30855ef18ab1b0ec14690b79e2af29f38fff32bc629b3cce8c",
+    "repo_sha256": "dd4458951ca34bc1ef34834d54b90c6aca386fb5044e2107e3e073be4c1b1369"
+  },
+  {
+    "kind": "manifest",
+    "file": "doc/evidence/manifests/vosk-small-cn-20261224/download-manifest.json",
+    "source_sha256": "5eedc5c65b3079de9637f1f91e3920c83982fae077e42c2f9bff7d718a0d42c4",
+    "repo_sha256": "040afd368b51b2e41f8a89034334e4d97097867bf6a7051034d2cb9551b21b89"
+  },
+  {
+    "kind": "manifest",
+    "file": "doc/evidence/manifests/vosk-small-cn-20261224/extracted-manifest.json",
+    "source_sha256": "1f117a8b575b11dfdb5eafb53e39e1b377b74381659389540a60d4dcf24fd890",
+    "repo_sha256": "58c64e6d3d39b92b5c12e0769aa6eb97c6771466942f966d55a995a054655d4d"
+  },
+  {
+    "kind": "manifest",
+    "file": "doc/evidence/manifests/aishell-stratified-20261224/sampling-plan.json",
+    "source_sha256": "1cd156378e7e45691ba65a35bd8e75c7f557b29d70bd502db2ec019d9d5587f4",
+    "repo_sha256": "780ceb56e3d0aa7a7de19dc42549a2e3b22c43db5f7406189e9d82842034ddfb"
+  },
+  {
+    "kind": "manifest",
+    "file": "doc/evidence/manifests/ascend-mixed-20261224/sampling-plan.json",
+    "source_sha256": "66b04de0eaadc2185fc7bc6678f58ffe32713f670ebdd395898c2dfb199f7e2f",
+    "repo_sha256": "b810c2c04d50b3aeaf82fb7b484aa93aa10d0d05a873a8f99b24fff1af4a5137"
+  },
+  {
+    "kind": "license_text",
+    "file": "doc/licenses/Apache-2.0.txt",
+    "source_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "repo_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  }
+]

@@ -1,0 +1,107 @@
+[
+  {
+    "path": "model\\vosk-model-small-cn-0.22\\am\\final.mdl",
+    "size": 15901896,
+    "sha256": "91eda2c04c4f599361cb92b0e5298ccdf6b3c7a1fa52bfcefcd2c4e07aa1c131"
+  },
+  {
+    "path": "model\\vosk-model-small-cn-0.22\\graph\\Gr.fst",
+    "size": 26082259,
+    "sha256": "46d41a9b1723abccdcb354d731a5b58d87c060100d88ada1a3e31220f52b0434"
+  },
+  {
+    "path": "model\\vosk-model-small-cn-0.22\\graph\\disambig_tid.int",
+    "size": 234,
+    "sha256": "c9200318c2a265549ebfbea7e0176fa62e131e953abd140c9b0b39fe61e24015"
+  },
+  {
+    "path": "model\\vosk-model-small-cn-0.22\\graph\\phones\\word_boundary.int",
+    "size": 7161,
+    "sha256": "11ca784b99f03188b451fb54714c2de3dd694e662a5f88e82df435c2789b9aec"
+  },
+  {
+    "path": "model\\vosk-model-small-cn-0.22\\graph\\HCLr.fst",
+    "size": 16158762,
+    "sha256": "798af0d9ba6f2d727747f58e1e7b2305f8618bc8ea7f6c51beecd8a2c965b965"
+  },
+  {
+    "path": "model\\vosk-model-small-cn-0.22\\ivector\\online_cmvn.conf",
+    "size": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "model\\vosk-model-small-cn-0.22\\ivector\\final.ie",
+    "size": 9927287,
+    "sha256": "c39d46fbff04efb7baa9660ae7a728b0e2f35a4a1250b56ed3a599e26956df86"
+  },
+  {
+    "path": "model\\vosk-model-small-cn-0.22\\ivector\\final.mat",
+    "size": 44975,
+    "sha256": "42706d88818070ea0d0182b4d11367ba52a13b9a2be45630f60858a422109ada"
+  },
+  {
+    "path": "model\\vosk-model-small-cn-0.22\\ivector\\final.dubm",
+    "size": 168048,
+    "sha256": "e33276cbd548c0a03ae5812c98115940614997dff23a6d59968af6eaf7630ff8"
+  },
+  {
+    "path": "model\\vosk-model-small-cn-0.22\\ivector\\splice.conf",
+    "size": 35,
+    "sha256": "9f0c5f7c82d18eaf25d8bce470efa9f7741f88411fe428774bc0a9bb69a24756"
+  },
+  {
+    "path": "model\\vosk-model-small-cn-0.22\\ivector\\global_cmvn.stats",
+    "size": 1090,
+    "sha256": "b267dc89c1556fdd5bc358f0a480929da1743eeccfa06a67daf8db629ca336bb"
+  },
+  {
+    "path": "model\\vosk-model-small-cn-0.22\\conf\\mfcc.conf",
+    "size": 153,
+    "sha256": "6c326fea5741c2d78be12f76eb1b36ea2ace040da9e355e4cfe6bb80e5f7d5ab"
+  },
+  {
+    "path": "model\\vosk-model-small-cn-0.22\\conf\\model.conf",
+    "size": 289,
+    "sha256": "468a8125c07530f96adcc219a0a5f993e8e0721ccf18acbd3169b77fc685fb9b"
+  },
+  {
+    "path": "model\\vosk-model-small-cn-0.22\\README",
+    "size": 82,
+    "sha256": "7362be411c609f2a1c9d2dfe22c2d72555c15eb90bfe47c41772f49ef94840ce"
+  },
+  {
+    "path": "native-runtime\\vosk\\libgcc_s_seh-1.dll",
+    "size": 606425,
+    "sha256": "201bf8a54ebb490f93ea4beb20740a483bf67036b90b5720f32d0c746a72d1e9"
+  },
+  {
+    "path": "native-runtime\\vosk\\libstdc++-6.dll",
+    "size": 26619146,
+    "sha256": "a1d96a848a567d7657e152cfe92e2fd62da412968cc11ec8bdb04bf20ebc5747"
+  },
+  {
+    "path": "native-runtime\\vosk\\libvosk.dll",
+    "size": 26447872,
+    "sha256": "9331c2f6a32cf77141af27c9750e79532718f51bbc2e3cea3c60f14ca4251e4e"
+  },
+  {
+    "path": "native-runtime\\vosk\\libwinpthread-1.dll",
+    "size": 366907,
+    "sha256": "92caeb8a4ea281c674003462a233f3b445b685b0a6f93eb11254feda2dda9cde"
+  },
+  {
+    "path": "native-runtime\\vosk-0.3.45.dist-info\\METADATA",
+    "size": 1831,
+    "sha256": "52c8ce5200928dff25fc20ef8ae6fe6b1477517a3009c18c5849d161506e17e9"
+  },
+  {
+    "path": "native-runtime\\vosk-0.3.45.dist-info\\WHEEL",
+    "size": 98,
+    "sha256": "aa94a37f179f96a4b452e30e53c3dc57fd31593656f6e790a63a890c41b50d74"
+  },
+  {
+    "path": "native-runtime\\vosk-0.3.45.dist-info\\RECORD",
+    "size": 1102,
+    "sha256": "5f733c1dd456dd6475bed1074547c11765805f98a5b5e3a915ec465a06c19659"
+  }
+]

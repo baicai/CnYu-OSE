@@ -1,0 +1,23 @@
+{
+  "dataset": "CAiRE/ASCEND",
+  "config": "main",
+  "split": "test",
+  "total": 1315,
+  "source": "https://huggingface.co/datasets/CAiRE/ASCEND",
+  "license": "CC BY-SA 4.0; paper participants gave written consent to recording and audio publication; internal research only; no original audio redistributed",
+  "paper": "https://aclanthology.org/2022.lrec-1.788/",
+  "rule": "fixed ten windows length30 from offsets 500+floor(j*815/10); first row each window with mixed code-switch reference Han+Latin, duration 2–10s, topic sports/education/technology (not persona), no obvious identity/contact/address details; no replacement based on ASR outcome; preserve incomplete valid prefix on network failure",
+  "offsets": [
+    500,
+    581,
+    663,
+    744,
+    826,
+    907,
+    989,
+    1070,
+    1152,
+    1233
+  ],
+  "maxBytes": 10000000
+}
