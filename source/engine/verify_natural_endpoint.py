@@ -88,7 +88,7 @@ def edit(a, b):
     return d[-1]
 
 
-def verified_inputs(root):
+def verified_inputs(root, include_all=False):
     all_stats = []
     chosen = []
     for cohort, indices in COHORTS.items():
@@ -112,9 +112,9 @@ def verified_inputs(root):
                    "audio_sha256": item["sha256"], "duration_ms": round(len(data)/32),
                    "quiet_tail_and_longest_ms": stats}
             all_stats.append(row)
-            if i in indices:
+            if include_all or i in indices:
                 chosen.append((row, data, rms, item["text"]))
-    assert len(all_stats) == 20 and len(chosen) == 5
+    assert len(all_stats) == 20 and len(chosen) == (20 if include_all else 5)
     return all_stats, chosen
 
 

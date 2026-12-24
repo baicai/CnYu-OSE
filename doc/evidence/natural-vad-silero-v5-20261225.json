@@ -1,0 +1,951 @@
+{
+  "sdk": "sherpa-onnx 2.0.1",
+  "model": "Silero VAD upstream v5.0",
+  "model_size": 2313101,
+  "model_sha256": "6b99cbfd39246b6706f98ec13c7c50c6b299181f2474fa05cbc8046acc274396",
+  "source": "https://github.com/snakers4/silero-vad/raw/refs/tags/v5.0/files/silero_vad.onnx",
+  "configuration": {
+    "threshold": 0.5,
+    "min_silence_duration": 0.5,
+    "min_speech_duration": 0.25,
+    "max_speech_duration": 20,
+    "window_size": 512,
+    "sample_rate": 16000,
+    "provider": "cpu",
+    "threads": 1
+  },
+  "cold_ready_ms": 708.16,
+  "start_available_gib": [
+    9.07,
+    9.13
+  ],
+  "min_running_available_gib": 8.92,
+  "results": [
+    {
+      "cohort": "aishell",
+      "index": 0,
+      "audio_sha256": "ab51c312c06c8769a675ddb7aed31d91b439f427e3f19334d8af0a4ad06ce177",
+      "duration_ms": 5476,
+      "quiet_tail_and_longest_ms": {
+        "200": [
+          0,
+          480
+        ],
+        "300": [
+          540,
+          540
+        ],
+        "500": [
+          880,
+          880
+        ]
+      },
+      "segments": [
+        {
+          "start_sample": 7136,
+          "end_sample": 87552,
+          "start_ms": 446.0,
+          "end_ms": 5472.0,
+          "available_at_input_ms": 5476.06,
+          "phase": "explicit_flush",
+          "availability_delay_after_segment_end_ms": 4.06,
+          "later_above_rms300_proxy_ms": 0
+        }
+      ],
+      "speech_transitions": [
+        {
+          "input_ms": 800.0,
+          "speech_detected": true
+        }
+      ],
+      "stream_segments": 0,
+      "flush_segments": 1,
+      "session_terminal": "cancelled",
+      "committable_events": 0,
+      "processing_wall_ms": 69.98
+    },
+    {
+      "cohort": "aishell",
+      "index": 1,
+      "audio_sha256": "31beabae21bfe78e5d853d64cfde90b90d888a691b925eb7d8f8f5aa8ce8bd6e",
+      "duration_ms": 4014,
+      "quiet_tail_and_longest_ms": {
+        "200": [
+          440,
+          560
+        ],
+        "300": [
+          740,
+          740
+        ],
+        "500": [
+          760,
+          760
+        ]
+      },
+      "segments": [
+        {
+          "start_sample": 8160,
+          "end_sample": 54464,
+          "start_ms": 510.0,
+          "end_ms": 3404.0,
+          "available_at_input_ms": 3936.0,
+          "phase": "stream",
+          "availability_delay_after_segment_end_ms": 532.0,
+          "later_above_rms300_proxy_ms": 0
+        }
+      ],
+      "speech_transitions": [
+        {
+          "input_ms": 864.0,
+          "speech_detected": true
+        },
+        {
+          "input_ms": 3936.0,
+          "speech_detected": false
+        }
+      ],
+      "stream_segments": 1,
+      "flush_segments": 0,
+      "session_terminal": "cancelled",
+      "committable_events": 0,
+      "processing_wall_ms": 48.34
+    },
+    {
+      "cohort": "aishell",
+      "index": 2,
+      "audio_sha256": "40d9795f338fe65596f77daf8dac2474231764ad2b8b4d708c03b544adf36680",
+      "duration_ms": 4667,
+      "quiet_tail_and_longest_ms": {
+        "200": [
+          640,
+          640
+        ],
+        "300": [
+          680,
+          680
+        ],
+        "500": [
+          720,
+          720
+        ]
+      },
+      "segments": [
+        {
+          "start_sample": 8160,
+          "end_sample": 74240,
+          "start_ms": 510.0,
+          "end_ms": 4640.0,
+          "available_at_input_ms": 4667.0,
+          "phase": "explicit_flush",
+          "availability_delay_after_segment_end_ms": 27.0,
+          "later_above_rms300_proxy_ms": 0
+        }
+      ],
+      "speech_transitions": [
+        {
+          "input_ms": 864.0,
+          "speech_detected": true
+        }
+      ],
+      "stream_segments": 0,
+      "flush_segments": 1,
+      "session_terminal": "cancelled",
+      "committable_events": 0,
+      "processing_wall_ms": 63.62
+    },
+    {
+      "cohort": "aishell",
+      "index": 3,
+      "audio_sha256": "6dd7cb82808d9eca80869396eb466911563ecba1814f6d9e06139834fc204af8",
+      "duration_ms": 3885,
+      "quiet_tail_and_longest_ms": {
+        "200": [
+          660,
+          660
+        ],
+        "300": [
+          660,
+          660
+        ],
+        "500": [
+          980,
+          980
+        ]
+      },
+      "segments": [
+        {
+          "start_sample": 7648,
+          "end_sample": 61952,
+          "start_ms": 478.0,
+          "end_ms": 3872.0,
+          "available_at_input_ms": 3885.0,
+          "phase": "explicit_flush",
+          "availability_delay_after_segment_end_ms": 13.0,
+          "later_above_rms300_proxy_ms": 0
+        }
+      ],
+      "speech_transitions": [
+        {
+          "input_ms": 832.0,
+          "speech_detected": true
+        }
+      ],
+      "stream_segments": 0,
+      "flush_segments": 1,
+      "session_terminal": "cancelled",
+      "committable_events": 0,
+      "processing_wall_ms": 47.05
+    },
+    {
+      "cohort": "aishell",
+      "index": 4,
+      "audio_sha256": "6366306fd4b114cb771ad0e36f4a7261ad6ec7a829f30b916ec52042b651e69d",
+      "duration_ms": 3091,
+      "quiet_tail_and_longest_ms": {
+        "200": [
+          520,
+          560
+        ],
+        "300": [
+          600,
+          600
+        ],
+        "500": [
+          620,
+          620
+        ]
+      },
+      "segments": [
+        {
+          "start_sample": 9696,
+          "end_sample": 49152,
+          "start_ms": 606.0,
+          "end_ms": 3072.0,
+          "available_at_input_ms": 3090.81,
+          "phase": "explicit_flush",
+          "availability_delay_after_segment_end_ms": 18.81,
+          "later_above_rms300_proxy_ms": 0
+        }
+      ],
+      "speech_transitions": [
+        {
+          "input_ms": 960.0,
+          "speech_detected": true
+        }
+      ],
+      "stream_segments": 0,
+      "flush_segments": 1,
+      "session_terminal": "cancelled",
+      "committable_events": 0,
+      "processing_wall_ms": 45.88
+    },
+    {
+      "cohort": "aishell",
+      "index": 5,
+      "audio_sha256": "60df44735bbc6e734bd0d9681da769061e56a0185981a4b816da36219fb14a47",
+      "duration_ms": 2512,
+      "quiet_tail_and_longest_ms": {
+        "200": [
+          560,
+          620
+        ],
+        "300": [
+          600,
+          620
+        ],
+        "500": [
+          940,
+          940
+        ]
+      },
+      "segments": [
+        {
+          "start_sample": 9696,
+          "end_sample": 39936,
+          "start_ms": 606.0,
+          "end_ms": 2496.0,
+          "available_at_input_ms": 2512.0,
+          "phase": "explicit_flush",
+          "availability_delay_after_segment_end_ms": 16.0,
+          "later_above_rms300_proxy_ms": 0
+        }
+      ],
+      "speech_transitions": [
+        {
+          "input_ms": 960.0,
+          "speech_detected": true
+        }
+      ],
+      "stream_segments": 0,
+      "flush_segments": 1,
+      "session_terminal": "cancelled",
+      "committable_events": 0,
+      "processing_wall_ms": 30.66
+    },
+    {
+      "cohort": "aishell",
+      "index": 6,
+      "audio_sha256": "c757b1da5f062fb424a38c4a07656c25fb2a5edfa5319c170be5a4bb79de3fa7",
+      "duration_ms": 8912,
+      "quiet_tail_and_longest_ms": {
+        "200": [
+          240,
+          700
+        ],
+        "300": [
+          540,
+          1480
+        ],
+        "500": [
+          560,
+          1600
+        ]
+      },
+      "segments": [
+        {
+          "start_sample": 8672,
+          "end_sample": 39616,
+          "start_ms": 542.0,
+          "end_ms": 2476.0,
+          "available_at_input_ms": 3008.0,
+          "phase": "stream",
+          "availability_delay_after_segment_end_ms": 532.0,
+          "later_above_rms300_proxy_ms": 2720
+        },
+        {
+          "start_sample": 51168,
+          "end_sample": 106176,
+          "start_ms": 3198.0,
+          "end_ms": 6636.0,
+          "available_at_input_ms": 7168.0,
+          "phase": "stream",
+          "availability_delay_after_segment_end_ms": 532.0,
+          "later_above_rms300_proxy_ms": 380
+        },
+        {
+          "start_sample": 126944,
+          "end_sample": 142336,
+          "start_ms": 7934.0,
+          "end_ms": 8896.0,
+          "available_at_input_ms": 8912.12,
+          "phase": "explicit_flush",
+          "availability_delay_after_segment_end_ms": 16.12,
+          "later_above_rms300_proxy_ms": 0
+        }
+      ],
+      "speech_transitions": [
+        {
+          "input_ms": 896.0,
+          "speech_detected": true
+        },
+        {
+          "input_ms": 3008.0,
+          "speech_detected": false
+        },
+        {
+          "input_ms": 3552.0,
+          "speech_detected": true
+        },
+        {
+          "input_ms": 7168.0,
+          "speech_detected": false
+        },
+        {
+          "input_ms": 8288.0,
+          "speech_detected": true
+        }
+      ],
+      "stream_segments": 2,
+      "flush_segments": 1,
+      "session_terminal": "cancelled",
+      "committable_events": 0,
+      "processing_wall_ms": 121.14
+    },
+    {
+      "cohort": "aishell",
+      "index": 7,
+      "audio_sha256": "03afb62eb667a325b311118fd9072afcfa2e165ccce1179cdf9a63b2ad98ae06",
+      "duration_ms": 3741,
+      "quiet_tail_and_longest_ms": {
+        "200": [
+          320,
+          480
+        ],
+        "300": [
+          560,
+          600
+        ],
+        "500": [
+          600,
+          620
+        ]
+      },
+      "segments": [
+        {
+          "start_sample": 9184,
+          "end_sample": 59392,
+          "start_ms": 574.0,
+          "end_ms": 3712.0,
+          "available_at_input_ms": 3741.0,
+          "phase": "explicit_flush",
+          "availability_delay_after_segment_end_ms": 29.0,
+          "later_above_rms300_proxy_ms": 0
+        }
+      ],
+      "speech_transitions": [
+        {
+          "input_ms": 928.0,
+          "speech_detected": true
+        }
+      ],
+      "stream_segments": 0,
+      "flush_segments": 1,
+      "session_terminal": "cancelled",
+      "committable_events": 0,
+      "processing_wall_ms": 42.66
+    },
+    {
+      "cohort": "aishell",
+      "index": 8,
+      "audio_sha256": "9807a8778094a10078b95de571a0e2e57bd89121afa12cecf29a7afe4f422bdd",
+      "duration_ms": 6236,
+      "quiet_tail_and_longest_ms": {
+        "200": [
+          420,
+          680
+        ],
+        "300": [
+          560,
+          820
+        ],
+        "500": [
+          640,
+          880
+        ]
+      },
+      "segments": [
+        {
+          "start_sample": 8160,
+          "end_sample": 56512,
+          "start_ms": 510.0,
+          "end_ms": 3532.0,
+          "available_at_input_ms": 4064.0,
+          "phase": "stream",
+          "availability_delay_after_segment_end_ms": 532.0,
+          "later_above_rms300_proxy_ms": 1320
+        },
+        {
+          "start_sample": 66528,
+          "end_sample": 99328,
+          "start_ms": 4158.0,
+          "end_ms": 6208.0,
+          "available_at_input_ms": 6236.06,
+          "phase": "explicit_flush",
+          "availability_delay_after_segment_end_ms": 28.06,
+          "later_above_rms300_proxy_ms": 0
+        }
+      ],
+      "speech_transitions": [
+        {
+          "input_ms": 864.0,
+          "speech_detected": true
+        },
+        {
+          "input_ms": 4064.0,
+          "speech_detected": false
+        },
+        {
+          "input_ms": 4512.0,
+          "speech_detected": true
+        }
+      ],
+      "stream_segments": 1,
+      "flush_segments": 1,
+      "session_terminal": "cancelled",
+      "committable_events": 0,
+      "processing_wall_ms": 74.8
+    },
+    {
+      "cohort": "aishell",
+      "index": 9,
+      "audio_sha256": "b1f95a9403e0d1ce35f35ed8134fb20ac1a4065d7e702c87df3e5515f3a6be0c",
+      "duration_ms": 3555,
+      "quiet_tail_and_longest_ms": {
+        "200": [
+          360,
+          360
+        ],
+        "300": [
+          360,
+          360
+        ],
+        "500": [
+          540,
+          540
+        ]
+      },
+      "segments": [
+        {
+          "start_sample": 7648,
+          "end_sample": 56320,
+          "start_ms": 478.0,
+          "end_ms": 3520.0,
+          "available_at_input_ms": 3555.0,
+          "phase": "explicit_flush",
+          "availability_delay_after_segment_end_ms": 35.0,
+          "later_above_rms300_proxy_ms": 0
+        }
+      ],
+      "speech_transitions": [
+        {
+          "input_ms": 832.0,
+          "speech_detected": true
+        }
+      ],
+      "stream_segments": 0,
+      "flush_segments": 1,
+      "session_terminal": "cancelled",
+      "committable_events": 0,
+      "processing_wall_ms": 43.56
+    },
+    {
+      "cohort": "aishell",
+      "index": 10,
+      "audio_sha256": "07f11c9ce39b84ba273931f57bc01900f22a401cc672fef1a16079ec1f0f1a6c",
+      "duration_ms": 3277,
+      "quiet_tail_and_longest_ms": {
+        "200": [
+          180,
+          240
+        ],
+        "300": [
+          360,
+          360
+        ],
+        "500": [
+          440,
+          520
+        ]
+      },
+      "segments": [
+        {
+          "start_sample": 7648,
+          "end_sample": 52224,
+          "start_ms": 478.0,
+          "end_ms": 3264.0,
+          "available_at_input_ms": 3277.0,
+          "phase": "explicit_flush",
+          "availability_delay_after_segment_end_ms": 13.0,
+          "later_above_rms300_proxy_ms": 0
+        }
+      ],
+      "speech_transitions": [
+        {
+          "input_ms": 832.0,
+          "speech_detected": true
+        }
+      ],
+      "stream_segments": 0,
+      "flush_segments": 1,
+      "session_terminal": "cancelled",
+      "committable_events": 0,
+      "processing_wall_ms": 45.35
+    },
+    {
+      "cohort": "aishell",
+      "index": 11,
+      "audio_sha256": "e82664aa7727e386357fa404cdc237adf359d29a98cd970379f716816305c008",
+      "duration_ms": 5473,
+      "quiet_tail_and_longest_ms": {
+        "200": [
+          500,
+          580
+        ],
+        "300": [
+          520,
+          580
+        ],
+        "500": [
+          520,
+          580
+        ]
+      },
+      "segments": [
+        {
+          "start_sample": 9184,
+          "end_sample": 87040,
+          "start_ms": 574.0,
+          "end_ms": 5440.0,
+          "available_at_input_ms": 5472.88,
+          "phase": "explicit_flush",
+          "availability_delay_after_segment_end_ms": 32.88,
+          "later_above_rms300_proxy_ms": 0
+        }
+      ],
+      "speech_transitions": [
+        {
+          "input_ms": 928.0,
+          "speech_detected": true
+        }
+      ],
+      "stream_segments": 0,
+      "flush_segments": 1,
+      "session_terminal": "cancelled",
+      "committable_events": 0,
+      "processing_wall_ms": 86.18
+    },
+    {
+      "cohort": "aishell",
+      "index": 12,
+      "audio_sha256": "d192715682932b2d3ec54be0c9a786247b3c0d3ca68c45a7c7d0ccb79394b81c",
+      "duration_ms": 5976,
+      "quiet_tail_and_longest_ms": {
+        "200": [
+          260,
+          520
+        ],
+        "300": [
+          660,
+          660
+        ],
+        "500": [
+          680,
+          680
+        ]
+      },
+      "segments": [
+        {
+          "start_sample": 9696,
+          "end_sample": 95232,
+          "start_ms": 606.0,
+          "end_ms": 5952.0,
+          "available_at_input_ms": 5976.06,
+          "phase": "explicit_flush",
+          "availability_delay_after_segment_end_ms": 24.06,
+          "later_above_rms300_proxy_ms": 0
+        }
+      ],
+      "speech_transitions": [
+        {
+          "input_ms": 960.0,
+          "speech_detected": true
+        }
+      ],
+      "stream_segments": 0,
+      "flush_segments": 1,
+      "session_terminal": "cancelled",
+      "committable_events": 0,
+      "processing_wall_ms": 84.12
+    },
+    {
+      "cohort": "ascend",
+      "index": 0,
+      "audio_sha256": "2a1a75f1a57c20dd89077ef2cefa2c0fd948414196a2c2d4732d8e0c35b7e93a",
+      "duration_ms": 4560,
+      "quiet_tail_and_longest_ms": {
+        "200": [
+          60,
+          420
+        ],
+        "300": [
+          60,
+          480
+        ],
+        "500": [
+          140,
+          520
+        ]
+      },
+      "segments": [
+        {
+          "start_sample": 1504,
+          "end_sample": 72704,
+          "start_ms": 94.0,
+          "end_ms": 4544.0,
+          "available_at_input_ms": 4560.0,
+          "phase": "explicit_flush",
+          "availability_delay_after_segment_end_ms": 16.0,
+          "later_above_rms300_proxy_ms": 0
+        }
+      ],
+      "speech_transitions": [
+        {
+          "input_ms": 448.0,
+          "speech_detected": true
+        }
+      ],
+      "stream_segments": 0,
+      "flush_segments": 1,
+      "session_terminal": "cancelled",
+      "committable_events": 0,
+      "processing_wall_ms": 55.41
+    },
+    {
+      "cohort": "ascend",
+      "index": 1,
+      "audio_sha256": "db649e263cad3e365ae184c20151b109ddd3f94083dfdd09982077b86270d39e",
+      "duration_ms": 3180,
+      "quiet_tail_and_longest_ms": {
+        "200": [
+          80,
+          140
+        ],
+        "300": [
+          80,
+          140
+        ],
+        "500": [
+          100,
+          180
+        ]
+      },
+      "segments": [
+        {
+          "start_sample": 0,
+          "end_sample": 50688,
+          "start_ms": 0.0,
+          "end_ms": 3168.0,
+          "available_at_input_ms": 3180.0,
+          "phase": "explicit_flush",
+          "availability_delay_after_segment_end_ms": 12.0,
+          "later_above_rms300_proxy_ms": 0
+        }
+      ],
+      "speech_transitions": [
+        {
+          "input_ms": 352.0,
+          "speech_detected": true
+        }
+      ],
+      "stream_segments": 0,
+      "flush_segments": 1,
+      "session_terminal": "cancelled",
+      "committable_events": 0,
+      "processing_wall_ms": 41.41
+    },
+    {
+      "cohort": "ascend",
+      "index": 2,
+      "audio_sha256": "e180871a973b8653370f82cd2210ce7c97fcedae4e6cba24c06d41abc6ae6b83",
+      "duration_ms": 3920,
+      "quiet_tail_and_longest_ms": {
+        "200": [
+          40,
+          220
+        ],
+        "300": [
+          40,
+          220
+        ],
+        "500": [
+          60,
+          420
+        ]
+      },
+      "segments": [
+        {
+          "start_sample": 2528,
+          "end_sample": 62464,
+          "start_ms": 158.0,
+          "end_ms": 3904.0,
+          "available_at_input_ms": 3919.94,
+          "phase": "explicit_flush",
+          "availability_delay_after_segment_end_ms": 15.94,
+          "later_above_rms300_proxy_ms": 0
+        }
+      ],
+      "speech_transitions": [
+        {
+          "input_ms": 512.0,
+          "speech_detected": true
+        }
+      ],
+      "stream_segments": 0,
+      "flush_segments": 1,
+      "session_terminal": "cancelled",
+      "committable_events": 0,
+      "processing_wall_ms": 50.38
+    },
+    {
+      "cohort": "ascend",
+      "index": 3,
+      "audio_sha256": "78790bf6be2c3513ba1cbb6c4c9da1f92f7fb4dcee9d00490efd47090f6c2014",
+      "duration_ms": 2230,
+      "quiet_tail_and_longest_ms": {
+        "200": [
+          240,
+          240
+        ],
+        "300": [
+          300,
+          320
+        ],
+        "500": [
+          320,
+          400
+        ]
+      },
+      "segments": [
+        {
+          "start_sample": 480,
+          "end_sample": 35328,
+          "start_ms": 30.0,
+          "end_ms": 2208.0,
+          "available_at_input_ms": 2230.19,
+          "phase": "explicit_flush",
+          "availability_delay_after_segment_end_ms": 22.19,
+          "later_above_rms300_proxy_ms": 0
+        }
+      ],
+      "speech_transitions": [
+        {
+          "input_ms": 384.0,
+          "speech_detected": true
+        }
+      ],
+      "stream_segments": 0,
+      "flush_segments": 1,
+      "session_terminal": "cancelled",
+      "committable_events": 0,
+      "processing_wall_ms": 33.14
+    },
+    {
+      "cohort": "ascend",
+      "index": 4,
+      "audio_sha256": "69a3abe94210dfe8a55b64e602de0e74388b151c86dfdbfdbe47050e2d31cf7c",
+      "duration_ms": 6860,
+      "quiet_tail_and_longest_ms": {
+        "200": [
+          220,
+          260
+        ],
+        "300": [
+          240,
+          280
+        ],
+        "500": [
+          240,
+          300
+        ]
+      },
+      "segments": [
+        {
+          "start_sample": 2528,
+          "end_sample": 109568,
+          "start_ms": 158.0,
+          "end_ms": 6848.0,
+          "available_at_input_ms": 6860.0,
+          "phase": "explicit_flush",
+          "availability_delay_after_segment_end_ms": 12.0,
+          "later_above_rms300_proxy_ms": 0
+        }
+      ],
+      "speech_transitions": [
+        {
+          "input_ms": 512.0,
+          "speech_detected": true
+        }
+      ],
+      "stream_segments": 0,
+      "flush_segments": 1,
+      "session_terminal": "cancelled",
+      "committable_events": 0,
+      "processing_wall_ms": 103.76
+    },
+    {
+      "cohort": "ascend",
+      "index": 5,
+      "audio_sha256": "77bb8feebc49cb50e22a39a951c0ccd2ea33c774583801d4e2948d78b420324b",
+      "duration_ms": 4450,
+      "quiet_tail_and_longest_ms": {
+        "200": [
+          100,
+          360
+        ],
+        "300": [
+          100,
+          380
+        ],
+        "500": [
+          160,
+          420
+        ]
+      },
+      "segments": [
+        {
+          "start_sample": 2528,
+          "end_sample": 70656,
+          "start_ms": 158.0,
+          "end_ms": 4416.0,
+          "available_at_input_ms": 4450.0,
+          "phase": "explicit_flush",
+          "availability_delay_after_segment_end_ms": 34.0,
+          "later_above_rms300_proxy_ms": 0
+        }
+      ],
+      "speech_transitions": [
+        {
+          "input_ms": 512.0,
+          "speech_detected": true
+        }
+      ],
+      "stream_segments": 0,
+      "flush_segments": 1,
+      "session_terminal": "cancelled",
+      "committable_events": 0,
+      "processing_wall_ms": 76.52
+    },
+    {
+      "cohort": "ascend",
+      "index": 6,
+      "audio_sha256": "62cddb61b488fffebf2968c768269429a23d42d550d3d402ea713b8348ccd6da",
+      "duration_ms": 4700,
+      "quiet_tail_and_longest_ms": {
+        "200": [
+          0,
+          320
+        ],
+        "300": [
+          0,
+          360
+        ],
+        "500": [
+          0,
+          380
+        ]
+      },
+      "segments": [
+        {
+          "start_sample": 3552,
+          "end_sample": 74752,
+          "start_ms": 222.0,
+          "end_ms": 4672.0,
+          "available_at_input_ms": 4700.0,
+          "phase": "explicit_flush",
+          "availability_delay_after_segment_end_ms": 28.0,
+          "later_above_rms300_proxy_ms": 20
+        }
+      ],
+      "speech_transitions": [
+        {
+          "input_ms": 576.0,
+          "speech_detected": true
+        }
+      ],
+      "stream_segments": 0,
+      "flush_segments": 1,
+      "session_terminal": "cancelled",
+      "committable_events": 0,
+      "processing_wall_ms": 76.68
+    }
+  ],
+  "limitations": [
+    "no annotated speech boundary ground truth",
+    "RMS is a proxy not speech truth",
+    "no appended synthetic silence",
+    "original short remainder passed to SDK; flush separately recorded",
+    "file-order input without physical real-time pacing",
+    "no ASR or user final/commit generated"
+  ]
+}

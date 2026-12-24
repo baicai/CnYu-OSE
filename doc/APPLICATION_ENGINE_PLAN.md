@@ -30,3 +30,6 @@ Neal 确认的最新目标：不是集成微信，也不是自行从零训练 AS
 - Sherpa 官方 [项目功能清单](https://github.com/k2-fsa/sherpa-onnx) 还列出增强/分离、VAD、speaker identification/verification/diarization、语种、KWS、多架构。所有独立能力和具体权重须分别核现有设备、许可和效果，不能把 API 存在冒称已通过。
 
 实际首个四公开样本共同事件研究：Sherpa现成流式SDK的端点检测只观察、不自行截断，实际未报告自然endpoint；显式结束暂保。独立串行FunASR整句候选在一条混语样本减少4个错误，其余三条无改善。下一步是资源允许的真实双阶段适配与自然静音端点、热词对照，不修改模型/默认配置、不把独立结果当双遍验收。真实结果见 [ASR-P0-COMMON-ENGINE-20261225](reports/ASR-P0-COMMON-ENGINE-20261225.md)。
+
+### 成熟VAD实际阶段（2026-12-25）
+真实Silero v5.0独立SDK原始20条研究：23段、4流中，其中1自然尾候选，另3后有新段；19段需显式flush，20次统一session 0可提交。VAD定位为语音活动/停顿和分段提示的非提交观测源；将来live接入沿已有SpeechSession输入边界，段末可提醒或供后续校正，但不得替代显式finish或由VAD输出假文字/触发执行。先用自然多段标注语料、真实噪声与设备计时验误切/边界延迟，再决定任何自动策略；不把本机独立VAD算作最终ASR或整套应用已验。
