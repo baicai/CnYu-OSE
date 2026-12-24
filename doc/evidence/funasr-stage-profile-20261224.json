@@ -1,0 +1,425 @@
+{
+  "scope": "4 same existing public fixtures, alternating order per pair, 8 total one-worker calls, no independent accuracy re-count; stages nested (do not sum nested parent/child), no physical input or OS scheduling trace",
+  "cold_ready_ms": 8162.2897000052035,
+  "initial_resources": {
+    "peakWorkingSetBytes": 225161216,
+    "peakCommitBytes": 229859328
+  },
+  "runtime": "funasr-onnx 0.4.13 / ORT1.32.0, CPU threads2, stock config, no model changes",
+  "worker_terminated": true,
+  "pairs": [
+    {
+      "row": 358,
+      "cohort": "aishell-stratified-20261224",
+      "fixture_sha256": "ab51c312c06c8769a675ddb7aed31d91b439f427e3f19334d8af0a4ad06ce177",
+      "duration_s": 5.4760625,
+      "order": [
+        "control",
+        "profile"
+      ],
+      "outputs_exact_equal": true,
+      "outputs_normalized_equal": true,
+      "measurements": {
+        "control": {
+          "profiled": false,
+          "parse_validation_ms": 1.9787000492215157,
+          "pcm_conversion_ms": 0.1970999874174595,
+          "rec_wall_ms": 308.7587000336498,
+          "rec_cpu_ms": 562.5,
+          "result_fields_ms": 0.00409991480410099,
+          "stages": {},
+          "resources": {
+            "peakWorkingSetBytes": 225161216,
+            "peakCommitBytes": 229859328
+          },
+          "serialization_probe_ms": 0.06560003384947777,
+          "worker_wall_before_emit_ms": 311.5690001286566,
+          "worker_cpu_before_emit_ms": 562.5,
+          "parent_encode_ms": 0.6802999414503574,
+          "ipc_ms": 313.0268999375403,
+          "ipc_minus_worker_before_emit_ms": 1.457899808883667
+        },
+        "profile": {
+          "profiled": true,
+          "parse_validation_ms": 2.8844999615103006,
+          "pcm_conversion_ms": 0.2905000001192093,
+          "rec_wall_ms": 382.40609993226826,
+          "rec_cpu_ms": 593.75,
+          "result_fields_ms": 0.004299916326999664,
+          "stages": {
+            "base64_decode": {
+              "wall_ms": 1.2835999950766563,
+              "cpu_ms": 0.0,
+              "calls": 1
+            },
+            "load_data": {
+              "wall_ms": 0.012699980288743973,
+              "cpu_ms": 0.0,
+              "calls": 1
+            },
+            "fbank": {
+              "wall_ms": 39.817600045353174,
+              "cpu_ms": 46.875,
+              "calls": 1
+            },
+            "lfr_cmvn": {
+              "wall_ms": 0.8370000869035721,
+              "cpu_ms": 0.0,
+              "calls": 1
+            },
+            "extract_feat": {
+              "wall_ms": 41.13880009390414,
+              "cpu_ms": 46.875,
+              "calls": 1
+            },
+            "ort_session_run": {
+              "wall_ms": 340.6338000204414,
+              "cpu_ms": 546.875,
+              "calls": 1
+            },
+            "infer": {
+              "wall_ms": 340.69769992493093,
+              "cpu_ms": 546.875,
+              "calls": 1
+            },
+            "decode": {
+              "wall_ms": 0.36159995943307877,
+              "cpu_ms": 0.0,
+              "calls": 1
+            },
+            "sentence_postprocess": {
+              "wall_ms": 0.0654000323265791,
+              "cpu_ms": 0.0,
+              "calls": 1
+            }
+          },
+          "resources": {
+            "peakWorkingSetBytes": 225161216,
+            "peakCommitBytes": 229859328
+          },
+          "serialization_probe_ms": 0.09189988486468792,
+          "worker_wall_before_emit_ms": 386.2429999280721,
+          "worker_cpu_before_emit_ms": 593.75,
+          "parent_encode_ms": 1.2153000570833683,
+          "ipc_ms": 388.24510015547276,
+          "ipc_minus_worker_before_emit_ms": 2.0021002274006605
+        }
+      },
+      "prior_native_ipc_ms": 276.561,
+      "prior_resident_ipc_ms": [
+        448.9727998152375,
+        921.2540001608431
+      ]
+    },
+    {
+      "row": 1076,
+      "cohort": "aishell-stratified-20261224",
+      "fixture_sha256": "31beabae21bfe78e5d853d64cfde90b90d888a691b925eb7d8f8f5aa8ce8bd6e",
+      "duration_s": 4.014,
+      "order": [
+        "profile",
+        "control"
+      ],
+      "outputs_exact_equal": true,
+      "outputs_normalized_equal": true,
+      "measurements": {
+        "profile": {
+          "profiled": true,
+          "parse_validation_ms": 1.74840004183352,
+          "pcm_conversion_ms": 0.3880998119711876,
+          "rec_wall_ms": 271.9127999152988,
+          "rec_cpu_ms": 343.75,
+          "result_fields_ms": 0.003400025889277458,
+          "stages": {
+            "base64_decode": {
+              "wall_ms": 1.0356998536735773,
+              "cpu_ms": 0.0,
+              "calls": 1
+            },
+            "load_data": {
+              "wall_ms": 0.015099998563528061,
+              "cpu_ms": 0.0,
+              "calls": 1
+            },
+            "fbank": {
+              "wall_ms": 28.352699941024184,
+              "cpu_ms": 62.5,
+              "calls": 1
+            },
+            "lfr_cmvn": {
+              "wall_ms": 1.7546999733895063,
+              "cpu_ms": 0.0,
+              "calls": 1
+            },
+            "extract_feat": {
+              "wall_ms": 30.51250008866191,
+              "cpu_ms": 62.5,
+              "calls": 1
+            },
+            "ort_session_run": {
+              "wall_ms": 238.60700009390712,
+              "cpu_ms": 281.25,
+              "calls": 1
+            },
+            "infer": {
+              "wall_ms": 238.6669002007693,
+              "cpu_ms": 281.25,
+              "calls": 1
+            },
+            "decode": {
+              "wall_ms": 0.2982998266816139,
+              "cpu_ms": 0.0,
+              "calls": 1
+            },
+            "sentence_postprocess": {
+              "wall_ms": 2.2617001086473465,
+              "cpu_ms": 0.0,
+              "calls": 1
+            }
+          },
+          "resources": {
+            "peakWorkingSetBytes": 225161216,
+            "peakCommitBytes": 229859328
+          },
+          "serialization_probe_ms": 0.06170012056827545,
+          "worker_wall_before_emit_ms": 274.6478000190109,
+          "worker_cpu_before_emit_ms": 343.75,
+          "parent_encode_ms": 0.5457000806927681,
+          "ipc_ms": 275.7741999812424,
+          "ipc_minus_worker_before_emit_ms": 1.1263999622315168
+        },
+        "control": {
+          "profiled": false,
+          "parse_validation_ms": 0.8952999487519264,
+          "pcm_conversion_ms": 0.14989986084401608,
+          "rec_wall_ms": 262.7199999988079,
+          "rec_cpu_ms": 390.625,
+          "result_fields_ms": 0.003100140020251274,
+          "stages": {},
+          "resources": {
+            "peakWorkingSetBytes": 225161216,
+            "peakCommitBytes": 229859328
+          },
+          "serialization_probe_ms": 0.05410006269812584,
+          "worker_wall_before_emit_ms": 264.1473999246955,
+          "worker_cpu_before_emit_ms": 390.625,
+          "parent_encode_ms": 0.47610001638531685,
+          "ipc_ms": 266.28430001437664,
+          "ipc_minus_worker_before_emit_ms": 2.1369000896811485
+        }
+      },
+      "prior_native_ipc_ms": 231.705,
+      "prior_resident_ipc_ms": [
+        355.4948999080807,
+        376.8640998750925
+      ]
+    },
+    {
+      "row": 667,
+      "cohort": "ascend-mixed-20261224",
+      "fixture_sha256": "2a1a75f1a57c20dd89077ef2cefa2c0fd948414196a2c2d4732d8e0c35b7e93a",
+      "duration_s": 4.56,
+      "order": [
+        "control",
+        "profile"
+      ],
+      "outputs_exact_equal": true,
+      "outputs_normalized_equal": true,
+      "measurements": {
+        "control": {
+          "profiled": false,
+          "parse_validation_ms": 1.7071999609470367,
+          "pcm_conversion_ms": 0.24830014444887638,
+          "rec_wall_ms": 435.81659998744726,
+          "rec_cpu_ms": 515.625,
+          "result_fields_ms": 0.0038999132812023163,
+          "stages": {},
+          "resources": {
+            "peakWorkingSetBytes": 225161216,
+            "peakCommitBytes": 229859328
+          },
+          "serialization_probe_ms": 0.05579995922744274,
+          "worker_wall_before_emit_ms": 438.29890014603734,
+          "worker_cpu_before_emit_ms": 531.25,
+          "parent_encode_ms": 0.5729999393224716,
+          "ipc_ms": 439.6847998723388,
+          "ipc_minus_worker_before_emit_ms": 1.3858997263014317
+        },
+        "profile": {
+          "profiled": true,
+          "parse_validation_ms": 1.6695000231266022,
+          "pcm_conversion_ms": 0.24809991009533405,
+          "rec_wall_ms": 407.02920011244714,
+          "rec_cpu_ms": 453.125,
+          "result_fields_ms": 0.002400018274784088,
+          "stages": {
+            "base64_decode": {
+              "wall_ms": 1.060000155121088,
+              "cpu_ms": 0.0,
+              "calls": 1
+            },
+            "load_data": {
+              "wall_ms": 0.010499963536858559,
+              "cpu_ms": 0.0,
+              "calls": 1
+            },
+            "fbank": {
+              "wall_ms": 47.07390000112355,
+              "cpu_ms": 31.25,
+              "calls": 1
+            },
+            "lfr_cmvn": {
+              "wall_ms": 0.6334001664072275,
+              "cpu_ms": 0.0,
+              "calls": 1
+            },
+            "extract_feat": {
+              "wall_ms": 48.12099994160235,
+              "cpu_ms": 31.25,
+              "calls": 1
+            },
+            "ort_session_run": {
+              "wall_ms": 358.48190006799996,
+              "cpu_ms": 421.875,
+              "calls": 1
+            },
+            "infer": {
+              "wall_ms": 358.52620005607605,
+              "cpu_ms": 421.875,
+              "calls": 1
+            },
+            "decode": {
+              "wall_ms": 0.20870007574558258,
+              "cpu_ms": 0.0,
+              "calls": 1
+            },
+            "sentence_postprocess": {
+              "wall_ms": 0.06790016777813435,
+              "cpu_ms": 0.0,
+              "calls": 1
+            }
+          },
+          "resources": {
+            "peakWorkingSetBytes": 225161216,
+            "peakCommitBytes": 229859328
+          },
+          "serialization_probe_ms": 0.05779997445642948,
+          "worker_wall_before_emit_ms": 409.4463000074029,
+          "worker_cpu_before_emit_ms": 453.125,
+          "parent_encode_ms": 1.062300056219101,
+          "ipc_ms": 410.89920001104474,
+          "ipc_minus_worker_before_emit_ms": 1.4529000036418438
+        }
+      },
+      "prior_native_ipc_ms": 220.435,
+      "prior_resident_ipc_ms": [
+        406.6874999552965,
+        480.49880005419254
+      ]
+    },
+    {
+      "row": 748,
+      "cohort": "ascend-mixed-20261224",
+      "fixture_sha256": "db649e263cad3e365ae184c20151b109ddd3f94083dfdd09982077b86270d39e",
+      "duration_s": 3.18,
+      "order": [
+        "profile",
+        "control"
+      ],
+      "outputs_exact_equal": true,
+      "outputs_normalized_equal": true,
+      "measurements": {
+        "profile": {
+          "profiled": true,
+          "parse_validation_ms": 0.6985000800341368,
+          "pcm_conversion_ms": 0.11869985610246658,
+          "rec_wall_ms": 245.90390012599528,
+          "rec_cpu_ms": 359.375,
+          "result_fields_ms": 0.0032999087125062943,
+          "stages": {
+            "base64_decode": {
+              "wall_ms": 0.4062999505549669,
+              "cpu_ms": 0.0,
+              "calls": 1
+            },
+            "load_data": {
+              "wall_ms": 0.005600042641162872,
+              "cpu_ms": 0.0,
+              "calls": 1
+            },
+            "fbank": {
+              "wall_ms": 13.679900206625462,
+              "cpu_ms": 31.25,
+              "calls": 1
+            },
+            "lfr_cmvn": {
+              "wall_ms": 0.32739993184804916,
+              "cpu_ms": 0.0,
+              "calls": 1
+            },
+            "extract_feat": {
+              "wall_ms": 14.356799889355898,
+              "cpu_ms": 31.25,
+              "calls": 1
+            },
+            "ort_session_run": {
+              "wall_ms": 231.10400000587106,
+              "cpu_ms": 328.125,
+              "calls": 1
+            },
+            "infer": {
+              "wall_ms": 231.14140005782247,
+              "cpu_ms": 328.125,
+              "calls": 1
+            },
+            "decode": {
+              "wall_ms": 0.23199990391731262,
+              "cpu_ms": 0.0,
+              "calls": 1
+            },
+            "sentence_postprocess": {
+              "wall_ms": 0.0917001161724329,
+              "cpu_ms": 0.0,
+              "calls": 1
+            }
+          },
+          "resources": {
+            "peakWorkingSetBytes": 225161216,
+            "peakCommitBytes": 229859328
+          },
+          "serialization_probe_ms": 0.08839997462928295,
+          "worker_wall_before_emit_ms": 247.0392999239266,
+          "worker_cpu_before_emit_ms": 359.375,
+          "parent_encode_ms": 0.3852001391351223,
+          "ipc_ms": 247.7466999553144,
+          "ipc_minus_worker_before_emit_ms": 0.7074000313878059
+        },
+        "control": {
+          "profiled": false,
+          "parse_validation_ms": 1.1746999807655811,
+          "pcm_conversion_ms": 0.19619986414909363,
+          "rec_wall_ms": 236.86319985426962,
+          "rec_cpu_ms": 359.375,
+          "result_fields_ms": 0.00400003045797348,
+          "stages": {},
+          "resources": {
+            "peakWorkingSetBytes": 225161216,
+            "peakCommitBytes": 229859328
+          },
+          "serialization_probe_ms": 0.05510007031261921,
+          "worker_wall_before_emit_ms": 238.6533000972122,
+          "worker_cpu_before_emit_ms": 359.375,
+          "parent_encode_ms": 0.7911000866442919,
+          "ipc_ms": 239.93490007705986,
+          "ipc_minus_worker_before_emit_ms": 1.2815999798476696
+        }
+      },
+      "prior_native_ipc_ms": 177.973,
+      "prior_resident_ipc_ms": [
+        374.04879997484386,
+        245.08909997530282
+      ]
+    }
+  ],
+  "raw_measurement_sha256": "b29a8d3fd49da98ac086c650a145294b2854259b466f45714dbda85b2e2fea92"
+}
