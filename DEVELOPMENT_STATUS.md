@@ -53,3 +53,5 @@ Neal 明确成熟组件优先直接集成，当前原 OSE 统一 SDK P1-10.01（
 - 2026-12-25: natural simultaneous AISHELL4 overlap acquired by exact bounded FLAC ranges, tested official VoxLock1.1.1 compatible SDK. Target CER 5/9→9/9, empty ASR after isolation, 2.665s source needed 13.20s isolation wall time. No default promotion. [Real report](doc/reports/ASR-P0-Natural-overlap-voxlock-20261225.md).
 
 - 2026-12-25: DPDFNet baseline genuine real-time online enhancement test on original 20.19s public meeting. CER 33/54→38/54, first stable 755→757ms; real-time light but no promotion. [Report](doc/reports/ASR-P0-Natural-meeting-DPDFNet-20261225.md).
+
+- 2026-12-25 13:18: all seven frozen ASCEND mixed clips actual 14 isolated instrumented beam4 context arms: MER25/107 both, one positive caught both, six negative clips no extra term, all first-stable >300ms, occasional real clip-tail backlog despite fast finish. No default promotion. [Aggregate](doc/evidence/hotword-full-seven-aggregate-20261225.json).

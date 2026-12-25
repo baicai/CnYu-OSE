@@ -12,7 +12,7 @@ D=ROOT/'data'/'workspace'/'hotword-single-diagnostic-20261225'
 ROW=667; STEP_LIMIT=10.0; STARTUP_LIMIT=30.0; DEADLINE=60.0
 def configure(row):
     global D,ROW
-    assert row in (667,748,917,989,1081), 'fixed permitted diagnostics only'
+    assert row in (667,748,917,989,1081,1153,1247), 'fixed permitted diagnostics only'
     ROW=row
     D=ROOT/'data'/'workspace'/('hotword-single-diagnostic-20261225' if row==667 else 'hotword-negative-%d-20261225'%row)
 
@@ -63,7 +63,7 @@ def worker(arm):
             gold=[old.counts(old.normalize(x['text']),terms) for x in rows]
             assert sum(map(sum,gold))==1 and sum(sum(x)>0 for x in gold)==1 and sum(len(old.normalize(x['text'])) for x in rows)==107
             [row]=[x for x in rows if x['row_idx']==ROW]
-            ref=old.normalize(row['text']);assert (len(ref),sum(old.counts(ref,terms)))=={667:(13,1),748:(17,0),917:(16,0),989:(5,0),1081:(26,0)}[ROW]
+            ref=old.normalize(row['text']);assert (len(ref),sum(old.counts(ref,terms)))=={667:(13,1),748:(17,0),917:(16,0),989:(5,0),1081:(26,0),1153:(16,0),1247:(14,0)}[ROW]
             p=SOURCE/row['file'];assert fsha(p)==row['sha256']==lookup[ROW]
             with wave.open(str(p),'rb') as w:
                 assert (w.getnchannels(),w.getsampwidth(),w.getframerate(),w.getcomptype())==(1,2,16000,'NONE')
@@ -156,8 +156,8 @@ if __name__=='__main__':
     if len(sys.argv)==4 and sys.argv[1]=='--worker':
         configure(int(sys.argv[3]));worker(sys.argv[2])
     elif len(sys.argv)==1:main()
-    elif sys.argv[1:] in (['--negative-pair'],['--negative-pair-2']):
-        selected=(748,917) if sys.argv[1]=='--negative-pair' else (989,1081)
+    elif sys.argv[1:] in (['--negative-pair'],['--negative-pair-2'],['--negative-pair-3']):
+        selected={'--negative-pair':(748,917),'--negative-pair-2':(989,1081),'--negative-pair-3':(1153,1247)}[sys.argv[1]]
         for row in selected:
             if available()<10:break
             x=main(row)

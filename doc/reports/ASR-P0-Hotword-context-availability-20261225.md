@@ -80,3 +80,27 @@ External available RAM 15.1775 GiB at 12:46:18 and 15.0536 GiB at 12:47:19 CST (
 |1081|26|0→0|0→0|603.09→690.25|2014.51→1485.39|0.265→0.237|
 
 This pair 3/31 errors both, no extra vocabulary occurrences. Combined descriptively with previous independent 3 rows, now 5/7, MER 16/77 both, one known positive already caught in both, four negatives with no observed term injection. The last two original negative clips remain untested. No generalized benefit claim. Fixed row1081 343 PCM chunks/21 decode calls, total decoder wall6431.61→5174.73ms, max1444.19→422.65ms; clip-end backlog exceeds 1.4s despite tiny actual finish call. Do not confuse SDK final flush with perceived stop-to-text. Other row112 chunks/6 decode, total1051.15→1398.21ms, max243.37→343.83ms. Each arm max1 decode per drain, completed native checkpoints 710/arm on row989 and 2156/arm on1081. Whole process max19187ms, minimum available RAM14.517433GiB, peak WS310726656B, commit325361664B; prior full-cohort deadline remains unlocalized. Different process startups and OS load, instrumented timing only, no significant latency claim. [Exact pair aggregate](../evidence/hotword-negative-pair-2-20261225.json). No raw audio/text, product, default or allowlist changes.
+
+### 13:16 final two negatives and complete frozen cohort readback
+External RAM15.8749 GiB at 13:15:34 and 15.6623 at 13:16:34 CST, 60s; CPU1%, known OSE workers zero. Last two fixed clips 1153 and1247, independent baseline then hotword worker, same protected instrumented harness, no earlier five rerun. Four arms exit0, no stderr/encoding warning, one final each; per-arm max22.750s, per-drain max1, checkpoint counts1404/arm row1153 and1480/arm row1247, all finished. Last-pair results:
+
+| Row | Ref units | Errors baseline→hotwords | Extra terms | First stable ms | Planned clip end→final ms | Actual finish→final ms |
+|---|---:|---:|---:|---:|---:|---:|
+|1153|16|6→6|0→0|1417.83→885.25|4932.30→2.60|0.248→0.152|
+|1247|14|3→3|0→0|916.55→842.71|128.55→139.08|0.259→0.165|
+
+Now all seven original fixed samples have completed on both arms. Cross-checked exact seven unique original public speech SHA against the original sample-hash evidence, all 107 reference units, exactly one predetermined positive term and six negative clips/94 units. Fourteen independent fresh-process results in four protected windows, no duplicates; each worker normal exit, zero encoding warnings, final exactly once, no unfinished native phase. Do not claim original failed combined 190-second multi-clip test has been diagnosed; these are split independent processes. Aggregate:
+
+| Measure | Modified-beam4 no words | Modified-beam4 plus eight Chinese terms score1.5 |
+|---|---:|---:|
+| MER |25/107=23.36%|25/107=23.36%|
+| Independently known target word caught |1/1|1/1|
+| Negative clips with extra vocabulary occurrences |0/6|0/6|
+| First stable ms min/median/max |488.45/843.57/1417.83|471.36/842.71/1033.78|
+| First stable >300ms |7/7|7/7|
+| Actual planned clip end→final median/max ms |84.52/4932.30|67.47/1485.39|
+| Actual planned clip end→final >500ms |2/7|1/7|
+| Actual finish-call→final max ms |67.56|64.47|
+| Committable exactly-once finals |7/7|7/7|
+
+No CER isolation for mixed-language text, report MER. No observed recognition-benefit or false injection in this one tiny independent vocabulary cohort; one positive is already correct without bias and six negatives cannot prove a general zero false-insertion rate. No English positive and no professional jargon efficacy claim. Latencies descriptive across four separate sessions with OS/runtime cold variability, no statistical speed improvement claim. Some runs significantly accumulated actual clip-end backlog (not visible from short final-call timing); max actual decoder call 1460.34/422.65ms, no per-step time limit violation. All phase records aggregate; actual minimum available memory14.517 GiB, no worker remained. Hardware press/release not measured. Keep raw greedy product default, offer hotword context only as opt-in after proper domain vocabulary/evaluation, do not enable globally. [Final pair](../evidence/hotword-negative-pair-3-20261225.json) and [all seven cross-checked aggregate](../evidence/hotword-full-seven-aggregate-20261225.json); no raw transcript/audio/identity or user secret in Git. Source file diagnostic supports explicit frozen pair selectors only; no model changes.
