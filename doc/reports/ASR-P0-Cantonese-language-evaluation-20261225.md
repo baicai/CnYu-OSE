@@ -61,3 +61,25 @@ Actual qualifying resources 19:38:36 / 19:39:38 CST (62s) RAM13.063/12.929GiB, C
 | Minimum actual available RAM GiB | 12.456 | 12.537 |
 
 Explicit yue lowered three edit errors, 1.66 percentage points on MER, but >44% error for this unaligned long monologue is not sufficient for a dependable Cantonese product. Both modes are the same already-installed exact SenseVoice INT8, decoder and ITN fixed; raw orthography normalization deliberately does not fold traditional/simplified or dialect into Mandarin, so primary error includes spelling/script mismatch. Arbitrary fixed segment edges can worsen word-boundary errors, and one independent original recording cannot generalize to language quality. Whole-process startup variance is not a causal language-mode speed difference. Offline decode times are not streaming first-stable text, physical key release, or application latency. No model replacement or default-language/allowlist change. Next genuinely short independently labeled Cantonese samples are needed before recommending any language routing, no repeated inference on this source.
+
+
+## 20:45 actual independent short Cantonese read-speech sample
+
+The original [Google FLEURS](https://huggingface.co/datasets/google/fleurs/blob/main/README.md) release provides Cantonese yue_hant_hk test split, human read speech paired with text, CC BY4.0; cite Conneau et al., [FLEURS (2022)](https://arxiv.org/abs/2205.12446). Official Hugging Face Dataset Viewer first-rows actually returned HTTP501 in this round. Rather than downloading the whole original Parquet, use an explicitly licensed extracted copy from [FluidInference/fleurs-full](https://huggingface.co/datasets/FluidInference/fleurs-full), whose card states Google FLEURS test-split extraction, audio files plus matching transcription table, CC BY4.0 and original attribution. It is a third-party licensed extraction; original Google Parquet bytes/row IDs were not independently compared. The [fixed extraction commit 8a5418680d92c02c6c58144c957f32e1c834487c](https://huggingface.co/datasets/FluidInference/fleurs-full/commit/8a5418680d92c02c6c58144c957f32e1c834487c) includes explicit WAV object SHA256 and byte size. No gated credentials or private speech; no identities inferred.
+
+Preselect first two lexicographic file IDs 0000/0001 before recognition or reference inspection. Actual fixed whole reference table128029B SHA256 c0b8944260312fba0739393cf8f8618e9f9a42f3f3318893da133d43ebafd578; row0000 exactly mapped with reference UTF8 SHA256 98d7b80b82b942f658ce28105649f54189ac1ba847fa8ae3f198926877cd884f. Actual row0000 WAV232364B SHA256 7ebddd8667298f837382a7010b9cf3f405769834471dc89c8ea37b39a50715b0 matches the signed extraction commit; original 16k mono PCM16 uncompressed, all116160 samples/7.26s, exact PCM SHA256 0396cd08f04ff96d4f139107086cb09c7b71dd776a28f23382b4e9ec3c88bf3c, no trim/resample/mix. Row0001 exact expected422444B SHA a0438ec5db30a706b1afcf074f6921e53d1b78151a26e7cb9d7eac884369800b but download returned URLError; no repeat, not counted. Successful payload128029B metadata twice (second solely to recover exact paired row after second audio failed), plus232364B WAV =488422B, failed transfer bytes unknown; no bulk data. Retain single verified WAV and selected local reference/manifest only in ignored D research workspace, not Git, no source transcript or audio published.
+
+Measured 20:40:49 / 20:41:51 CST RAM12.369/12.099GiB, CPU0/12%, 62 seconds, no competing Python. Same exact installed SenseVoice INT8 language auto vs explicit yue, same model/weight/tokens and ITN, independent process, CPU2 below-normal priority, 120s / <6.01GiB 200ms stop. Actual [numeric evidence](../evidence/fleurs-yue-short-20261225.json) 2047B LF SHA256 5f726ab0231262f85ad42f304224b818763d1de5f77423e2860a4c552b3ad92c; fixed research-only [harness](../../source/engine/verify_fleurs_yue_short.py).
+
+| Metric | auto | explicit yue |
+|---|---:|---:|
+| One independent read-speech sample CER/MER | 9/25 = 36.00% | 9/25 = 36.00% |
+| Actual final result | one nonempty | one nonempty |
+| Model ready | 1297.90ms | 1050.05ms |
+| Offline decode | 389.64ms | 441.80ms |
+| Decode RTF | 0.0537 | 0.0609 |
+| CPU time | 750.00ms | 843.75ms |
+| Peak WS / peak commit | 349.70 / 367.58MiB | 348.67 / 366.49MiB |
+| Minimum RAM | 11.835GiB | 11.823GiB |
+
+Unmodified raw orthography normalization, equal 25 normalized units on this reference; no script conversion, no hypothesis or reference content exported. Different recording source than the long HKCanCor original, but one sample, no verified speaker count and no representative dialect/accent/noise claim. Unlike the single long monologue's slight improvement, explicit yue gave zero accuracy advantage here. Neither supports default changes, automatic language selection or dependable Cantonese quality. Offline decode latency is not hardware release, first partial, or end-to-end application latency. Keep original model/default unchanged, no repeat of this source; reliable broader Cantonese short corpus required if this feature is a priority.

@@ -1,0 +1,65 @@
+{
+  "source": {
+    "source": "https://huggingface.co/datasets/FluidInference/fleurs-full/commit/8a5418680d92c02c6c58144c957f32e1c834487c",
+    "original": "https://huggingface.co/datasets/google/fleurs",
+    "license": "CC BY 4.0",
+    "selection": "preselected first two IDs; row0001 actual download URL error, no replay; row0000 only",
+    "metadata_sha256": "c0b8944260312fba0739393cf8f8618e9f9a42f3f3318893da133d43ebafd578",
+    "reference_sha256": "98d7b80b82b942f658ce28105649f54189ac1ba847fa8ae3f198926877cd884f",
+    "id": "yue_hant_hk_0000",
+    "bytes": 232364,
+    "samples": 116160,
+    "duration_s": 7.26,
+    "wav_sha256": "7ebddd8667298f837382a7010b9cf3f405769834471dc89c8ea37b39a50715b0",
+    "pcm_sha256": "0396cd08f04ff96d4f139107086cb09c7b71dd776a28f23382b4e9ec3c88bf3c",
+    "reference_size": 49
+  },
+  "model_sha": "c71f0ce00bec95b07744e116345e33d8cbbe08cef896382cf907bf4b51a2cd51",
+  "tokens_sha": "f449eb28dc567533d7fa59be34e2abca8784f771850c78a47fb731a31429a1dc",
+  "arms": [
+    {
+      "language": "auto",
+      "model_ready_ms": 1297.9,
+      "decode_ms": 389.64,
+      "cpu_ms": 750.0,
+      "terminal_results": 1,
+      "nonempty_final": true,
+      "cer": {
+        "reference_units": 25,
+        "output_units": 25,
+        "edit_errors": 9
+      },
+      "mer": {
+        "reference_units": 25,
+        "output_units": 25,
+        "edit_errors": 9
+      },
+      "peak_ws_mib": 349.7,
+      "peak_commit_mib": 367.58,
+      "wall_ms": 2312.0,
+      "minimum_available_gib": 11.835
+    },
+    {
+      "language": "yue",
+      "model_ready_ms": 1050.05,
+      "decode_ms": 441.8,
+      "cpu_ms": 843.75,
+      "terminal_results": 1,
+      "nonempty_final": true,
+      "cer": {
+        "reference_units": 25,
+        "output_units": 25,
+        "edit_errors": 9
+      },
+      "mer": {
+        "reference_units": 25,
+        "output_units": 25,
+        "edit_errors": 9
+      },
+      "peak_ws_mib": 348.67,
+      "peak_commit_mib": 366.49,
+      "wall_ms": 1922.0,
+      "minimum_available_gib": 11.823
+    }
+  ]
+}
