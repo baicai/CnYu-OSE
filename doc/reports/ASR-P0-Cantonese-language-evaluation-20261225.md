@@ -102,3 +102,25 @@ The Wenet Yue conversion's [official source model card and 130M-parameter Confor
 
 
 Owner-authorized bounded download follow-up (same natural window): single direct official GitHub HTTPS release asset291635155 request to dedicated D:/models/CnYu-OSE candidate directory, exact expected117203117B, max transfer bytes and 240-second deadline, TLS verification enabled. Actual curl code35 Schannel TLS handshake failure before any archive was created. No model bytes, hash mismatch claim, inference, sample rerun, alternate unverified mirror, or TLS bypass. Empty uniquely created model directory removed after confirmation. Local RAM13.912GiB/CPU17% at 21:42:44; actual blocker network, not resource. Existing verified source fixtures and current product unchanged.
+
+## 22:45 real WeNet Yue CPU-only same-source comparison
+
+The next authorized single direct official HTTPS request used Python urllib with standard default SSL certificate verification. It succeeded: exact official asset291635155, 117203117B, SHA256 8636295785a43538a1b4620f167bcb89c10ce5ebdcee61c72a388738b783f992. Every archive member was verified to be a regular file or directory within its exact expected root; only model.int8.onnx (134698500B, SHA256 201bfd9e12ec4ac9ee3b23c5e071d9fa2381a8b21df317e2e08a170d6f1f55d3), tokens.txt (85361B, SHA256 c7750677a1183606d2fd6f16d792e06e70d9843dba8a0c6e23a9dec78e06977a), and README.md (129B) were extracted as individual fixed destinations on D:/models/CnYu-OSE/wenetspeech-yue-u2pp-conformer-ctc-int8-2025-09-10. No packaged audio extraction, raw speech output, software installation, new input, or commercial distribution. The source model license and training dataset restrictions are as above.
+
+Actual installed Sherpa 2.0.1 OfflineRecognizer.from_wenet_ctc, CPU greedy search, two fixed threads, below-normal priority. Each independently started arm includes cold initialization then one complete frozen original input; 120s deadline, 6.01GiB watchdog. Actual available RAM 12.75/12.49/12.44GiB before execution, CPU 18/19/13%, minimum during arms 11.875/12.142GiB.
+
+| Matched original source / measure | SenseVoice auto | SenseVoice yue | WeNet Yue INT8 |
+|---|---:|---:|---:|
+| HKCanCor 58.514s CER |89/206 (43.20%)|86/206 (41.75%)|94/206 (45.63%)|
+| HKCanCor MER |83/181 (45.86%)|80/181 (44.20%)|93/181 (51.38%)|
+| Three-segment sum decode time |2199ms|2272ms|7656.44ms|
+| Decode RTF |0.0376|0.0388|0.1308|
+| Cold ready |1027.21ms|952.45ms|1115.61ms|
+| Peak WS / commit MiB |392.44/439.55|392.47/439.42|373.96/493.27|
+| FLEURS short 7.26s CER/MER |9/25 (36.00%)|9/25 (36.00%)|9/25 (36.00%)|
+| Decode |389.64ms|441.80ms|910.41ms|
+| Decode RTF |0.0537|0.0609|0.1254|
+| Cold ready |1297.90ms|1050.05ms|1285.10ms|
+| Peak WS / commit MiB |349.70/367.58|348.67/366.49|269.05/286.28|
+
+Same PCM hashes, long contiguous original resampled boundaries 0/320000/640000/936229 and short 116160 samples, same raw script normalization without folding, complete outputs joined once in order, with long 3/3 and short 1/1 nonempty terminal segments. Long decode 2854.79/2510.82/2290.83ms, CPU 4625/4671.88/4296.88ms; short CPU1671.88ms. Supervisor wall 9750/3125ms. The [aggregate only](../evidence/wenet-yue-same-sources-20261225.json) and [reproduction](../../source/engine/verify_wenet_yue_same_sources.py) contain no transcript, waveform or secret. Same fixed-source result gives neither improved quality nor speed: long errors increased and decode took about 3.4x the previous yue arm; short error unchanged and about 2.1x decode. This is two small independent sources, not a general model ranking; offline decode is neither physical release latency nor streaming/first stable word. Do not promote, retrain, or replace default. Archive duplicate removed after digest and extracted-file verification; one necessary retained D weight set remains.

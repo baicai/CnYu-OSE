@@ -1,0 +1,71 @@
+{
+  "archive_sha": "8636295785a43538a1b4620f167bcb89c10ce5ebdcee61c72a388738b783f992",
+  "model_sha": "201bfd9e12ec4ac9ee3b23c5e071d9fa2381a8b21df317e2e08a170d6f1f55d3",
+  "tokens_sha": "c7750677a1183606d2fd6f16d792e06e70d9843dba8a0c6e23a9dec78e06977a",
+  "pcm_sha256": {
+    "hk": "9611defe05b671a97fd4d9442998698f4ebc45d72e16bd3f63c1e1ec04833a26",
+    "fl": "0396cd08f04ff96d4f139107086cb09c7b71dd776a28f23382b4e9ec3c88bf3c"
+  },
+  "threads": 2,
+  "runtime": "Sherpa ONNX 2.0.1",
+  "arms": [
+    {
+      "kind": "hk",
+      "model_ready_ms": 1115.61,
+      "decode_ms": [
+        2854.79,
+        2510.82,
+        2290.83
+      ],
+      "cpu_ms": [
+        4625.0,
+        4671.88,
+        4296.88
+      ],
+      "terminal_segments": 3,
+      "nonempty_segments": 3,
+      "full_merged_results": 1,
+      "cer": {
+        "reference_units": 206,
+        "output_units": 212,
+        "edit_errors": 94
+      },
+      "mer": {
+        "reference_units": 181,
+        "output_units": 193,
+        "edit_errors": 93
+      },
+      "peak_ws_mib": 373.96,
+      "peak_commit_mib": 493.27,
+      "wall_ms": 9750.0,
+      "minimum_available_gib": 11.875
+    },
+    {
+      "kind": "fl",
+      "model_ready_ms": 1285.1,
+      "decode_ms": [
+        910.41
+      ],
+      "cpu_ms": [
+        1671.88
+      ],
+      "terminal_segments": 1,
+      "nonempty_segments": 1,
+      "full_merged_results": 1,
+      "cer": {
+        "reference_units": 25,
+        "output_units": 25,
+        "edit_errors": 9
+      },
+      "mer": {
+        "reference_units": 25,
+        "output_units": 25,
+        "edit_errors": 9
+      },
+      "peak_ws_mib": 269.05,
+      "peak_commit_mib": 286.28,
+      "wall_ms": 3125.0,
+      "minimum_available_gib": 12.142
+    }
+  ]
+}
