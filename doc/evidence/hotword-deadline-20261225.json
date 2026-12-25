@@ -1,0 +1,11 @@
+{
+  "reason": "deadline",
+  "observed_available_gib": 15.627334594726562,
+  "min_available_gib": 15.39590835571289,
+  "preflight_available_gib": [
+    15.594615936279297,
+    15.460227966308594,
+    15.426925659179688
+  ],
+  "no_complete_result": true
+}
