@@ -41,3 +41,22 @@ Windows initial explicit available readings 11.603 and 11.419 GiB permitted star
 
 ### 11:17–11:20 guarded retry: deadline, not RAM
 Two measured available RAM samples 15.939 GiB at 11:15:48 and 15.963 GiB at 11:16:48 CST (60s), CPU12%, no existing research workers. Ran exact frozen harness once, without changing model/score/beam/fixtures. Actual 190s deadline expired: reason=deadline, observed available 15.627 GiB, monitored min15.396 GiB, three startup samples 15.595/15.460/15.427 GiB, worker retired, stderr0 and no complete result; 11:20:30 no worker and RAM15.493. [Exact abort record](../evidence/hotword-deadline-20261225.json). No per-case output recorded by harness, so no evidence whether decoder cost, startup, API or another internal issue caused this absence. Do not claim hotword metrics or extend the deadline blindly. Next independent diagnosis, if requested, instrument per-stage and per-row progress and one predeclared positive/negative bounded smoke pair without changing beam4/score1.5 and without treating partial runs as the seven-case result.
+
+### 11:48 single known-positive native phase diagnostic: both arms complete
+Real RAM 17.518646 GiB at 11:47:00 and 17.414959 GiB at 11:48:00 CST, CPU6%, known OSE worker count0. Same exact original ASCEND row667, 4.56s, WAV SHA 2a1a75f1a57c20dd89077ef2cefa2c0fd948414196a2c2d4732d8e0c35b7e93a, 13 mixed units and one independently frozen Chinese keyword occurrence. No reference terms added. One independent baseline process then (only after success) one independent biased process, same old model, modified-beam4/cjkchar, score1.5, 2 CPU threads, 20ms paced PCM, 60s global arm deadline/10s native step/30s startup step, 32 decoder-call per-drain cap; 200ms watchdog <6.01GiB. Instrumented every native step begin/end, no transcript or audio trace. Both processes exit0 with stderr0, no word encoding warning, terminal final exactly one each.
+
+| Measurement | No hotwords | Frozen 8 Chinese words |
+|---|---:|---:|
+| Mixed edits / units | 3/13 | 3/13 |
+| Reference keyword occurrences caught | 1/1 | 1/1 |
+| Additional vocabulary occurrences | 0 | 0 |
+| First stable partial ms | 488.45 | 471.36 |
+| Clip end→final ms | 45.64 | 45.85 |
+| Explicit finish→final ms | 44.48 | 44.46 |
+| Recognizer load ms | 3508.37 | 4149.18 |
+| Whole owned process wall ms | 10453 | 9750 |
+| Decoder calls | 14 | 14 |
+| Decoder cumulative/max ms | 999.06/97.75 | 957.63/112.13 |
+| Checkpoints begin/end | 1438 | 1438 |
+
+Both accepted 228 chunks with maximum 1 decoder call per drain; all phase checkpoints completed (last get_final_result end, no unfinished phase). Both reached one committable final, no actual thermal/physical key performance measurement. Peak working set max309981184B, peak commit max324689920B, available RAM minimum17.004845 GiB. One positive smoke only: target already caught without bias; no observed recognition benefit or added term in this clip. First stable still beyond 300ms. No negative-case coverage here; do not confuse zero added term in one positive with no false injection. Previous seven-case 190s deadline remains unexplained; this fresh-process 4.56s case provides native phase timings and shows decoder not stuck on this case, not evidence why the earlier multi-clip run failed. Timing includes small instrumentation overhead and different cold starts, not statistical significance. No additional clips run. Exact [aggregate diagnostic](../evidence/hotword-single-diagnostic-20261225.json), research source/engine/diagnose_frozen_hotword_single.py. No product, default, allowlist, new weights or recording changes.
