@@ -1,0 +1,469 @@
+{
+  "external_preflight": {
+    "second_cst": "2026-12-25 12:47:19",
+    "second_gib": 15.0536041259766,
+    "first_cst": "2026-12-25 12:46:18",
+    "other_known_ose_workers": 0,
+    "first_gib": 15.1775321960449,
+    "cpu_percent": 4
+  },
+  "scope": "next two earliest previously untested frozen negative rows 989,1081 only; four independent processes; same model/modified beam4/score1.5 and 8 independent Mandarin terms",
+  "pairs": [
+    {
+      "scope": "single previously frozen row 989 only; baseline first, hotwords only after completed baseline; no new audio or model; diagnostic not complete seven-row test",
+      "deadline_seconds_per_arm": 60.0,
+      "native_step_limit_seconds": 10.0,
+      "startup_step_limit_seconds": 30.0,
+      "max_decoder_calls_per_drain": 32,
+      "hard_stop_gib": 6.01,
+      "arms": [
+        {
+          "arm": "baseline",
+          "reason": null,
+          "completed": true,
+          "worker_exit": 0,
+          "wall_ms": 12719.000000000051,
+          "preflight_gib": 14.969245910644531,
+          "min_available_gib": 14.710506439208984,
+          "resources": {
+            "peak_ws_bytes": 310726656,
+            "peak_commit_bytes": 325361664
+          },
+          "stderr_bytes": 0,
+          "encoding_warning": false,
+          "trace_summary": {
+            "phases": {
+              "runtime_import": {
+                "count": 1,
+                "total_ms": 601.845900000626,
+                "max_ms": 601.845900000626,
+                "median_ms": 601.845900000626
+              },
+              "asset_verify": {
+                "count": 1,
+                "total_ms": 393.1415000006382,
+                "max_ms": 393.1415000006382,
+                "median_ms": 393.1415000006382
+              },
+              "recognizer_load": {
+                "count": 1,
+                "total_ms": 7822.273300000234,
+                "max_ms": 7822.273300000234,
+                "median_ms": 7822.273300000234
+              },
+              "create_stream": {
+                "count": 1,
+                "total_ms": 1.0062000001198612,
+                "max_ms": 1.0062000001198612,
+                "median_ms": 1.0062000001198612
+              },
+              "accept_waveform": {
+                "count": 112,
+                "total_ms": 54.727500000808504,
+                "max_ms": 14.289799999460229,
+                "median_ms": 0.28239999983270536
+              },
+              "is_ready": {
+                "count": 119,
+                "total_ms": 4.907400000774942,
+                "max_ms": 0.27859999954671366,
+                "median_ms": 0.03890000061801402
+              },
+              "get_result": {
+                "count": 112,
+                "total_ms": 10.544000001573295,
+                "max_ms": 1.7218000002685585,
+                "median_ms": 0.05874999988009222
+              },
+              "decode_stream": {
+                "count": 6,
+                "total_ms": 1051.1546000007002,
+                "max_ms": 243.37110000033135,
+                "median_ms": 181.0722000000169
+              },
+              "input_finished": {
+                "count": 1,
+                "total_ms": 0.05690000034519471,
+                "max_ms": 0.05690000034519471,
+                "median_ms": 0.05690000034519471
+              },
+              "get_final_result": {
+                "count": 1,
+                "total_ms": 0.040800000533636194,
+                "max_ms": 0.040800000533636194,
+                "median_ms": 0.040800000533636194
+              }
+            },
+            "last_checkpoint": {
+              "id": 355,
+              "phase": "get_final_result",
+              "edge": "end",
+              "ms": 11149.764100000539,
+              "chunk": 112
+            },
+            "unfinished": [],
+            "checkpoints": 710
+          },
+          "result": {
+            "row": 989,
+            "sha256": "78790bf6be2c3513ba1cbb6c4c9da1f92f7fb4dcee9d00490efd47090f6c2014",
+            "arm": "baseline",
+            "reference_units": 5,
+            "mixed_edits": 3,
+            "truth_occurrences": 0,
+            "caught_occurrences": 0,
+            "extra_occurrences": 0,
+            "output_units": 5,
+            "cold_ms": 7822.4324000002525,
+            "first_nonempty_ms": 843.5733000005712,
+            "first_stable_ms": 843.5733000005712,
+            "clip_end_to_final_ms": 84.51630000064326,
+            "finish_to_final_ms": 0.2221000004283269,
+            "partial_events": 4,
+            "committable_final_count": 1,
+            "chunks": 112,
+            "decoder_calls": 6,
+            "maximum_decoder_calls_per_drain": 1
+          }
+        },
+        {
+          "arm": "hotwords",
+          "reason": null,
+          "completed": true,
+          "worker_exit": 0,
+          "wall_ms": 14530.999999999949,
+          "preflight_gib": 14.989791870117188,
+          "min_available_gib": 14.64627456665039,
+          "resources": {
+            "peak_ws_bytes": 310329344,
+            "peak_commit_bytes": 325095424
+          },
+          "stderr_bytes": 0,
+          "encoding_warning": false,
+          "trace_summary": {
+            "phases": {
+              "runtime_import": {
+                "count": 1,
+                "total_ms": 521.2949999995544,
+                "max_ms": 521.2949999995544,
+                "median_ms": 521.2949999995544
+              },
+              "asset_verify": {
+                "count": 1,
+                "total_ms": 354.95019999962096,
+                "max_ms": 354.95019999962096,
+                "median_ms": 354.95019999962096
+              },
+              "recognizer_load": {
+                "count": 1,
+                "total_ms": 10886.978599999566,
+                "max_ms": 10886.978599999566,
+                "median_ms": 10886.978599999566
+              },
+              "create_stream": {
+                "count": 1,
+                "total_ms": 1.1793000003308407,
+                "max_ms": 1.1793000003308407,
+                "median_ms": 1.1793000003308407
+              },
+              "accept_waveform": {
+                "count": 112,
+                "total_ms": 49.50170000302023,
+                "max_ms": 9.761700000126439,
+                "median_ms": 0.29085000005579786
+              },
+              "is_ready": {
+                "count": 119,
+                "total_ms": 5.904000001464738,
+                "max_ms": 0.4840000001422595,
+                "median_ms": 0.04140000055485871
+              },
+              "get_result": {
+                "count": 112,
+                "total_ms": 9.766799998942588,
+                "max_ms": 2.2640999995928723,
+                "median_ms": 0.05935000035606208
+              },
+              "decode_stream": {
+                "count": 6,
+                "total_ms": 1398.2116999995924,
+                "max_ms": 343.82670000013604,
+                "median_ms": 220.84624999979496
+              },
+              "input_finished": {
+                "count": 1,
+                "total_ms": 0.06269999994401587,
+                "max_ms": 0.06269999994401587,
+                "median_ms": 0.06269999994401587
+              },
+              "get_final_result": {
+                "count": 1,
+                "total_ms": 0.04470000021683518,
+                "max_ms": 0.04470000021683518,
+                "median_ms": 0.04470000021683518
+              }
+            },
+            "last_checkpoint": {
+              "id": 355,
+              "phase": "get_final_result",
+              "edge": "end",
+              "ms": 14018.292100000508,
+              "chunk": 112
+            },
+            "unfinished": [],
+            "checkpoints": 710
+          },
+          "result": {
+            "row": 989,
+            "sha256": "78790bf6be2c3513ba1cbb6c4c9da1f92f7fb4dcee9d00490efd47090f6c2014",
+            "arm": "hotwords",
+            "reference_units": 5,
+            "mixed_edits": 3,
+            "truth_occurrences": 0,
+            "caught_occurrences": 0,
+            "extra_occurrences": 0,
+            "output_units": 5,
+            "cold_ms": 10887.143099999776,
+            "first_nonempty_ms": 1033.7783000004492,
+            "first_stable_ms": 1033.7783000004492,
+            "clip_end_to_final_ms": 4.035600000235728,
+            "finish_to_final_ms": 0.2362000004723086,
+            "partial_events": 4,
+            "committable_final_count": 1,
+            "chunks": 112,
+            "decoder_calls": 6,
+            "maximum_decoder_calls_per_drain": 1
+          }
+        }
+      ]
+    },
+    {
+      "scope": "single previously frozen row 1081 only; baseline first, hotwords only after completed baseline; no new audio or model; diagnostic not complete seven-row test",
+      "deadline_seconds_per_arm": 60.0,
+      "native_step_limit_seconds": 10.0,
+      "startup_step_limit_seconds": 30.0,
+      "max_decoder_calls_per_drain": 32,
+      "hard_stop_gib": 6.01,
+      "arms": [
+        {
+          "arm": "baseline",
+          "reason": null,
+          "completed": true,
+          "worker_exit": 0,
+          "wall_ms": 19186.999999999898,
+          "preflight_gib": 15.056564331054688,
+          "min_available_gib": 14.517433166503906,
+          "resources": {
+            "peak_ws_bytes": 309182464,
+            "peak_commit_bytes": 323813376
+          },
+          "stderr_bytes": 0,
+          "encoding_warning": false,
+          "trace_summary": {
+            "phases": {
+              "runtime_import": {
+                "count": 1,
+                "total_ms": 421.576499999901,
+                "max_ms": 421.576499999901,
+                "median_ms": 421.576499999901
+              },
+              "asset_verify": {
+                "count": 1,
+                "total_ms": 347.6920000002792,
+                "max_ms": 347.6920000002792,
+                "median_ms": 347.6920000002792
+              },
+              "recognizer_load": {
+                "count": 1,
+                "total_ms": 8927.440700000261,
+                "max_ms": 8927.440700000261,
+                "median_ms": 8927.440700000261
+              },
+              "create_stream": {
+                "count": 1,
+                "total_ms": 2.855499999895983,
+                "max_ms": 2.855499999895983,
+                "median_ms": 2.855499999895983
+              },
+              "accept_waveform": {
+                "count": 343,
+                "total_ms": 145.72640000096726,
+                "max_ms": 10.941499999717053,
+                "median_ms": 0.2598999999463558
+              },
+              "is_ready": {
+                "count": 365,
+                "total_ms": 91.31930000967259,
+                "max_ms": 67.63620000037918,
+                "median_ms": 0.04060000082972692
+              },
+              "get_result": {
+                "count": 343,
+                "total_ms": 42.00369999125542,
+                "max_ms": 3.95100000059756,
+                "median_ms": 0.06649999977526022
+              },
+              "decode_stream": {
+                "count": 21,
+                "total_ms": 6431.608299997606,
+                "max_ms": 1444.186400000035,
+                "median_ms": 181.77969999942434
+              },
+              "input_finished": {
+                "count": 1,
+                "total_ms": 0.06570000005012844,
+                "max_ms": 0.06570000005012844,
+                "median_ms": 0.06570000005012844
+              },
+              "get_final_result": {
+                "count": 1,
+                "total_ms": 0.05970000074739801,
+                "max_ms": 0.05970000074739801,
+                "median_ms": 0.05970000074739801
+              }
+            },
+            "last_checkpoint": {
+              "id": 1078,
+              "phase": "get_final_result",
+              "edge": "end",
+              "ms": 18589.27010000025,
+              "chunk": 343
+            },
+            "unfinished": [],
+            "checkpoints": 2156
+          },
+          "result": {
+            "row": 1081,
+            "sha256": "69a3abe94210dfe8a55b64e602de0e74388b151c86dfdbfdbe47050e2d31cf7c",
+            "arm": "baseline",
+            "reference_units": 26,
+            "mixed_edits": 0,
+            "truth_occurrences": 0,
+            "caught_occurrences": 0,
+            "extra_occurrences": 0,
+            "output_units": 26,
+            "cold_ms": 8927.618300000177,
+            "first_nonempty_ms": 603.0926000003092,
+            "first_stable_ms": 603.0926000003092,
+            "clip_end_to_final_ms": 2014.51400000009,
+            "finish_to_final_ms": 0.2648999998200452,
+            "partial_events": 15,
+            "committable_final_count": 1,
+            "chunks": 343,
+            "decoder_calls": 21,
+            "maximum_decoder_calls_per_drain": 1
+          }
+        },
+        {
+          "arm": "hotwords",
+          "reason": null,
+          "completed": true,
+          "worker_exit": 0,
+          "wall_ms": 18844.00000000005,
+          "preflight_gib": 15.009994506835938,
+          "min_available_gib": 14.562942504882812,
+          "resources": {
+            "peak_ws_bytes": 310013952,
+            "peak_commit_bytes": 324816896
+          },
+          "stderr_bytes": 0,
+          "encoding_warning": false,
+          "trace_summary": {
+            "phases": {
+              "runtime_import": {
+                "count": 1,
+                "total_ms": 398.4474999997474,
+                "max_ms": 398.4474999997474,
+                "median_ms": 398.4474999997474
+              },
+              "asset_verify": {
+                "count": 1,
+                "total_ms": 349.3906000003335,
+                "max_ms": 349.3906000003335,
+                "median_ms": 349.3906000003335
+              },
+              "recognizer_load": {
+                "count": 1,
+                "total_ms": 9077.34419999997,
+                "max_ms": 9077.34419999997,
+                "median_ms": 9077.34419999997
+              },
+              "create_stream": {
+                "count": 1,
+                "total_ms": 3.2260000007227063,
+                "max_ms": 3.2260000007227063,
+                "median_ms": 3.2260000007227063
+              },
+              "accept_waveform": {
+                "count": 343,
+                "total_ms": 173.19659999702708,
+                "max_ms": 31.289599999581696,
+                "median_ms": 0.2556999997977982
+              },
+              "is_ready": {
+                "count": 365,
+                "total_ms": 22.742999992260593,
+                "max_ms": 2.302800000506977,
+                "median_ms": 0.038499999391206075
+              },
+              "get_result": {
+                "count": 343,
+                "total_ms": 31.006499991235614,
+                "max_ms": 3.174800000124378,
+                "median_ms": 0.06659999962721486
+              },
+              "decode_stream": {
+                "count": 21,
+                "total_ms": 5174.733000000742,
+                "max_ms": 422.65039999983856,
+                "median_ms": 232.02949999995326
+              },
+              "input_finished": {
+                "count": 1,
+                "total_ms": 0.0608000000283937,
+                "max_ms": 0.0608000000283937,
+                "median_ms": 0.0608000000283937
+              },
+              "get_final_result": {
+                "count": 1,
+                "total_ms": 0.05059999966761097,
+                "max_ms": 0.05059999966761097,
+                "median_ms": 0.05059999966761097
+              }
+            },
+            "last_checkpoint": {
+              "id": 1078,
+              "phase": "get_final_result",
+              "edge": "end",
+              "ms": 18195.801400000164,
+              "chunk": 343
+            },
+            "unfinished": [],
+            "checkpoints": 2156
+          },
+          "result": {
+            "row": 1081,
+            "sha256": "69a3abe94210dfe8a55b64e602de0e74388b151c86dfdbfdbe47050e2d31cf7c",
+            "arm": "hotwords",
+            "reference_units": 26,
+            "mixed_edits": 0,
+            "truth_occurrences": 0,
+            "caught_occurrences": 0,
+            "extra_occurrences": 0,
+            "output_units": 26,
+            "cold_ms": 9085.298899999543,
+            "first_nonempty_ms": 690.2519000004759,
+            "first_stable_ms": 690.2519000004759,
+            "clip_end_to_final_ms": 1485.391300000301,
+            "finish_to_final_ms": 0.23690000034548575,
+            "partial_events": 15,
+            "committable_final_count": 1,
+            "chunks": 343,
+            "decoder_calls": 21,
+            "maximum_decoder_calls_per_drain": 1
+          }
+        }
+      ]
+    }
+  ]
+}
