@@ -1,0 +1,131 @@
+{
+  "scope": "unchanged pinned CapsWriter pure wrapper with existing small model; not the release default large model; offline final only",
+  "upstream": "84912d5218ee5e51e216c54dc15a1cb0f466eb76",
+  "source_hashes": {
+    "asr_engine.py": "c5a64b8e435f0be62db05af2534359cb118eb245d0bb348e3dda06051342631b",
+    "base.py": "fc3d6cd8c53f9275e23a6d288bc64cb1f030b327145993c36db2f4882b10b483",
+    "LICENSE": "a79d5745b690b0ea72608cf1d1ac86626c9400e3e4111eb1cf7d1b98b8b3dfd1"
+  },
+  "model_hashes": {
+    "model.int8.onnx": "3ef6c19369b912f7caf3cef8e545c5ccd1a33d9d7ec792a46668dc41c4b229ec",
+    "tokens.txt": "4b2d964e18b9cf139b473003b6698fb2ed9a2a5ec55b93daa677b28f578897aa"
+  },
+  "sdk": "sherpa-onnx 2.0.1",
+  "start_ram_gib": [
+    8.1,
+    8.11
+  ],
+  "min_running_ram_gib": 7.84,
+  "engine_cold_ms": 1956.39,
+  "cancel_no_inference": true,
+  "rows": [
+    {
+      "cohort": "aishell",
+      "index": 1,
+      "audio_sha256": "31beabae21bfe78e5d853d64cfde90b90d888a691b925eb7d8f8f5aa8ce8bd6e",
+      "duration_ms": 4014,
+      "quiet_tail_and_longest_ms": {
+        "200": [
+          440,
+          560
+        ],
+        "300": [
+          740,
+          740
+        ],
+        "500": [
+          760,
+          760
+        ]
+      },
+      "reference_units": 10,
+      "edits": 0,
+      "prior_direct_sherpa_edits": 0,
+      "finish_ms": 125.56,
+      "committable_events": 1,
+      "tokens": 0,
+      "timestamp_monotonic": true
+    },
+    {
+      "cohort": "aishell",
+      "index": 6,
+      "audio_sha256": "c757b1da5f062fb424a38c4a07656c25fb2a5edfa5319c170be5a4bb79de3fa7",
+      "duration_ms": 8912,
+      "quiet_tail_and_longest_ms": {
+        "200": [
+          240,
+          700
+        ],
+        "300": [
+          540,
+          1480
+        ],
+        "500": [
+          560,
+          1600
+        ]
+      },
+      "reference_units": 19,
+      "edits": 0,
+      "prior_direct_sherpa_edits": 0,
+      "finish_ms": 233.54,
+      "committable_events": 1,
+      "tokens": 0,
+      "timestamp_monotonic": true
+    },
+    {
+      "cohort": "ascend",
+      "index": 0,
+      "audio_sha256": "2a1a75f1a57c20dd89077ef2cefa2c0fd948414196a2c2d4732d8e0c35b7e93a",
+      "duration_ms": 4560,
+      "quiet_tail_and_longest_ms": {
+        "200": [
+          60,
+          420
+        ],
+        "300": [
+          60,
+          480
+        ],
+        "500": [
+          140,
+          520
+        ]
+      },
+      "reference_units": 13,
+      "edits": 2,
+      "prior_direct_sherpa_edits": 2,
+      "finish_ms": 111.37,
+      "committable_events": 1,
+      "tokens": 0,
+      "timestamp_monotonic": true
+    },
+    {
+      "cohort": "ascend",
+      "index": 3,
+      "audio_sha256": "78790bf6be2c3513ba1cbb6c4c9da1f92f7fb4dcee9d00490efd47090f6c2014",
+      "duration_ms": 2230,
+      "quiet_tail_and_longest_ms": {
+        "200": [
+          240,
+          240
+        ],
+        "300": [
+          300,
+          320
+        ],
+        "500": [
+          320,
+          400
+        ]
+      },
+      "reference_units": 5,
+      "edits": 0,
+      "prior_direct_sherpa_edits": 0,
+      "finish_ms": 68.72,
+      "committable_events": 1,
+      "tokens": 0,
+      "timestamp_monotonic": true
+    }
+  ]
+}
