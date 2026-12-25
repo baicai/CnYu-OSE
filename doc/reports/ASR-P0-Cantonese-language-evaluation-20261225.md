@@ -1,6 +1,6 @@
 # P0 independent Cantonese evaluation source and runtime compatibility (2026-12-25)
 
-**No new recognition result in this round.** The installed SenseVoice runtime explicitly exposes Cantonese, but a genuinely short, public audio/reference pair compatible with our current single-turn contract has not yet been acquired. Do not use Mandarin or mixed Mandarin-English recordings as dialect evidence.
+**Initial source investigation (actual comparison appended below).** The installed SenseVoice runtime explicitly exposes Cantonese, but a genuinely short, public audio/reference pair compatible with our current single-turn contract has not yet been acquired. Do not use Mandarin or mixed Mandarin-English recordings as dialect evidence.
 
 Existing AISHELL-1 is Mandarin; ASCEND's paper identifies speakers of different regional backgrounds but recorded Mandarin-English code-switching, not Cantonese-labeled test audio. AISHELL4 selected clips are annotated Mandarin meeting utterances. Original checked OSE public fixture manifests accordingly provide no independently labeled Cantonese, Sichuan, Wu, etc. Do not infer dialect from geography or speaker ID.
 
@@ -42,3 +42,22 @@ Actual qualifying resource pair 18:16:45 / 18:17:47 CST (62s) available RAM13.14
 Independent MPEG frame-header enumeration then consumed the entire original exact 351469B byte sequence: 256B leading ID3v2, 2240 consecutive complete MPEG1 Layer III stereo frames, all 48kbps, 44.1kHz, each carrying 1152 samples, 128B terminal ID3v1; no residual or partial frame, no first-frame Xing/Info/VBRI/LAME gapless header. The independently counted 2,580,480 sample frames exactly match the complete libsndfile decode to EOF. Thus the metadata-derived estimate is not valid decoded coverage, and actual full original usable source is 58.514286s with no unconsumed encoded frame. Freeze exact original first-channel frame edges [0,882000,1764000,2580480], complete resampled signal split at [0,320000,640000,ceil(2580480*160/441)], same 20/20/18.514s boundaries for both modes: no new material, truncated clip, fabricated silence or per-segment truth.
 
 Corrected standalone research-only [harness](../../source/engine/verify_hkcancor_full.py) independently verifies original source and paired reference/model/tokens hashes, full MPEG framing and decoded count before two strictly sequential independent CPU2 SenseVoice auto/yue runs, one final per explicit segment and one merged full-recording score. Compiler syntax check passed; **no corrected model arm was run**. Actual 18:19:32 available13.001 GiB/CPU25%, subsequent 13.007GiB/CPU3%, then 18:20:43 13.102GiB/CPU41%; lack of sustained low competition while other user production work was active prevented launch. No modified product limits/default/allowlist or new model/audio. No CER/MER recognition result, latency, speech endpoint or physical release claim.
+
+
+## 19:40 actual complete original Cantonese comparison
+
+Actual qualifying resources 19:38:36 / 19:39:38 CST (62s) RAM13.063/12.929GiB, CPU24/15%, no active Python; confirmed 19:40:04 RAM12.936GiB/CPU19%, no other research work. Approved same two-thread CPU-only below-normal priority worker, sequential independent model loads with supervisor 120s per arm and 200ms RAM floor6.01GiB; no user UI interaction. Actual [numeric evidence](../evidence/hkcancor-full-m-20261225.json) 2427B SHA256 573217213bef636f97f2eb145620fc51c942a638f4c92941c5c621a3434b2a1f. Both model arms completed once successfully at exact same three contiguous source intervals 0–20–40–58.514286s and normalized 16k mono samples edges 0/320000/640000/936229; source2240 frames, original 2,580,480 samples, same PCM SHA256 9611defe05b671a97fd4d9442998698f4ebc45d72e16bd3f63c1e1ec04833a26; zero quantization clipping. Only combined whole-recording reference is scored (181 mixed units, 206 original characters including English letters). No local/private sentence output or waveform persisted.
+
+| Actual metric, one natural long monologue | auto | yue |
+|---|---:|---:|
+| Complete utterance mixed (Han character + English word) MER | 83/181 = 45.86% | 80/181 = 44.20% |
+| Whole combined character CER incl. original English letters | 89/206 = 43.20% | 86/206 = 41.75% |
+| Exact terminal segments, nonempty / merged aggregate | 3/3;1 | 3/3;1 |
+| Cold model ready (ms, model construction only) | 1027.21 | 952.45 |
+| Per-segment decode (ms, offline) | 747.80 / 741.22 / 709.67 | 752.16 / 791.77 / 728.13 |
+| Whole audio decode sum / audio-duration RTF | 2198.69ms / 0.0376 | 2272.06ms / 0.0388 |
+| Full supervised process wall ms, includes startup/input/model hash | 6375 | 3641 |
+| Peak WS / peak commit MiB | 392.44 / 439.55 | 392.47 / 439.42 |
+| Minimum actual available RAM GiB | 12.456 | 12.537 |
+
+Explicit yue lowered three edit errors, 1.66 percentage points on MER, but >44% error for this unaligned long monologue is not sufficient for a dependable Cantonese product. Both modes are the same already-installed exact SenseVoice INT8, decoder and ITN fixed; raw orthography normalization deliberately does not fold traditional/simplified or dialect into Mandarin, so primary error includes spelling/script mismatch. Arbitrary fixed segment edges can worsen word-boundary errors, and one independent original recording cannot generalize to language quality. Whole-process startup variance is not a causal language-mode speed difference. Offline decode times are not streaming first-stable text, physical key release, or application latency. No model replacement or default-language/allowlist change. Next genuinely short independently labeled Cantonese samples are needed before recommending any language routing, no repeated inference on this source.

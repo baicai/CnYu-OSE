@@ -1,0 +1,98 @@
+{
+  "source_audio_sha": "dcc6410ca7b26eefd1d828e3dccfa9cc9d00247af3dd44b8143a57c961f4905f",
+  "source_ref_sha": "9c5dda13013ec98607637f854e0399dd068e0a2fdf7e57496ba6dac343c3fb23",
+  "model_sha": "c71f0ce00bec95b07744e116345e33d8cbbe08cef896382cf907bf4b51a2cd51",
+  "tokens_sha": "f449eb28dc567533d7fa59be34e2abca8784f771850c78a47fb731a31429a1dc",
+  "source_frames": [
+    0,
+    882000,
+    1764000,
+    2580480
+  ],
+  "resampled_edges": [
+    0,
+    320000,
+    640000,
+    936229
+  ],
+  "pcm_sha256": "9611defe05b671a97fd4d9442998698f4ebc45d72e16bd3f63c1e1ec04833a26",
+  "clipped_samples": 0,
+  "metadata_estimated_frames": 2594518,
+  "frame_proof": {
+    "mpeg_frames": 2240,
+    "decoded_frames": 2580480,
+    "encoded_coverage_bytes": 351469,
+    "leading_id3v2_bytes": 256,
+    "trailing_id3v1_bytes": 128
+  },
+  "original_seconds": 58.51428571428571,
+  "sample_rate": 16000,
+  "segments": 3,
+  "scipy_version": "1.17.1",
+  "reference_cer_units": 206,
+  "reference_mer_units": 181,
+  "arms": [
+    {
+      "language": "auto",
+      "model_ready_ms": 1027.21,
+      "decode_ms": [
+        747.8,
+        741.22,
+        709.67
+      ],
+      "cpu_ms": [
+        1453.12,
+        1453.12,
+        1437.5
+      ],
+      "terminal_segments": 3,
+      "nonempty_segments": 3,
+      "full_merged_results": 1,
+      "cer": {
+        "reference_units": 206,
+        "output_units": 210,
+        "edit_errors": 89
+      },
+      "mer": {
+        "reference_units": 181,
+        "output_units": 194,
+        "edit_errors": 83
+      },
+      "peak_ws_mib": 392.44,
+      "peak_commit_mib": 439.55,
+      "wall_ms": 6375.0,
+      "minimum_available_gib": 12.456
+    },
+    {
+      "language": "yue",
+      "model_ready_ms": 952.45,
+      "decode_ms": [
+        752.16,
+        791.77,
+        728.13
+      ],
+      "cpu_ms": [
+        1500.0,
+        1562.5,
+        1468.75
+      ],
+      "terminal_segments": 3,
+      "nonempty_segments": 3,
+      "full_merged_results": 1,
+      "cer": {
+        "reference_units": 206,
+        "output_units": 209,
+        "edit_errors": 86
+      },
+      "mer": {
+        "reference_units": 181,
+        "output_units": 193,
+        "edit_errors": 80
+      },
+      "peak_ws_mib": 392.47,
+      "peak_commit_mib": 439.42,
+      "wall_ms": 3641.0,
+      "minimum_available_gib": 12.537
+    }
+  ]
+}
