@@ -61,3 +61,6 @@ Exact DPDFNet baseline online CPU 20.19s natural far-field sample: integrated ra
 
 ### Hotword/context research gate
 Existing Sherpa2.0.1 per-stream context works with modified beam search, not greedy; old model Chinese token coverage 8/8, no BPE file; existing FunASR ordinary small lacks contextual embedding graph. Frozen ASCEND paper topic lexicon has 1 Chinese positive, 6 negatives (107 MER units). RAM actual 5.985-6.038GB, no inference; narrow same-decoder test only when safe, no production default or private context memory. [Report](reports/ASR-P0-Hotword-context-availability-20261225.md).
+
+### Dialect independent real-speech gate
+Existing exact SenseVoice provides yue input language; Mandarin/ASCEND mixed labels not dialect evidence. Authored HKCanCor actual samples verified under CC BY4 but monologue58.83s exceeds short single-turn contract/no aligned segment reference, dialogue59.25s also no downloaded reference. No model run, preserve default; use official short timestamp-aligned dialect corpus and predeclared script-specific metrics. [Report](reports/ASR-P0-Cantonese-language-evaluation-20261225.md).
