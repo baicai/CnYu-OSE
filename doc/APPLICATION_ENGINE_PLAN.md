@@ -58,3 +58,6 @@ Bounded actual source Range/FLAC frame CRC and exact sample offset now yields ge
 
 ### Environment enhancement real streaming test
 Exact DPDFNet baseline online CPU 20.19s natural far-field sample: integrated raw 33/54 vs enhanced 38/54 CER, first stable 755→757ms, enhancement RTF ~0.117 but recognition deteriorates. No compulsory noise filter/default, no calibrated noise label. [Real evidence](reports/ASR-P0-Natural-meeting-DPDFNet-20261225.md).
+
+### Hotword/context research gate
+Existing Sherpa2.0.1 per-stream context works with modified beam search, not greedy; old model Chinese token coverage 8/8, no BPE file; existing FunASR ordinary small lacks contextual embedding graph. Frozen ASCEND paper topic lexicon has 1 Chinese positive, 6 negatives (107 MER units). RAM actual 5.985-6.038GB, no inference; narrow same-decoder test only when safe, no production default or private context memory. [Report](reports/ASR-P0-Hotword-context-availability-20261225.md).

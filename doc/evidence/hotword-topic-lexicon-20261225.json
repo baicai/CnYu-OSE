@@ -1,0 +1,23 @@
+{
+  "source": "https://aclanthology.org/2022.lrec-1.788.pdf Table 1, topic headings and concepts plus Chinese equivalents",
+  "rule": "Frozen before checking held-out transcripts; no later additions",
+  "terms": [
+    "technology",
+    "sports",
+    "education",
+    "philosophy",
+    "social media",
+    "sport",
+    "course project",
+    "trolley problem",
+    "\u79d1\u6280",
+    "\u4f53\u80b2",
+    "\u6559\u80b2",
+    "\u54f2\u5b66",
+    "\u793e\u4ea4\u5a92\u4f53",
+    "\u8fd0\u52a8",
+    "\u8bfe\u7a0b\u9879\u76ee",
+    "\u7535\u8f66\u95ee\u9898"
+  ],
+  "canonical_sha256": "579446aa8408e60a0f01f9014bfaad7914cbd27af2a512cc390e1ca2ea6845d6"
+}

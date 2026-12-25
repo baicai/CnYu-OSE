@@ -1,0 +1,37 @@
+# P0 context/hotword compatibility and independent vocabulary coverage (2026-12-25)
+
+**No inference run in this round.** Actual Windows available RAM 5.985 GiB at inspection, 6.038 GiB at follow-up, below 8 GiB startup gate and initially below 6 GiB hard stop. No workers or new downloads. Do not lower threshold or claim hotword recognition improvement without running.
+
+## Mature supported behavior, not text replacement
+
+[Sherpa contextual biasing reference](https://k2-fsa.github.io/sherpa/onnx/hotwords/) requires modified beam search, supports cjkchar, bpe, cjkchar+bpe. Installed sherpa_onnx 2.0.1 was introspected: OnlineRecognizer.from_transducer supports decoding_method, max_active_paths default4, hotwords_score default1.5, hotwords_file, modeling_unit, bpe_vocab, and OnlineRecognizer.create_stream(hotwords: Optional[str]). In exact [v2.0.1 transducer C++ implementation](https://github.com/k2-fsa/sherpa-onnx/blob/v2.0.1/sherpa-onnx/csrc/online-recognizer-transducer-impl.h), per-stream CreateStream replaces slash separators with newline then invokes EncodeHotwords with the configured actual modeling unit and token table; encoding failure is logged and skipped. ContextGraph is initialized/consumed in modified_beam_search, not greedy. Check encoding success rather than silently use a failed or missing list. Per-stream fresh graph, do not carry user terms/shared memory across accounts/tasks. No manual correction, server upload or arbitrary post hoc substitution. [Official example/model API](https://github.com/k2-fsa/sherpa-onnx/blob/v2.0.1/python-api-examples/streaming_server.py).
+
+Old tested Zipformer local official manifest holds encoder/decoder/joiner/tokens, no bpe.model. Eight frozen Chinese terms have all characters in its token table. It can support a deliberately Chinese-only bias experiment (modeling_unit=cjkchar) on mixed speech, but do not fake English word tokenization or infer BPE mapping from other models. X-ASR exact downloaded no-punctuation candidate has its own bpe.model, separate optional future test only; X-ASR did not defeat old model latency/Chinese CER and is not adopted. No need to download a new model.
+
+Existing installed funasr-onnx 0.4.13 local source Paraformer ordinary class has generic kwargs but ContextualParaformer specifically accepts hotwords, builds bias embedding and requires companion model_eb_quant.onnx (or model_eb.onnx) plus contextual acoustic graph. The already measured ordinary quantized Paraformer small directory has only model_quant.onnx, config.yaml, am.mvn, tokens.json: no embedding weights. [Official model zoo](https://github.com/modelscope/FunASR/blob/main/model_zoo/modelscope_models.md) distinguishes contextual Paraformer weight edition; [official ONNX wrapper](https://github.com/modelscope/FunASR/blob/main/runtime/python/onnxruntime/funasr_onnx/paraformer_bin.py) implements separate class. Do not pass a generic hotwords option to basic checkpoint and announce working contextual correction. Full contextual checkpoint evaluation separate scope, not required now.
+
+## Independent frozen vocabulary and actual held-out coverage
+
+Use authors' published [ASCEND LREC 2022 Table 1](https://aclanthology.org/2022.lrec-1.788.pdf#page=2), four independently given topic headings and prompt concepts + Chinese equivalents. The topic taxonomy is independent of held-out utterance references; lexicon frozen before this round's transcript coverage check, no mining reference or model guesses. Canonical JSON term list SHA579446aa8408e60a0f01f9014bfaad7914cbd27af2a512cc390e1ca2ea6845d6, 16 terms, eight Chinese and eight English. The exact words are researcher-defined context terms, not any user's vocabulary; [frozen list](../evidence/hotword-topic-lexicon-20261225.json). Original ASCEND corpus CC BY-SA4.0, prior fixed seven test speech samples already locally permitted. Counting only matching normalized Chinese char/English word spans, not disclosing transcripts or speaker IDs:
+
+| Fixed samples | Reference mixed units | Frozen term occurrences |
+|---|---:|---:|
+| Row667 | 13 | 1 (Chinese) |
+| Row748 | 17 | 0 |
+| Row917 | 16 | 0 |
+| Row989 | 5 | 0 |
+| Row1081 | 26 | 0 |
+| Row1153 |16|0|
+| Row1247 |14|0|
+| Total |107|1|
+
+One positive / six negatives, no English-positive terms. Insufficient for general hotword recall and professional jargon claims. It is nonetheless a valid narrow Chinese context injection smoke-test cohort (all seven, not selecting the apparent positive later). Do not add terms from reference, force injection or optimize score after observing output. No audio or transcription published.
+
+## Next reproducible bounded evaluation (when resources meet gates)
+
+- Old verified Zipformer, exact Chinese eight-term subset, cjkchar encoding and token presence, 20ms mono16k PCM, CPU2, same seven fixed public mixed utterances. Initial RAM >=8 GiB and 200ms watchdog hard stop <6.01. No new weights/audio. Baseline **modified_beam_search** no hotwords, active paths4, versus same model with independently frozen hotwords score1.5 (same decoder settings). Existing greedy performance only historical context; do not attribute beam-search change to bias.
+- Prefer fresh stream per utterance, same speaker/voice clips never used to infer user identity. Same conversation lexicon explicitly enabled for all samples including six negative controls. Inspect SDK warnings and fail on skipped words. Record exact event timing first nonempty/stable partial and clip-end/finish to one committable final. Explicit cleared lexicon next request verifies no leakage; no text postprocessing correction.
+- Report overall MER denominator107; target occurrence recall (single positive, descriptive only), six negative utterances/94 units false additions of frozen terms relative to reference; compare exact normalized whole-word/phrase occurrence counts (no substring false positives). Record both modified-beam variants and per-clip error changes, no favorable selection. No generalization from one target. English-positive validation requires independent additional natural cohort + correct model-specific BPE, not fabricating transcripts or using private data.
+- Long-term context/memory should be explicit user-selected/domain word lists with bounded scores, provenance/namespace/expiry/clear and opt-out; no automatic learning from private conversations or user account sharing. Post-recognition language correction needs separately validated semantic fidelity, not pretend dictionary replacement is model-level hotword bias.
+
+This round proves available APIs and limited held-out coverage only. No product default, account settings or allowlist altered.
