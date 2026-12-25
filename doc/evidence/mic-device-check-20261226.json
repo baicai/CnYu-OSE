@@ -1,0 +1,9 @@
+{
+  "sounddevice": "0.5.6",
+  "portaudio": "PortAudio V19.7.0-devel, revision unknown",
+  "input_devices": 12,
+  "compatible_16khz_mono_pcm16": 5,
+  "streams_opened": 0,
+  "real_idle_tk_no_worker": true,
+  "scope": "actual device capability enumeration only; names, audio and IDs not recorded; no mic stream"
+}

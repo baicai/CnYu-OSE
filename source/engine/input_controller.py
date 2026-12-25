@@ -20,9 +20,10 @@ class View:
     error: str = ""
 
 class InputController:
-    def __init__(self, factory, source, queue_size=64):
+    def __init__(self, factory, source, queue_size=64, *, live=False):
         self.factory, self.source = factory, source
         self.queue_size = queue_size
+        self.live = live
         self.lock = threading.RLock()
         self.view = View()
         self.job = None
@@ -73,7 +74,10 @@ class InputController:
 
     def _source(self, job):
         try:
-            self.source(job["id"], self.callback, job["cancel"])
+            if self.live:
+                self.source(job["id"], self.callback, job["cancel"], job["stop"])
+            else:
+                self.source(job["id"], self.callback, job["cancel"])
             with self.lock:
                 if job is self.job and not job["cancel"].is_set():
                     job["end"].set()
@@ -89,7 +93,7 @@ class InputController:
     def stop(self):
         with self.lock:
             job = self.job
-            if not job or self.view.state != "ready-to-stop":
+            if not job or (self.view.state != "ready-to-stop" and not (self.live and self.view.state=="recording")):
                 return False
             job["stop"].set()
             self._view(state="finishing")

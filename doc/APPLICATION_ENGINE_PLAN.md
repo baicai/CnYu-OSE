@@ -80,3 +80,11 @@ research native refiner is hash-restricted to approved public WAVs.
 No new microphone or OS injection enabled. Next implementation uses a
 compatible proven capture adapter and general-purpose refiner, then actual
 hardware user-controlled acceptance without changing model defaults.
+
+### Optional live input adapter (2026-12-26)
+D-isolated sounddevice/PortAudio optional runtime and explicit-device
+microphone window implemented. Live profile is stream-only by design;
+existing public dual replay preserved. Actual device enumeration and idle
+window (0 opened streams), injected lifecycle and real public replay passed.
+See [report](reports/ASR-P0-Optional-microphone-20261226.md) for exact scope.
+Next general-purpose refinement and voluntary real mic/hardware acceptance.

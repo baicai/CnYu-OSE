@@ -74,3 +74,14 @@ No microphone, global keyboard, clipboard or arbitrary refiner input; see
 and [evidence](doc/evidence/public-input-window-20261226.json). Start with
 `source/tools/Start-PublicInputWindow.ps1` using existing local research
 runtime. Next real capture adapter/product refiner contract not yet validated.
+
+## Optional microphone entry (2026-12-26)
+Actual official sounddevice 0.5.6 installed to isolated D target, 12 input
+devices enumerated, 5 exact-format compatible, 0 streams opened by agent.
+Explicit user-operated mic app now exists via
+`source/tools/Start-MicrophoneWindow.ps1` (start requires device selection
+and a separate click). Live mode uses actual existing Zipformer stream only,
+not frozen-WAV FunASR. 3 injected mic lifecycle tests, 3 replay controller,
+9 session, actual public dual replay GUI regression passed. See
+[report](doc/reports/ASR-P0-Optional-microphone-20261226.md).
+Real user mic and physical key remain unverified; no personal capture.
