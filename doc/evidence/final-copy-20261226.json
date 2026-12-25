@@ -1,0 +1,17 @@
+{
+  "scope": "actual controlled public replay and Tk final selection/copy control; sink injected; no clipboard/mic or new accuracy study",
+  "fixture_sha256": "ab51c312c06c8769a675ddb7aed31d91b439f427e3f19334d8af0a4ad06ce177",
+  "preflight_gib": [
+    12.056907653808594,
+    12.104026794433594
+  ],
+  "min_monitored_gib": 11.482982635498047,
+  "partials": 13,
+  "drafts": 1,
+  "finals": 1,
+  "selected_matches_final": true,
+  "sink_writes": 1,
+  "sink_matches_final": true,
+  "clipboard_calls": 0,
+  "closed": true
+}

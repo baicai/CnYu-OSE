@@ -97,3 +97,10 @@ Tk controls and final text. User may choose dual mode; default single pass
 unchanged. Timeout/error preserves first-pass final explicitly, user cancel
 suppresses output. See [report](reports/ASR-P0-Session-PCM-refinement-20261226.md).
 Physical key and voluntary real speech acceptance remain next priorities.
+
+### Explicit final output (2026-12-26)
+Shared Windows input window has a final-only explicit Copy button using
+standard Tk clipboard API only on user click. Actual public replay with
+injected sink and real selection passed, zero system clipboard operations.
+See [report](reports/ASR-P0-Final-text-copy-20261226.md). No automatic
+paste or focus/hotkey integration; await real voluntary user acceptance.

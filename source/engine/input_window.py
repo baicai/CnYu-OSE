@@ -89,29 +89,36 @@ def real_controller(item,temp, dual=True):
     return controller
 
 class Window:
-    def __init__(self,root,controller,*,live=False,dual=False):
+    def __init__(self,root,controller,*,live=False,dual=False,copy_sink=None):
         self.root,self.controller=root,controller
         self.live=live
         self.dual=dual
+        self.copy_sink=copy_sink if copy_sink is not None else self._clipboard_write
         root.title("CnYu OSE · 离线语音录入研究")
         root.geometry("580x350")
         body=ttk.Frame(root,padding=20);body.pack(fill="both",expand=True)
         ttk.Label(body,text="离线语音录入",font=("Microsoft YaHei UI",16)).pack(anchor="w")
-        ttk.Label(body,text=("仅本机麦克风 · 流式+整句校正 · 不保存录音" if dual else "仅本机麦克风 · 流式识别单遍 · 不保存录音") if live else "公开样本回放 · 不使用麦克风、快捷键或剪贴板").pack(anchor="w",pady=(4,14))
+        ttk.Label(body,text=("仅本机麦克风 · 流式+整句校正 · 不保存录音" if dual else "仅本机麦克风 · 流式识别单遍 · 不保存录音") if live else "公开样本回放 · 不使用麦克风或快捷键 · 仅手动复制结果").pack(anchor="w",pady=(4,14))
         self.status=tk.StringVar(value="等待开始")
         ttk.Label(body,textvariable=self.status).pack(anchor="w")
-        self.text=tk.Text(body,height=6,wrap="word",state="disabled")
+        self.text=tk.Text(body,height=6,wrap="word",state="disabled",exportselection=False)
+        # Explicit button is the sole output action. Selection stays local.
+        self.text.bind("<<Copy>>",lambda event:"break")
         self.text.pack(fill="both",expand=True,pady=10)
         buttons=ttk.Frame(body);buttons.pack(fill="x")
         self.start=ttk.Button(buttons,text="开始",command=controller.start)
         self.stop=ttk.Button(buttons,text="停止并确认结果",command=controller.stop)
         self.cancel=ttk.Button(buttons,text="取消",command=controller.cancel)
-        for b in (self.start,self.stop,self.cancel):b.pack(side="left",padx=(0,8))
+        self.copy=ttk.Button(buttons,text="复制识别结果",command=self.copy_result,state="disabled")
+        for b in (self.start,self.stop,self.cancel,self.copy):b.pack(side="left",padx=(0,8))
+        self.copy_status=tk.StringVar(value="")
+        ttk.Label(body,textvariable=self.copy_status).pack(anchor="w",pady=(6,0))
         root.protocol("WM_DELETE_WINDOW",self.close)
         self.last=None;self.closing=False;self.refresh()
     def refresh(self):
         v=self.controller.snapshot()
         if v!=self.last:
+            self.copy_status.set("")
             labels={"idle":"等待开始","starting":"加载本地模型","recording":"识别中（回放）",
                     "ready-to-stop":"回放结束，点击停止生成最终结果","finishing":"整句校正中",
                     "cancelling":"正在取消","cancelled":"已取消","final":"最终结果","error":"识别失败，请重新开始"}
@@ -127,9 +134,30 @@ class Window:
         self.start.configure(state="disabled" if busy or self.closing else "normal")
         self.stop.configure(state="normal" if (v.state=="ready-to-stop" or self.live and v.state=="recording") and not self.closing else "disabled")
         self.cancel.configure(state="normal" if v.state in ("starting","recording","ready-to-stop","finishing") and not self.closing else "disabled")
+        self.copy.configure(state="normal" if self._copy_available(v) else "disabled")
         if self.closing and self.controller.close():
             self.root.destroy();return
         self.root.after(30,self.refresh)
+    def _copy_available(self,v):
+        job=self.controller.job
+        return (not self.closing and v==self.last and v.state=="final"
+                and v.finals==1 and bool(v.text)
+                and (not job or not job["worker"].is_alive()))
+    def _clipboard_write(self,text):
+        # No read, automatic copy, global hotkey or external app activation.
+        self.root.clipboard_clear()
+        self.root.clipboard_append(text)
+    def copy_result(self):
+        v=self.controller.snapshot()
+        if not self._copy_available(v) or self.text.get("1.0","end-1c")!=v.text:
+            return False
+        try:
+            self.copy_sink(v.text)
+        except Exception:
+            self.copy_status.set("复制失败，请重试")
+            return False
+        self.copy_status.set("已复制识别结果")
+        return True
     def close(self):
         self.closing=True
         self.controller.close()

@@ -97,3 +97,13 @@ window; original single-pass default unchanged. First-pass fallback is
 explicit; cancel never commits. See
 [report](doc/reports/ASR-P0-Session-PCM-refinement-20261226.md).
 Real personal microphone and physical-key acceptance still pending.
+
+## Explicit final text output (2026-12-26)
+Shared window now offers final-only copy button, no default virtual copy for
+partial/draft and no automatic clipboard action. Actual public-dual-replay
+Tk verified result selection and exact single in-memory sink write, zero
+real clipboard calls; injected failure/retry and cancel/stale controls pass.
+All 20 unit tests passed; minimum RAM11.483GiB. Report
+[here](doc/reports/ASR-P0-Final-text-copy-20261226.md). No new accuracy
+claim, no real microphone or cross-application output. Wait for voluntary
+real input experience before further host integration.
