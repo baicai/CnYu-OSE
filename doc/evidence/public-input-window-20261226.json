@@ -1,0 +1,18 @@
+{
+  "scope": "actual Tk controls and real Zipformer + FunASR public WAV replay; no physical microphone/key/clipboard, no new accuracy study",
+  "preflight_gib": [
+    13.309165954589844,
+    13.344776153564453
+  ],
+  "fixture_sha256": "2a1a75f1a57c20dd89077ef2cefa2c0fd948414196a2c2d4732d8e0c35b7e93a",
+  "partial_events": 6,
+  "drafts": 1,
+  "finals": 1,
+  "display_matches_final": true,
+  "units": 13,
+  "edits": 2,
+  "repeat_actual_start_cancel": true,
+  "late_frame_rejected": true,
+  "closed": true,
+  "min_monitored_gib": 12.817920684814453
+}

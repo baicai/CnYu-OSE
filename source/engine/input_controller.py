@@ -1,0 +1,182 @@
+"""Bounded callback-driven speech input controller; no system mic, keys or clipboard.
+
+Capture callbacks supply immutable PCM16 frames tagged with a request ID. A single
+worker owns the session; GUI threads never call recognition directly.
+"""
+from dataclasses import dataclass
+import queue
+import threading
+import uuid
+from session import MAX_CHUNK, MAX_BYTES
+
+@dataclass(frozen=True)
+class View:
+    state: str = "idle"
+    request_id: str = ""
+    text: str = ""
+    partials: int = 0
+    drafts: int = 0
+    finals: int = 0
+    error: str = ""
+
+class InputController:
+    def __init__(self, factory, source, queue_size=64):
+        self.factory, self.source = factory, source
+        self.queue_size = queue_size
+        self.lock = threading.RLock()
+        self.view = View()
+        self.job = None
+        self.closed = False
+
+    def snapshot(self):
+        with self.lock:
+            return self.view
+
+    def _view(self, **changes):
+        self.view = View(**{**vars(self.view), **changes})
+
+    def start(self):
+        with self.lock:
+            if self.closed or (self.job and self.job["worker"].is_alive()):
+                return False
+            rid = uuid.uuid4().hex
+            job = {"id": rid, "q": queue.Queue(self.queue_size),
+                   "cancel": threading.Event(), "end": threading.Event(),
+                   "stop": threading.Event(), "source_done": threading.Event(),
+                   "bytes": 0, "fault": ""}
+            self.job = job
+            self.view = View("starting", rid)
+            job["worker"] = threading.Thread(target=self._run, args=(job,), daemon=True)
+            job["worker"].start()
+            return True
+
+    def callback(self, rid, pcm):
+        """Non-blocking input; a dropped frame is terminal, not silent truncation."""
+        with self.lock:
+            job = self.job
+            if (not job or rid != job["id"] or self.view.state != "recording"
+                or job["cancel"].is_set() or job["end"].is_set()):
+                return False
+            if (not isinstance(pcm, bytes) or not 0 < len(pcm) <= MAX_CHUNK
+                or len(pcm) % 2 or job["bytes"] + len(pcm) > MAX_BYTES):
+                job["fault"] = "invalid or oversized PCM"
+                job["cancel"].set()
+                return False
+            try:
+                job["q"].put_nowait(pcm)
+                job["bytes"] += len(pcm)
+                return True
+            except queue.Full:
+                job["fault"] = "capture queue overflow"
+                job["cancel"].set()
+                return False
+
+    def _source(self, job):
+        try:
+            self.source(job["id"], self.callback, job["cancel"])
+            with self.lock:
+                if job is self.job and not job["cancel"].is_set():
+                    job["end"].set()
+                    if self.view.state == "recording":
+                        self._view(state="ready-to-stop")
+        except Exception:
+            with self.lock:
+                job["fault"] = "capture failed"
+                job["cancel"].set()
+        finally:
+            job["source_done"].set()
+
+    def stop(self):
+        with self.lock:
+            job = self.job
+            if not job or self.view.state != "ready-to-stop":
+                return False
+            job["stop"].set()
+            self._view(state="finishing")
+            return True
+
+    def cancel(self):
+        with self.lock:
+            if not self.job or self.view.state not in (
+                    "starting", "recording", "ready-to-stop", "finishing"):
+                return False
+            self.job["cancel"].set()
+            self._view(state="cancelling", text="")
+            return True
+
+    def _event(self, job, event):
+        with self.lock:
+            if job is not self.job or job["cancel"].is_set():
+                return
+            if event.request_id != job["id"]:
+                raise RuntimeError("wrong request")
+            if event.phase == "partial":
+                self._view(text=event.text, partials=self.view.partials+1)
+            elif event.phase == "draft":
+                self._view(text=event.text, drafts=self.view.drafts+1)
+            elif event.committable:
+                if self.view.finals or not job["stop"].is_set():
+                    raise RuntimeError("unexpected final")
+                self._view(text=event.text, finals=1, state="final")
+            elif event.phase == "error":
+                raise RuntimeError("recognition failed")
+
+    def _run(self, job):
+        session = cleanup = producer = None
+        try:
+            session, cleanup = self.factory(job["id"])
+            if job["cancel"].is_set():
+                return
+            for e in session.start():
+                self._event(job, e)
+            with self.lock:
+                if job["cancel"].is_set():
+                    return
+                self._view(state="recording")
+            producer = threading.Thread(target=self._source, args=(job,), daemon=True)
+            producer.start()
+            while not job["cancel"].is_set():
+                try:
+                    pcm = job["q"].get(timeout=.05)
+                except queue.Empty:
+                    if job["stop"].is_set() and job["source_done"].is_set():
+                        for e in session.finish(lambda e: self._event(job,e)):
+                            self._event(job,e)
+                        break
+                    continue
+                for e in session.feed(pcm):
+                    self._event(job,e)
+        except Exception:
+            with self.lock:
+                job["fault"] = job["fault"] or "recognition failed"
+                job["cancel"].set()
+        finally:
+            job["cancel"].set()
+            if producer:
+                producer.join(2)
+            if session and session.state in ("new","active","finishing"):
+                try: session.cancel()
+                except Exception: pass
+            if cleanup:
+                try: cleanup()
+                except Exception:
+                    job["fault"] = "worker cleanup failed"
+            while True:
+                try: job["q"].get_nowait()
+                except queue.Empty: break
+            with self.lock:
+                if job is self.job:
+                    if job["fault"]:
+                        self._view(state="error", text="", finals=0, error=job["fault"])
+                    elif self.view.state != "final":
+                        self._view(state="cancelled", text="")
+
+    def close(self, timeout=0):
+        with self.lock:
+            self.closed = True
+            self.cancel()
+            job = self.job
+        if job:
+            job["worker"].join(timeout)
+            return not job["worker"].is_alive()
+        return True

@@ -63,3 +63,14 @@ Neal 明确成熟组件优先直接集成，当前原 OSE 统一 SDK P1-10.01（
 - 2026-12-25: official WeNet Yue INT8 archive verified on D, actual same frozen HKCanCor and FLEURS CPU2 comparison completed. Long CER94/206 and MER93/181 (worse than old SenseVoice yue86/206,80/181), decode7.656s vs2.272s; short CER/MER9/25 unchanged, decode910.41ms vs441.80ms. No default promotion; no physical/streaming claim. [Report](doc/reports/ASR-P0-Cantonese-language-evaluation-20261225.md).
 
 - 2026-12-26 成熟开源复用：真实CapsWriter 84912d纯MIT engine及已测small Paraformer，4/4固定原PCM实际运行、同分母编辑数普通话0/29混语2/18、原直接Sherpa相同，显式finish唯一final、取消无推理；无真实timestamp，不是逐字流式或完整应用。源码/许可证及D-only可重复脚本、报告和脱敏证据已落原项目，未装新软件/下载权重。详见 doc/reports/ASR-P0-Mature-engine-reuse-20261226.md。
+
+## 2026-12-26 Windows input application slice
+Implemented bounded callback-driven controlled Tk input window, existing
+Zipformer stream + FunASR refiner, explicit start/stop/cancel/close, unique
+final displayed only in own text control. Actual approved public replay UI
+and second-start/cancel passed; 3 controller tests + prior 9 session tests.
+No microphone, global keyboard, clipboard or arbitrary refiner input; see
+[application report](doc/reports/ASR-P0-Windows-public-input-window-20261226.md)
+and [evidence](doc/evidence/public-input-window-20261226.json). Start with
+`source/tools/Start-PublicInputWindow.ps1` using existing local research
+runtime. Next real capture adapter/product refiner contract not yet validated.

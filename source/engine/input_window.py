@@ -1,0 +1,138 @@
+"""Local Windows public-audio replay window. No microphone or OS input hooks."""
+import base64,json,os,threading,time,tkinter as tk
+from pathlib import Path
+from tkinter import ttk
+from input_controller import InputController
+from session import SpeechSession
+import verify_local_engine as h
+from verify_natural_endpoint import verified_inputs
+
+ROOT=Path(__file__).resolve().parents[2]
+SAMPLES=Path(os.environ.get("CNYU_OSE_EXISTING_SAMPLES",r"D:\code\.webcodex-worktrees\tasks-candidate-resume-8d63f92c\Task\.local-test-tmp\asr-baseline-20261224"))
+NATIVE=ROOT/"data/workspace/funasr-native-20261224"
+
+class Replay:
+    def __init__(self, pcm):
+        self.pcm=pcm
+    def __call__(self,rid,callback,cancel):
+        start=time.monotonic()
+        for pos in range(0,len(self.pcm),640):
+            frame=self.pcm[pos:pos+640]
+            if cancel.wait(max(0,start+(pos+len(frame))/32000-time.monotonic())):
+                return
+            if not callback(rid,frame):
+                return
+
+def real_controller(item,temp, dual=True):
+    row,pcm,_,_=item
+    if dual:
+        payload=next(x for x in h.resident.fixture_payloads(SAMPLES) if x["sha256"]==row["audio_sha256"])
+    low=[h.memory_floor(9 if dual else 8)]
+    def factory(rid):
+        h.memory_floor(9 if dual else 8)
+        handles=[]; halted=threading.Event(); done=threading.Event()
+        def supervise():
+            while not done.wait(.2):
+                try:
+                    available=h.memory_floor(0);low[0]=min(low[0],available)
+                    if available>=6.01: continue
+                except Exception: pass
+                halted.set()
+                for obj in list(handles):
+                    try:
+                        handle=getattr(obj,"h",None)
+                        if handle and h.resident.K.WaitForSingleObject(handle,0)==258:
+                            h.resident.K.TerminateProcess(handle,1)
+                        child=getattr(obj,"p",None)
+                        if child is not None and child.poll() is None:child.terminate()
+                    except OSError:pass
+                return
+        class Guarded(h.Stream):
+            def __init__(self):
+                handles.append(self)
+                super().__init__(SAMPLES/"zipformer-98590b7",temp)
+            def chunk(self,pcm):
+                if halted.is_set():raise RuntimeError("RAM protection")
+                h.memory_floor(6.01)
+                return super().chunk(pcm)
+        def close():
+            done.set();watchdog.join(1)
+            try:
+                if stream:stream.close()
+            finally:
+                if native:native.close(force=True)
+        stream=native=None
+        watchdog=threading.Thread(target=supervise,daemon=True);watchdog.start()
+        try:
+            stream=Guarded()
+            if dual:
+                h.memory_floor(9)
+                native=h.resident.Session(NATIVE)
+                handles.append(native)
+                native.start()
+                h.memory_floor(9)
+            def refine(request, received):
+                # Research worker enforces exact frozen original WAV. No arbitrary
+                # microphone or partially replayed data can reach this worker.
+                if halted.is_set():raise RuntimeError("RAM protection")
+                h.memory_floor(6.01)
+                if received!=pcm: raise ValueError("incomplete public fixture")
+                response,_=native.request({"requestId":request,"wavBase64":payload["wavBase64"]},deadline=30)
+                if response.get("requestId")!=request or "error" in response: raise RuntimeError("refiner failed")
+                return response["text"]
+            return SpeechSession(rid,stream,refine if dual else None),close
+        except BaseException:
+            close()
+            raise
+    controller=InputController(factory,Replay(pcm))
+    controller.monitor_low=low
+    return controller
+
+class Window:
+    def __init__(self,root,controller):
+        self.root,self.controller=root,controller
+        root.title("CnYu OSE · 离线语音录入研究")
+        root.geometry("580x350")
+        body=ttk.Frame(root,padding=20);body.pack(fill="both",expand=True)
+        ttk.Label(body,text="离线语音录入",font=("Microsoft YaHei UI",16)).pack(anchor="w")
+        ttk.Label(body,text="公开样本回放 · 不使用麦克风、快捷键或剪贴板").pack(anchor="w",pady=(4,14))
+        self.status=tk.StringVar(value="等待开始")
+        ttk.Label(body,textvariable=self.status).pack(anchor="w")
+        self.text=tk.Text(body,height=6,wrap="word",state="disabled")
+        self.text.pack(fill="both",expand=True,pady=10)
+        buttons=ttk.Frame(body);buttons.pack(fill="x")
+        self.start=ttk.Button(buttons,text="开始",command=controller.start)
+        self.stop=ttk.Button(buttons,text="停止并确认结果",command=controller.stop)
+        self.cancel=ttk.Button(buttons,text="取消",command=controller.cancel)
+        for b in (self.start,self.stop,self.cancel):b.pack(side="left",padx=(0,8))
+        root.protocol("WM_DELETE_WINDOW",self.close)
+        self.last=None;self.closing=False;self.refresh()
+    def refresh(self):
+        v=self.controller.snapshot()
+        if v!=self.last:
+            labels={"idle":"等待开始","starting":"加载本地模型","recording":"识别中（回放）",
+                    "ready-to-stop":"回放结束，点击停止生成最终结果","finishing":"整句校正中",
+                    "cancelling":"正在取消","cancelled":"已取消","final":"最终结果","error":"识别失败，请重新开始"}
+            self.status.set(labels[v.state])
+            self.text.configure(state="normal");self.text.delete("1.0","end")
+            self.text.insert("1.0",v.text);self.text.configure(state="disabled")
+            self.last=v
+        busy=self.controller.job and self.controller.job["worker"].is_alive()
+        self.start.configure(state="disabled" if busy or self.closing else "normal")
+        self.stop.configure(state="normal" if v.state=="ready-to-stop" and not self.closing else "disabled")
+        self.cancel.configure(state="normal" if v.state in ("starting","recording","ready-to-stop","finishing") and not self.closing else "disabled")
+        if self.closing and self.controller.close():
+            self.root.destroy();return
+        self.root.after(30,self.refresh)
+    def close(self):
+        self.closing=True
+        self.controller.close()
+
+def main():
+    pre=[h.memory_floor(9)];time.sleep(5);pre.append(h.memory_floor(9))
+    _,items=verified_inputs(SAMPLES,include_all=True)
+    temp=ROOT/"data/workspace/_tmp"
+    controller=real_controller(next(x for x in items if x[0]["cohort"]=="ascend" and x[0]["index"]==0),temp)
+    win=tk.Tk();Window(win,controller);win.mainloop()
+
+if __name__=="__main__":main()

@@ -69,3 +69,14 @@ Existing exact SenseVoice provides yue input language; Mandarin/ASCEND mixed lab
 Actual pinned CapsWriter pure engine (MIT) with the previously measured small Paraformer ONNX, not its default large model, completed 4/4 of the original same-hash fixtures. Same edit counts (Mandarin 0/29, mixed 2/18), final only on explicit finish, no actual timestamps emitted; no new runtime/hotkeys/models. Handy current 0.10.3 migrated to transcribe-cpp GGUF; independent transcribe-rs SenseVoice ONNX is batch-only and lacks local Rust build prerequisite. speech-core native/Chinese model options useful for mobile but no proven compatible existing STT bundle. Prefer existing mature provider and thin OSE host boundary, no forced runtime migration. [Exact source and evidence](reports/ASR-P0-Mature-engine-reuse-20261226.md).
 
 Next implementation: reuse audited CapsWriter capture callback lifecycle or existing host recorder with an explicitly injected source/sink, bounded PCM queue, request correlation, explicit finish/cancel/no late-frame output, test-window sink first. No whole client/server imports, global shortcut, clipboard mutation or private microphone capture during automated acceptance. Details in the mature reuse report.
+
+### Controlled Windows input (2026-12-26)
+The bounded callback boundary and actual controlled Tk replay window now
+exist: `source/engine/input_controller.py`, `input_window.py`, and
+`source/tools/Start-PublicInputWindow.ps1`. See
+[actual application report](reports/ASR-P0-Windows-public-input-window-20261226.md).
+Legacy mature capture dependency sounddevice is not installed, and the
+research native refiner is hash-restricted to approved public WAVs.
+No new microphone or OS injection enabled. Next implementation uses a
+compatible proven capture adapter and general-purpose refiner, then actual
+hardware user-controlled acceptance without changing model defaults.
