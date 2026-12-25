@@ -10,6 +10,12 @@ import verify_frozen_hotwords as old
 ROOT=old.ROOT; SOURCE=old.SOURCE; MODEL=old.OLD
 D=ROOT/'data'/'workspace'/'hotword-single-diagnostic-20261225'
 ROW=667; STEP_LIMIT=10.0; STARTUP_LIMIT=30.0; DEADLINE=60.0
+def configure(row):
+    global D,ROW
+    assert row in (667,748,917), 'fixed permitted diagnostics only'
+    ROW=row
+    D=ROOT/'data'/'workspace'/('hotword-single-diagnostic-20261225' if row==667 else 'hotword-negative-%d-20261225'%row)
+
 def summarize(records):
     starts={};timings={};last=None
     for x in records:
@@ -57,7 +63,7 @@ def worker(arm):
             gold=[old.counts(old.normalize(x['text']),terms) for x in rows]
             assert sum(map(sum,gold))==1 and sum(sum(x)>0 for x in gold)==1 and sum(len(old.normalize(x['text'])) for x in rows)==107
             [row]=[x for x in rows if x['row_idx']==ROW]
-            ref=old.normalize(row['text']);assert len(ref)==13 and sum(old.counts(ref,terms))==1
+            ref=old.normalize(row['text']);assert (len(ref),sum(old.counts(ref,terms)))=={667:(13,1),748:(17,0),917:(16,0)}[ROW]
             p=SOURCE/row['file'];assert fsha(p)==row['sha256']==lookup[ROW]
             with wave.open(str(p),'rb') as w:
                 assert (w.getnchannels(),w.getsampwidth(),w.getframerate(),w.getcomptype())==(1,2,16000,'NONE')
@@ -113,7 +119,7 @@ def run_arm(arm):
     before=available();assert before>=8
     low=before;peak={};reason=None;start=time.monotonic();last_key=None;last_time=start
     with log.open('xb') as err:
-        p=subprocess.Popen([str(base/'runtime'/'python.exe'),'-B',__file__,'--worker',arm],cwd=out,env=env,stdout=subprocess.DEVNULL,stderr=err,creationflags=subprocess.CREATE_NO_WINDOW|subprocess.BELOW_NORMAL_PRIORITY_CLASS)
+        p=subprocess.Popen([str(base/'runtime'/'python.exe'),'-B',__file__,'--worker',arm,str(ROW)],cwd=out,env=env,stdout=subprocess.DEVNULL,stderr=err,creationflags=subprocess.CREATE_NO_WINDOW|subprocess.BELOW_NORMAL_PRIORITY_CLASS)
         try:
             while p.poll() is None:
                 now=time.monotonic();a=available();low=min(low,a)
@@ -139,13 +145,20 @@ def run_arm(arm):
     (out/'aggregate.json').write_text(json.dumps(aggregate,indent=2),encoding='utf8')
     return aggregate
 
-def main():
+def main(row=667):
+    configure(row)
     assert ROOT.drive.casefold()=='d:' and MODEL.drive.casefold()=='d:' and not D.exists()
     D.mkdir();a=run_arm('baseline');arms=[a]
     if a['completed'] and available()>=8:arms.append(run_arm('hotwords'))
-    result={'scope':'single previously frozen positive row 667 only; baseline first, hotwords only after completed baseline; no new audio or model; diagnostic not complete seven-row test','deadline_seconds_per_arm':DEADLINE,'native_step_limit_seconds':STEP_LIMIT,'startup_step_limit_seconds':STARTUP_LIMIT,'max_decoder_calls_per_drain':32,'hard_stop_gib':6.01,'arms':arms}
-    (D/'summary.json').write_text(json.dumps(result,indent=2),encoding='utf8');print(json.dumps(result,ensure_ascii=True))
+    result={'scope':'single previously frozen row %d only; baseline first, hotwords only after completed baseline; no new audio or model; diagnostic not complete seven-row test'%ROW,'deadline_seconds_per_arm':DEADLINE,'native_step_limit_seconds':STEP_LIMIT,'startup_step_limit_seconds':STARTUP_LIMIT,'max_decoder_calls_per_drain':32,'hard_stop_gib':6.01,'arms':arms}
+    (D/'summary.json').write_text(json.dumps(result,indent=2),encoding='utf8');print(json.dumps(result,ensure_ascii=True));return result
 if __name__=='__main__':
-    if len(sys.argv)==3 and sys.argv[1]=='--worker':worker(sys.argv[2])
+    if len(sys.argv)==4 and sys.argv[1]=='--worker':
+        configure(int(sys.argv[3]));worker(sys.argv[2])
     elif len(sys.argv)==1:main()
+    elif sys.argv[1:]==['--negative-pair']:
+        for row in (748,917):
+            if available()<10:break
+            x=main(row)
+            if len(x['arms'])!=2 or not all(a['completed'] for a in x['arms']):break
     else:raise SystemExit('diagnostic only')
