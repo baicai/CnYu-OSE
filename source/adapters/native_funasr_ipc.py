@@ -1,4 +1,4 @@
-"""OSE research-only, fixture allowlisted native FunASR resident JSONL worker.
+"""OSE local native FunASR worker; frozen fixtures by default, explicit session PCM optional.
 Compatible fields with Octop offline IPC. Not packaged into Octop.
 """
 import base64, ctypes, hashlib, io, json, os, re, sys, time, wave
@@ -81,17 +81,30 @@ def resources():
     assert mem(ctypes.windll.kernel32.GetCurrentProcess(),ctypes.byref(m),m.cb)
     return {'peakWorkingSetBytes':m.PeakWorkingSetSize,'peakCommitBytes':m.PeakPagefileUsage}
 
-def main(model):
+def parse_session_pcm(line):
+    """Exact bounded direct PCM contract, never a path or arbitrary WAV."""
+    request=json.loads(line.decode("utf-8","strict"))
+    if type(request) is not dict or set(request)!={"requestId","pcmBase64"}:
+        raise ValueError("invalid request")
+    rid=request["requestId"];encoded=request["pcmBase64"]
+    if type(rid) is not str or not ID.fullmatch(rid) or type(encoded) is not str:
+        raise ValueError("invalid request")
+    frames=base64.b64decode(encoded,validate=True)
+    if not 3200<=len(frames)<=16000*2*45 or len(frames)%2:
+        raise ValueError("invalid PCM size")
+    return rid,frames
+
+def main(model,session_pcm=False):
     sys.addaudithook(no_network)
     import importlib.metadata as md
     import numpy as np
     from funasr_onnx import Paraformer
     assert md.version('funasr-onnx')=='0.4.13' and md.version('onnxruntime')=='1.32.0'
     assert all(digest(model/k)==v for k,v in HASHES.items())
-    allowed=fixture_hashes()
+    allowed=None if session_pcm else fixture_hashes()
     # Exact local model/config guard prevents auto-download/export fallback.
     rec=Paraformer(str(model),batch_size=1,device_id=-1,quantize=True,intra_op_num_threads=2)
-    emit({'ready':True,'workerPid':os.getpid(),'researchFixtures':len(allowed),'resources':resources()})
+    emit({'ready':True,'workerPid':os.getpid(),'sessionPCM':True,'resources':resources()} if session_pcm else {'ready':True,'workerPid':os.getpid(),'researchFixtures':len(allowed),'resources':resources()})
     for line in iter(receive_line,None):
         rid=None
         try:
@@ -102,7 +115,7 @@ def main(model):
                 candidate=preview.get('requestId')
                 if type(candidate) is str and ID.fullmatch(candidate):
                     rid=candidate
-            rid,frames=parse_request(line,allowed)
+            rid,frames=parse_session_pcm(line) if session_pcm else parse_request(line,allowed)
             start=time.process_time()
             a=np.frombuffer(frames,dtype='<i2').astype('float32')/32768
             rows=rec(a)
@@ -127,9 +140,9 @@ def main(model):
 
 if __name__=='__main__':
     try:
-        if len(sys.argv)!=2:
+        if len(sys.argv) not in (2,3) or (len(sys.argv)==3 and sys.argv[2]!='session-pcm'):
             raise ValueError('expected exact local model directory')
-        main(Path(sys.argv[1]).resolve())
+        main(Path(sys.argv[1]).resolve(),session_pcm=len(sys.argv)==3)
     except Exception:
         # Generic fatal status; traceback/paths/transcripts never logged.
         sys.stderr.write('worker-start-failed\n')

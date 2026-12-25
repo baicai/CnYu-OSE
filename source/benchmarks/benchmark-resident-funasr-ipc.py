@@ -35,8 +35,8 @@ def fixture_payloads(root):
     assert len(items)==4 and len({a['sha256'] for a in items})==4
     return items
 class Session:
-    def __init__(self,native):
-        self.native=require_d_research_path(native);self.p=None;self.h=None;self.q=queue.Queue();self.pid=None
+    def __init__(self,native,*,session_pcm=False):
+        self.native=require_d_research_path(native);self.p=None;self.h=None;self.q=queue.Queue();self.pid=None;self.session_pcm=session_pcm
     def start(self):
         import ctypes as c
         class MS(c.Structure):
@@ -45,14 +45,14 @@ class Session:
         env=os.environ.copy();env.update(PYTHONDONTWRITEBYTECODE='1',PYTHONUTF8='1',PYTHONNOUSERSITE='1',PYTHONIOENCODING='utf-8',TEMP=str(self.native),TMP=str(self.native),NUMBA_CACHE_DIR=str(self.native/'numba'),HF_HUB_OFFLINE='1',TRANSFORMERS_OFFLINE='1',OMP_NUM_THREADS='2',OPENBLAS_NUM_THREADS='2',MKL_NUM_THREADS='2')
         env.pop('PYTHONPATH',None)
         t=time.perf_counter()
-        self.p=subprocess.Popen([str(self.native/'venv'/'Scripts'/'python.exe'),'-B',str(WORKER),str(require_d_research_path(os.environ.get('CNYU_OSE_NATIVE_FUNASR_MODEL_DIR',str(self.native/'model'))))],cwd=self.native,env=env,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,text=True,encoding='utf8',bufsize=1,creationflags=subprocess.CREATE_NO_WINDOW|subprocess.BELOW_NORMAL_PRIORITY_CLASS)
+        self.p=subprocess.Popen([str(self.native/'venv'/'Scripts'/'python.exe'),'-B',str(WORKER),str(require_d_research_path(os.environ.get('CNYU_OSE_NATIVE_FUNASR_MODEL_DIR',str(self.native/'model'))))]+(['session-pcm'] if self.session_pcm else []),cwd=self.native,env=env,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,text=True,encoding='utf8',bufsize=1,creationflags=subprocess.CREATE_NO_WINDOW|subprocess.BELOW_NORMAL_PRIORITY_CLASS)
         def read():
             for s in self.p.stdout:self.q.put(s)
             self.q.put(None)
         threading.Thread(target=read,daemon=True).start()
         try:
             ready=self.read(45);ms=(time.perf_counter()-t)*1000
-            assert ready['ready'] is True and ready['researchFixtures']==20
+            assert ready['ready'] is True and (ready.get('sessionPCM') is True if self.session_pcm else ready.get('researchFixtures')==20)
             self.pid=ready['workerPid']
             assert type(self.pid) is int and self.pid>0
             self.h=K.OpenProcess(0x0001|0x00100000|0x1000,False,self.pid)

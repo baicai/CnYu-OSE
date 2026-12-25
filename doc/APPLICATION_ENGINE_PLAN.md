@@ -88,3 +88,12 @@ existing public dual replay preserved. Actual device enumeration and idle
 window (0 opened streams), injected lifecycle and real public replay passed.
 See [report](reports/ASR-P0-Optional-microphone-20261226.md) for exact scope.
 Next general-purpose refinement and voluntary real mic/hardware acceptance.
+
+### Optional live whole-sentence correction (2026-12-26)
+The mature native FunASR refine worker now has explicit bounded in-memory
+session-PCM mode while default frozen fixture mode remains untouched.
+Same mic factory validated with a distinct legal public recording, actual
+Tk controls and final text. User may choose dual mode; default single pass
+unchanged. Timeout/error preserves first-pass final explicitly, user cancel
+suppresses output. See [report](reports/ASR-P0-Session-PCM-refinement-20261226.md).
+Physical key and voluntary real speech acceptance remain next priorities.

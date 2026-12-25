@@ -1,0 +1,17 @@
+{
+  "scope": "real alternate frozen public WAV through exact mic factory, session PCM pipe; no actual microphone, private audio, files or new accuracy claim",
+  "fixture_sha256": "40d9795f338fe65596f77daf8dac2474231764ad2b8b4d708c03b544adf36680",
+  "preflight_gib": [
+    13.476287841796875,
+    13.590534210205078
+  ],
+  "min_monitored_gib": 12.873481750488281,
+  "partials": 9,
+  "drafts": 1,
+  "finals": 1,
+  "final_source": "refiner",
+  "display_matches": true,
+  "units": 11,
+  "edits": 0,
+  "closed": true
+}

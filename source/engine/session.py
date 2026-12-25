@@ -52,10 +52,11 @@ class SpeechSession:
     the draft is delivered to it once, before refinement; only terminal events
     are returned. The caller must stop timed-out/cancelled adapters.
     """
-    def __init__(self, request_id, stream, refiner=None, *, vad=None):
+    def __init__(self, request_id, stream, refiner=None, *, vad=None, fallback_on_refiner_error=False):
         if not isinstance(request_id, str) or not REQUEST_ID.fullmatch(request_id):
             raise ValueError("invalid request ID")
         self.request_id, self.stream, self.refiner = request_id, stream, refiner
+        self.fallback_on_refiner_error = fallback_on_refiner_error
         self.vad = vad
         self.vad_at = self.vad_end = 0
         self.state, self.seq, self.size = "new", 0, 0
@@ -186,7 +187,17 @@ class SpeechSession:
                     prefix.append(e)
                 else:
                     publish(e)
-            final = checked_text(self.refiner(self.request_id, pcm))
+            try:
+                final = checked_text(self.refiner(self.request_id, pcm))
+                if not final:
+                    raise ValueError("empty refinement")
+            except Exception:
+                with self.lock:
+                    if self.state != "finishing":
+                        return []
+                    if self.fallback_on_refiner_error:
+                        return prefix + self._terminal("final", "stream-fallback", draft, e.sequence)
+                    return prefix + self._failure()
             with self.lock:
                 if self.state != "finishing":
                     return []

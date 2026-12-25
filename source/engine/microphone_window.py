@@ -1,4 +1,4 @@
-"""Optional mic window; explicitly selected device, stream-only recognition."""
+"""Optional mic window; explicit device and local refinement choice."""
 import threading, time, tkinter as tk
 from tkinter import ttk
 from input_controller import InputController
@@ -7,51 +7,122 @@ from microphone import devices, Microphone
 from session import SpeechSession
 import verify_local_engine as h
 
-def controller(sd,device):
-    def factory(rid):
-        h.memory_floor(8);time.sleep(5);h.memory_floor(8)
+def controller(sd,device,*,enable_refiner=False,source=None):
+    """Both live mic and public replay use this exact session factory."""
+    import base64,json,queue
+    from session import checked_text
+    low=[h.memory_floor(9 if enable_refiner else 8)]
+    def factory(rid,cancel):
+        floor=9 if enable_refiner else 8
+        h.memory_floor(floor);time.sleep(5);h.memory_floor(floor)
         parent=ROOT/"data/workspace/_tmp"
-        handles=[];done=threading.Event()
+        handles=[];done=threading.Event();halted=threading.Event()
+        native=stream=None
         def supervise():
             while not done.wait(.2):
-                try:h.memory_floor(6.01);continue
+                try:
+                    available=h.memory_floor(0);low[0]=min(low[0],available)
+                    if available>=6.01:continue
                 except Exception:pass
-                for stream in list(handles):
-                    p=getattr(stream,"p",None)
-                    if p and p.poll() is None:p.terminate()
+                halted.set()
+                for obj in list(handles):
+                    try:
+                        handle=getattr(obj,"h",None)
+                        if handle and h.resident.K.WaitForSingleObject(handle,0)==258:
+                            h.resident.K.TerminateProcess(handle,1)
+                        p=getattr(obj,"p",None)
+                        if p and p.poll() is None:p.terminate()
+                    except OSError:pass
                 return
         class Guarded(h.Stream):
             def __init__(self):
                 handles.append(self);super().__init__(SAMPLES/"zipformer-98590b7",parent)
+            def chunk(self,pcm):
+                h.memory_floor(6.01)
+                return super().chunk(pcm)
         watch=threading.Thread(target=supervise,daemon=True);watch.start()
-        try:stream=Guarded();h.memory_floor(6.01)
-        except BaseException:
-            done.set();watch.join(1)
-            for s in handles:s.close()
-            raise
         def cleanup():
-            done.set();watch.join(1);stream.close()
-        # Existing native refiner is intentionally not used with arbitrary audio.
-        return SpeechSession(rid,stream),cleanup
-    return InputController(factory,Microphone(sd,device),live=True)
+            done.set();watch.join(1)
+            try:
+                if stream:stream.close()
+            finally:
+                if native:native.close(force=True)
+        try:
+            stream=Guarded();h.memory_floor(6.01)
+            if enable_refiner and not cancel.is_set():
+                try:
+                    h.memory_floor(9)
+                    native=h.resident.Session(ROOT/"data/workspace/funasr-native-20261224",session_pcm=True)
+                    handles.append(native);native.start();h.memory_floor(9)
+                except Exception:
+                    if native:native.close(force=True)
+                    native=None
+            def refine(request,pcm):
+                if not native or halted.is_set() or cancel.is_set():
+                    raise RuntimeError("refiner unavailable")
+                if not 3200<=len(pcm)<=16000*2*45 or len(pcm)%2:
+                    raise ValueError("invalid session PCM")
+                deadline=time.monotonic()+5
+                sent=threading.Event();write_failed=threading.Event()
+                def send():
+                    try:
+                        native.p.stdin.write(json.dumps({"requestId":request,"pcmBase64":base64.b64encode(pcm).decode("ascii")})+"\n")
+                        native.p.stdin.flush()
+                    except Exception:write_failed.set()
+                    finally:sent.set()
+                writer=threading.Thread(target=send,daemon=True);writer.start()
+                try:
+                    while not (cancel.is_set() or halted.is_set()):
+                        if sent.wait(.05):
+                            if write_failed.is_set():raise RuntimeError("refiner transport")
+                            break
+                        if time.monotonic()>=deadline:raise TimeoutError("refiner transport deadline")
+                    while not (cancel.is_set() or halted.is_set()):
+                        left=deadline-time.monotonic()
+                        if left<=0:raise TimeoutError("refiner deadline")
+                        try:response=native.read(min(.1,left))
+                        except queue.Empty:continue
+                        if cancel.is_set() or response.get("requestId")!=request or "error" in response:
+                            raise RuntimeError("invalid refinement")
+                        return checked_text(response["text"])
+                    raise RuntimeError("refiner cancelled")
+                except Exception:
+                    native.close(force=True)
+                    raise
+                finally:
+                    writer.join(1)
+            return SpeechSession(rid,stream,refine if enable_refiner else None,
+                                 fallback_on_refiner_error=enable_refiner),cleanup
+        except BaseException:
+            cleanup()
+            for obj in handles:
+                if isinstance(obj,h.Stream):obj.close()
+            raise
+    c=InputController(factory,source if source is not None else Microphone(sd,device),
+                      live=True,cancel_aware=True)
+    c.monitor_low=low
+    return c
 
 def main():
     import sounddevice as sd
-    root=tk.Tk();root.title("CnYu OSE · 选择录音设备");root.geometry("580x180")
+    root=tk.Tk();root.title("CnYu OSE · 选择录音设备");root.geometry("580x240")
     frame=ttk.Frame(root,padding=20);frame.pack(fill="both",expand=True)
     ttk.Label(frame,text="选择录音设备（不会自动开启麦克风）").pack(anchor="w")
     options=devices(sd)
     choice=ttk.Combobox(frame,state="readonly",values=[f"{i}: {name}" for i,name in options])
     choice.pack(fill="x",pady=12)
+    use_refiner=tk.BooleanVar(value=False)
+    ttk.Checkbutton(frame,text="启用整句校正（需要更多内存）",variable=use_refiner).pack(anchor="w")
     info=tk.StringVar(value="选择设备后进入录入窗口，再点击开始。" if options else "未找到支持 16kHz 单声道的录音设备。")
     ttk.Label(frame,textvariable=info).pack(anchor="w")
     def enter():
         selected=choice.current()
         if selected<0:return
-        try:h.memory_floor(8)
+        try:h.memory_floor(9 if use_refiner.get() else 8)
         except Exception:info.set("当前内存不足，未打开麦克风。");return
+        enabled=use_refiner.get()
         frame.destroy()
-        Window(root,controller(sd,options[selected][0]),live=True)
+        Window(root,controller(sd,options[selected][0],enable_refiner=enabled),live=True,dual=enabled)
     ttk.Button(frame,text="进入录入窗口",command=enter,state="normal" if options else "disabled").pack(anchor="w",pady=8)
     root.mainloop()
 if __name__=="__main__":main()

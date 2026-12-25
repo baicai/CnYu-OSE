@@ -85,3 +85,15 @@ not frozen-WAV FunASR. 3 injected mic lifecycle tests, 3 replay controller,
 9 session, actual public dual replay GUI regression passed. See
 [report](doc/reports/ASR-P0-Optional-microphone-20261226.md).
 Real user mic and physical key remain unverified; no personal capture.
+
+## Optional live whole-sentence correction (2026-12-26)
+Separate explicit session-PCM mode of existing native FunASR worker now
+accepts only bounded in-memory PCM (no audio file/path/network); frozen
+fixture default remains. Same mic factory's alternate original public WAV
+real Tk E2E passed: 9 partial, 1 draft/1 FunASR final displayed, 11 units/0
+edits, min12.873GiB. Four injected timeout/error/late-cancel/PCM controls +
+15 original pass. User can optionally select local correction in the mic
+window; original single-pass default unchanged. First-pass fallback is
+explicit; cancel never commits. See
+[report](doc/reports/ASR-P0-Session-PCM-refinement-20261226.md).
+Real personal microphone and physical-key acceptance still pending.

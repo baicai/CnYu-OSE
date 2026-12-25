@@ -89,14 +89,15 @@ def real_controller(item,temp, dual=True):
     return controller
 
 class Window:
-    def __init__(self,root,controller,*,live=False):
+    def __init__(self,root,controller,*,live=False,dual=False):
         self.root,self.controller=root,controller
         self.live=live
+        self.dual=dual
         root.title("CnYu OSE · 离线语音录入研究")
         root.geometry("580x350")
         body=ttk.Frame(root,padding=20);body.pack(fill="both",expand=True)
         ttk.Label(body,text="离线语音录入",font=("Microsoft YaHei UI",16)).pack(anchor="w")
-        ttk.Label(body,text="仅本机麦克风 · 流式识别单遍 · 不保存录音" if live else "公开样本回放 · 不使用麦克风、快捷键或剪贴板").pack(anchor="w",pady=(4,14))
+        ttk.Label(body,text=("仅本机麦克风 · 流式+整句校正 · 不保存录音" if dual else "仅本机麦克风 · 流式识别单遍 · 不保存录音") if live else "公开样本回放 · 不使用麦克风、快捷键或剪贴板").pack(anchor="w",pady=(4,14))
         self.status=tk.StringVar(value="等待开始")
         ttk.Label(body,textvariable=self.status).pack(anchor="w")
         self.text=tk.Text(body,height=6,wrap="word",state="disabled")
@@ -115,7 +116,9 @@ class Window:
                     "ready-to-stop":"回放结束，点击停止生成最终结果","finishing":"整句校正中",
                     "cancelling":"正在取消","cancelled":"已取消","final":"最终结果","error":"识别失败，请重新开始"}
             if self.live:
-                labels.update(recording="麦克风识别中",finishing="正在生成最终结果")
+                labels.update(recording="麦克风识别中",finishing="整句校正中" if self.dual else "正在生成最终结果")
+            if v.final_source=="stream-fallback":
+                labels["final"]="最终结果（校正未完成，保留流式结果）"
             self.status.set(labels[v.state])
             self.text.configure(state="normal");self.text.delete("1.0","end")
             self.text.insert("1.0",v.text);self.text.configure(state="disabled")

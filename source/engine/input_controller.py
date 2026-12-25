@@ -18,12 +18,14 @@ class View:
     drafts: int = 0
     finals: int = 0
     error: str = ""
+    final_source: str = ""
 
 class InputController:
-    def __init__(self, factory, source, queue_size=64, *, live=False):
+    def __init__(self, factory, source, queue_size=64, *, live=False, cancel_aware=False):
         self.factory, self.source = factory, source
         self.queue_size = queue_size
         self.live = live
+        self.cancel_aware = cancel_aware
         self.lock = threading.RLock()
         self.view = View()
         self.job = None
@@ -121,14 +123,14 @@ class InputController:
             elif event.committable:
                 if self.view.finals or not job["stop"].is_set():
                     raise RuntimeError("unexpected final")
-                self._view(text=event.text, finals=1, state="final")
+                self._view(text=event.text, finals=1, state="final", final_source=event.source)
             elif event.phase == "error":
                 raise RuntimeError("recognition failed")
 
     def _run(self, job):
         session = cleanup = producer = None
         try:
-            session, cleanup = self.factory(job["id"])
+            session, cleanup = (self.factory(job["id"],job["cancel"]) if self.cancel_aware else self.factory(job["id"]))
             if job["cancel"].is_set():
                 return
             for e in session.start():
