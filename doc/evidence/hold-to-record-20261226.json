@@ -1,0 +1,15 @@
+{
+  "scope": "Actual Windows Tk controls/binding registration, invoked gesture callbacks, verified public PCM first four 20ms frames, injected stream/copy sink; no physical mic/keyboard, no system clipboard or new recognition benchmark",
+  "audio_sha256": "ab51c312c06c8769a675ddb7aed31d91b439f427e3f19334d8af0a4ad06ce177",
+  "pcm_bytes": 2560,
+  "pcm_prefix_sha256": "26b7cf43aba163996b4162ce5b6507f02af7c00a92457ace2c2bfacfe73c7279",
+  "unit_tests_passed": 26,
+  "tests_added": 3,
+  "repeat_one_request": true,
+  "release_one_final": true,
+  "early_release_no_capture_no_final": true,
+  "focus_loss_cancels": true,
+  "focus_child_unchanged": true,
+  "held_key_return_no_restart": true,
+  "manual_start_independent": true
+}

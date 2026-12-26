@@ -107,3 +107,6 @@ paste or focus/hotkey integration; await real voluntary user acceptance.
 
 ### 2026-12-26 capture limit: pause, not data loss
 Live capture at 45 seconds now closes the SDK stream exactly at the PCM budget and waits for explicit Stop or Cancel, preserving the captured session. Actual Tk + injected capture 23/23 unit tests passed. Physical hardware acceptance remains unverified. [Evidence report](reports/ASR-P0-Capture-limit-20261226.md).
+
+### 2026-12-26 focused-window push-to-talk
+Local F8 hold/release is available in the existing microphone window. Startup release cancels, key repeat does not start a second capture, focus loss cancels, and ordinary Start/Stop remains independent. Actual Tk + injected frozen public PCM 26/26 tests passed. Physical mic/hardware acceptance remains pending; no global keys. [Report](reports/ASR-P0-Focused-hold-to-record-20261226.md).

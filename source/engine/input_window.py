@@ -95,7 +95,7 @@ class Window:
         self.dual=dual
         self.copy_sink=copy_sink if copy_sink is not None else self._clipboard_write
         root.title("CnYu OSE · 离线语音录入研究")
-        root.geometry("580x350")
+        root.geometry("580x380" if live else "580x350")
         body=ttk.Frame(root,padding=20);body.pack(fill="both",expand=True)
         ttk.Label(body,text="离线语音录入",font=("Microsoft YaHei UI",16)).pack(anchor="w")
         ttk.Label(body,text=("仅本机麦克风 · 流式+整句校正 · 不保存录音" if dual else "仅本机麦克风 · 流式识别单遍 · 不保存录音") if live else "公开样本回放 · 不使用麦克风或快捷键 · 仅手动复制结果").pack(anchor="w",pady=(4,14))
@@ -105,7 +105,10 @@ class Window:
         # Explicit button is the sole output action. Selection stays local.
         self.text.bind("<<Copy>>",lambda event:"break")
         self.text.pack(fill="both",expand=True,pady=10)
-        if live:ttk.Label(body,text="单次最多45秒；达到上限暂停录音，仍可确认或取消。").pack(anchor="w")
+        if live:
+            ttk.Label(body,text="单次最多45秒；达到上限暂停录音，仍可确认或取消。").pack(anchor="w")
+            self.hold_notice=tk.StringVar(value="本窗口内按住 F8 录音，松开确认；加载未完成松开取消。")
+            ttk.Label(body,textvariable=self.hold_notice).pack(anchor="w")
         buttons=ttk.Frame(body);buttons.pack(fill="x")
         self.start=ttk.Button(buttons,text="开始",command=controller.start)
         self.stop=ttk.Button(buttons,text="停止并确认结果",command=controller.stop)
@@ -115,7 +118,52 @@ class Window:
         self.copy_status=tk.StringVar(value="")
         ttk.Label(body,textvariable=self.copy_status).pack(anchor="w",pady=(6,0))
         root.protocol("WM_DELETE_WINDOW",self.close)
-        self.last=None;self.closing=False;self.refresh()
+        self.last=None;self.closing=False
+        self._hold_key_down=False;self._hold_request=None;self._refresh_timer=None
+        if live:
+            root.bind("<KeyPress-F8>",self.press_to_record,add="+")
+            root.bind("<KeyRelease-F8>",self.release_to_finish,add="+")
+            root.bind("<FocusOut>",self._hold_focus_out,add="+")
+        self.refresh()
+    def press_to_record(self,event=None):
+        # Local toplevel binding only. Autorepeat must not create a new session,
+        # and pressing while ordinary Start is active must never own that job.
+        if not self.live:return "break"
+        if self._hold_key_down:return "break"
+        self._hold_key_down=True
+        if not self.closing and self.controller.start():
+            self._hold_request=self.controller.snapshot().request_id
+            self.hold_notice.set("请保持按住 F8，等待录音就绪后说话。")
+        return "break"
+    def release_to_finish(self,event=None):
+        self._hold_key_down=False
+        rid=self._hold_request;self._hold_request=None
+        view=self.controller.snapshot()
+        if not self.closing and rid and rid==view.request_id:
+            if view.state in ("recording","ready-to-stop"):
+                self.controller.stop()
+                self.hold_notice.set("已松开 F8，正在确认本次结果。")
+            elif view.state=="starting":
+                # Do not start capturing after the physical gesture ended.
+                self.controller.cancel()
+                self.hold_notice.set("加载尚未完成，已取消；本次不产生识别结果。")
+        return "break"
+    def _hold_focus_out(self,event=None):
+        # Tk also emits FocusOut when focus moves between own child controls.
+        # Check the settled focus on the next idle before cancelling.
+        if self._hold_request:
+            self.root.after_idle(self._cancel_if_focus_lost)
+    def _cancel_if_focus_lost(self):
+        if self.closing or not self._hold_request:return
+        focus=self.root.focus_get()
+        if focus is not None and focus.winfo_toplevel()==self.root:return
+        rid=self._hold_request;self._hold_request=None
+        if rid==self.controller.snapshot().request_id:
+            self.controller.cancel()
+            self.hold_notice.set("离开录入窗口，已取消；重新按下并松开 F8 可复位。")
+        # Keep the key-down latch until a release inside this window re-arms
+        # it; returning focus during physical autorepeat cannot reopen a mic.
+
     def refresh(self):
         v=self.controller.snapshot()
         if v!=self.last:
@@ -139,7 +187,7 @@ class Window:
         self.copy.configure(state="normal" if self._copy_available(v) else "disabled")
         if self.closing and self.controller.close():
             self.root.destroy();return
-        self.root.after(30,self.refresh)
+        self._refresh_timer=self.root.after(30,self.refresh)
     def _copy_available(self,v):
         job=self.controller.job
         return (not self.closing and v==self.last and v.state=="final"
@@ -162,7 +210,12 @@ class Window:
         return True
     def close(self):
         self.closing=True
+        self._hold_request=None
+        if self._refresh_timer is not None:
+            self.root.after_cancel(self._refresh_timer)
+            self._refresh_timer=None
         self.controller.close()
+        self.refresh()
 
 def main():
     pre=[h.memory_floor(9)];time.sleep(5);pre.append(h.memory_floor(9))
