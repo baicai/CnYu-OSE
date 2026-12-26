@@ -11,11 +11,14 @@ from test_input_window import wait
 from verify_natural_endpoint import verified_inputs,verify_model,require_d
 import verify_local_engine as h
 
-def metadata():
+def metadata(candidate=False):
     # Read top-level ONNX ModelProto metadata_props (field 14) by seeking
     # past the graph. No ONNX runtime/model initialization or large read.
     p=SAMPLES/"zipformer-98590b7"/"encoder-epoch-99-avg-1.int8.onnx"
     expected="8fa764187a261844f859d7143ebaa563af5d10adfece4c18a8f414c88cba2a9b"
+    if candidate:
+        p=Path("D:/models/CnYu-OSE/x-asr-160ms-zh-en-int8-2026-06-05/encoder.int8.onnx")
+        expected="aad87c04ae3a6332f14560f602b830bafa669e6d8f0db9879debc7c5071765c8"
     assert h.sha(p)==expected
     def varint(f):
         n=0
@@ -44,7 +47,7 @@ def metadata():
                     entry[k>>3]=child.read(size).decode("utf8")
                 entries[entry[1]]=entry[2]
             else:raise ValueError(wire)
-    assert entries["model_type"]=="zipformer" and entries["T"]=="39" and entries["decode_chunk_len"]=="32"
+    assert (entries["model_type"],entries["T"],entries["decode_chunk_len"])==(("zipformer2","29","16") if candidate else ("zipformer","39","32"))
     return {"sha256":expected,"metadata":entries}
 
 def ms(a,b):return round((b-a)*1000,3)
@@ -149,6 +152,6 @@ def main(out):
         del w,root,c;gc.collect();h.memory_floor(6.01)
     out.write_text(json.dumps({"scope":"Actual prepared dual native Tk path with paced public 20ms PCM; worker readiness/decodes and Tk widget text update, not physical mic/display; no text/audio stored","preflight_gib":first,"encoder":metadata(),"rows":rows},indent=2),encoding="utf8")
 if __name__=="__main__":
-    if sys.argv[1:]==["--metadata"]:print(json.dumps(metadata(),indent=2))
+    if sys.argv[1:]==["--metadata"]:print(json.dumps({"incumbent":metadata(),"x_asr_existing":metadata(True)},indent=2))
     elif len(sys.argv)==2:main(Path(sys.argv[1]))
     else:raise SystemExit("expected --metadata or an evidence output path")

@@ -19,3 +19,9 @@ python -B source/engine/profile_first_stable_partial.py <D盘项目data/workspac
 ```
 
 只有实证发现可消除的真实耗时且输出/时序不变才做最小产品修复；若主要是该模型原生窗口，应评估既有候选中更短原生编码窗口/语言能力，而不是强行缩短SDK chunk、将快速错误字当稳定输出或降低指标。暂无产品修改或新验收结论。
+
+## 既有更短流式资产核查（同一实际本地存量，非新模型实验）
+- 实际同一解析脚本也独立确认 D:/models/CnYu-OSE/x-asr-160ms-zh-en-int8-2026-06-05/encoder.int8.onnx SHA256 aad87c04ae3a6332f14560f602b830bafa669e6d8f0db9879debc7c5071765c8 与原精确清单一致：Zipformer2 T=29、decode_chunk_len=16。潜在初始特征窗约300ms、步进160ms，结构比原版短，但不表示300ms以内稳定字。
+- 该候选已于12/25按20ms真实节奏、同4条公开数据、同SDK完成实际比较，全部首稳定 partial 反而更慢（1355.57/1345.24/713.57/690.25ms，对照1079.04/1080.95/440.34/439.08ms），普通话0/27→3/27错，混语8/30→5/30错。故已有负面实证，不再重复相同选型比较，保留研究资产而不切换默认。[此前实际比较](ASR-P0-X-ASR-160ms-real-comparison-20261225.md)。
+- 原有 Vosk small-cn 0.22 实际首稳定 partial P95 普通话2489.196ms、混语2839.652ms，混语实时积压，非通用候选；原 FunASR/SenseVoice/Whisper为现有整段/第二遍配置，并非已核更短的真实流式导出；粤语WeNet当前为粤语专用研究，非已核更短的普通话/中英同目标资产。当前无已证可达300ms且可替换的存量模型。未来若另选，仅考虑原生初始完整特征窗明显小于300ms、真正因果流式、中文及中英实测准确率可比较且兼容本机CPU资源的成熟授权资产，不改模型权重metadata冒充可达。
+- 已另核本机运行时同版本官方tag源码确切行： [Zipformer chunk映射 L43-L45](https://github.com/k2-fsa/sherpa-onnx/blob/v2.0.1/sherpa-onnx/csrc/online-zipformer-transducer-model.h#L43-L45)、[Zipformer2 L48-L50](https://github.com/k2-fsa/sherpa-onnx/blob/v2.0.1/sherpa-onnx/csrc/online-zipformer2-transducer-model.h#L48-L50)、[整个chunk判断 L249-L252](https://github.com/k2-fsa/sherpa-onnx/blob/v2.0.1/sherpa-onnx/csrc/online-recognizer-transducer-impl.h#L249-L252)、[10ms帧移 L366-L382](https://github.com/k2-fsa/sherpa-onnx/blob/v2.0.1/sherpa-onnx/csrc/online-recognizer-transducer-impl.h#L366-L382)。通过官方raw tag实际读取并按源文件行计数；本地权重元数据与tag源码相符，仍非对本机二进制逐行调试。
