@@ -116,3 +116,6 @@ Local F8 hold/release is available in the existing microphone window. Startup re
 
 ### 2026-12-26 capture input level and device feedback
 Existing live Tk host now displays an input level bar and low/silent input, missing accepted audio and device error hints from its original bounded PCM16 path. No extra capture, model, privacy audio or gating; exact PCM unchanged. Actual Tk injected silence/public PCM and all prior F8/45-second controls 28/28 tests passed. [Report](doc/reports/ASR-P0-Capture-input-level-20261226.md). Physical mic remains untested.
+
+### 2026-12-26 actual Windows F8 pipeline / native models
+Real Tk local software press/release and original mic factory with frozen public PCM, both true Zipformer/FunASR finals and exact explicit copy (in-memory sink), 11 units 0 edits and 13 units 2 edits; release to final 112.30/110.87ms, first stable partial 1706.23/435.48ms, capture startup 21.13/8.45s. Two samples only, not physical mic/key experience. [Report](doc/reports/ASR-P0-Actual-hold-capture-20261226.md). Startup delay remains a usability blocker; no model/behavior changed.
