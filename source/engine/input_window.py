@@ -105,6 +105,7 @@ class Window:
         # Explicit button is the sole output action. Selection stays local.
         self.text.bind("<<Copy>>",lambda event:"break")
         self.text.pack(fill="both",expand=True,pady=10)
+        if live:ttk.Label(body,text="单次最多45秒；达到上限暂停录音，仍可确认或取消。").pack(anchor="w")
         buttons=ttk.Frame(body);buttons.pack(fill="x")
         self.start=ttk.Button(buttons,text="开始",command=controller.start)
         self.stop=ttk.Button(buttons,text="停止并确认结果",command=controller.stop)
@@ -123,6 +124,7 @@ class Window:
                     "ready-to-stop":"回放结束，点击停止生成最终结果","finishing":"整句校正中",
                     "cancelling":"正在取消","cancelled":"已取消","final":"最终结果","error":"识别失败，请重新开始"}
             if self.live:
+                labels["ready-to-stop"]="已达45秒上限，请点击停止确认结果或取消"
                 labels.update(recording="麦克风识别中",finishing="整句校正中" if self.dual else "正在生成最终结果")
             if v.final_source=="stream-fallback":
                 labels["final"]="最终结果（校正未完成，保留流式结果）"

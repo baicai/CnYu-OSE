@@ -1,0 +1,13 @@
+{
+  "scope": "Windows actual Tk controls + injected PortAudio capture lifecycle; no microphone, model inference or system clipboard",
+  "sample_rate": 16000,
+  "max_seconds": 45,
+  "frames": 2250,
+  "samples": 720000,
+  "bytes": 1440000,
+  "unit_tests_passed": 23,
+  "new_tests": 3,
+  "no_final_before_explicit_confirmation": true,
+  "cancel_suppresses_final": true,
+  "sdk_context_closed": true
+}

@@ -30,16 +30,29 @@ class Microphone:
         if cancel.is_set() or stop.is_set():
             return
         fault=threading.Event()
+        limit=threading.Event()
+        accepted=0
         def capture(data,frames,timing,status):
+            nonlocal accepted
+            if limit.is_set():
+                raise sd.CallbackStop
             if stop.is_set() or cancel.is_set():
                 raise sd.CallbackAbort
             if status or frames!=320:
                 fault.set()
                 raise sd.CallbackAbort
-            if not callback(rid,bytes(data)):
+            pcm=bytes(data)
+            if len(pcm)!=640 or accepted+len(pcm)>MAX_BYTES:
+                fault.set()
+                raise sd.CallbackAbort
+            if not callback(rid,pcm):
                 if not (cancel.is_set() or stop.is_set()):
                     fault.set()
                 raise sd.CallbackAbort
+            accepted+=len(pcm)
+            if accepted==MAX_BYTES:
+                limit.set()
+                raise sd.CallbackStop
         try:
             # Raw callback is the mature library capture path, not a custom
             # device implementation. 320 samples PCM16 = 20ms.
@@ -47,11 +60,13 @@ class Microphone:
                                    channels=1,dtype="int16",blocksize=320,
                                    callback=capture) as stream:
                 began=time.monotonic()
-                while not (cancel.is_set() or stop.is_set()):
-                    if fault.is_set() or not stream.active:
+                while not (cancel.is_set() or stop.is_set() or limit.is_set()):
+                    if limit.is_set():
+                        break
+                    if fault.is_set() or (not stream.active and not (limit.is_set() or stop.is_set() or cancel.is_set())):
                         raise RuntimeError("capture ended unexpectedly")
-                    if time.monotonic()-began > MAX_BYTES/32000:
-                        raise RuntimeError("capture limit reached")
+                    if time.monotonic()-began > MAX_BYTES/32000+2:
+                        raise RuntimeError("capture stalled before sample limit")
                     cancel.wait(.02)
                 if fault.is_set():
                     raise RuntimeError("capture failed")

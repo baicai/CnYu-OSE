@@ -107,3 +107,6 @@ All 20 unit tests passed; minimum RAM11.483GiB. Report
 [here](doc/reports/ASR-P0-Final-text-copy-20261226.md). No new accuracy
 claim, no real microphone or cross-application output. Wait for voluntary
 real input experience before further host integration.
+
+### 2026-12-26 capture limit: pause, not data loss
+Live capture at 45 seconds now closes the SDK stream exactly at the PCM budget and waits for explicit Stop or Cancel, preserving the captured session. Actual Tk + injected capture 23/23 unit tests passed. Physical hardware acceptance remains unverified. [Evidence report](doc/reports/ASR-P0-Capture-limit-20261226.md).
