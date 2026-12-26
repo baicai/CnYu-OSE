@@ -13,7 +13,7 @@ from verify_natural_endpoint import verified_inputs, verify_model, require_d
 import verify_local_engine as h
 
 
-def main(out):
+def main(out,prepare=False):
     out=require_d(out)
     if not out.is_relative_to(ROOT/"data/workspace"):
         raise ValueError("workspace evidence path required")
@@ -42,15 +42,29 @@ def main(out):
         root=tk.Tk();root.withdraw();w=Window(root,c,live=True,dual=True,copy_sink=copied.append)
         try:
             assert c.job is None and root.bind("<KeyPress-F8>") and root.bind("<KeyRelease-F8>")
+            prepared_id=None
+            if prepare:
+                clock["prepare_start"]=time.perf_counter()
+                w.prepare.invoke()
+                wait(lambda:c.snapshot().state in ("prepared","error"),root,timeout=60)
+                assert c.snapshot().state=="prepared" and not sent.is_set() and not c.job["bytes"]
+                assert "capture_begin" not in clock
+                clock["prepare_ready"]=time.perf_counter()
+                prepared_id=c.snapshot().request_id
+                wait(lambda:str(w.start.cget("state"))=="normal",root,timeout=3)
             clock["pressed"]=time.perf_counter()
-            assert w.press_to_record()=="break"
+            gesture="button" if prepare and cohort=="ascend" else "f8"
+            if gesture=="button":w.start.invoke()
+            else:assert w.press_to_record()=="break"
+            if prepare:assert c.snapshot().request_id==prepared_id
             wait(lambda:sent.is_set() or c.snapshot().state=="error",root,timeout=60)
             assert sent.is_set(),c.snapshot().error
             assert c.snapshot().state=="recording" and c.snapshot().finals==0
             assert c.job["bytes"]==len(pcm)
             assert not w.copy_result()
             clock["release"]=time.perf_counter()
-            assert w.release_to_finish()=="break"
+            if gesture=="button":w.stop.invoke()
+            else:assert w.release_to_finish()=="break"
             wait(lambda:not c.job["worker"].is_alive(),root,timeout=30)
             wait(lambda:str(w.copy.cget("state"))=="normal" or c.snapshot().state=="error",root,timeout=3)
             v=c.snapshot()
@@ -73,6 +87,10 @@ def main(out):
             assert c.close()
             rows.append(dict(cohort=cohort,index=index,fixture_sha256=row["audio_sha256"],
                             audio_ms=row["duration_ms"],duration_units=len(units),
+                            gesture=gesture,
+                            prepare_to_ready_ms=round((clock["prepare_ready"]-clock["prepare_start"])*1000,2) if prepare else None,
+                            same_prepared_request=bool(prepare and prepared_id==v.request_id),
+                            no_capture_during_prepare=bool(prepare),
                             press_to_capture_ms=round((clock["capture_begin"]-clock["pressed"])*1000,2),
                             capture_to_first_partial_ms=round((partials[0][0]-clock["capture_begin"])*1000,2),
                             capture_to_first_stable_stream_prefix_ms=round((stable-clock["capture_begin"])*1000,2) if stable else None,
@@ -85,7 +103,7 @@ def main(out):
             print(json.dumps(rows[-1],ensure_ascii=True),flush=True)
         finally:c.close(30);w.close()
         h.memory_floor(6.01)
-    out.write_text(json.dumps({"scope":"Actual original mic factory, Tk local F8 software gesture, two frozen public recordings, no physical mic/key/system clipboard; only aggregate timing and errors","preflight_gib":pre,"rows":rows},indent=2),encoding="utf8")
+    out.write_text(json.dumps({"prepared":prepare,"scope":"Actual original mic factory, Tk local F8 software gesture, two frozen public recordings, no physical mic/key/system clipboard; only aggregate timing and errors","preflight_gib":pre,"rows":rows},indent=2),encoding="utf8")
 
 
-if __name__=="__main__":main(Path(sys.argv[1]))
+if __name__=="__main__":main(Path(sys.argv[1]),prepare="--prepare" in sys.argv[2:])

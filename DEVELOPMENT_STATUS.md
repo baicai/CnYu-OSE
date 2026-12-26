@@ -122,3 +122,5 @@ Real Tk local software press/release and original mic factory with frozen public
 
 ### 2026-12-26 interactive startup guard
 Removed 5-second fixed sleep from original live microphone session; original model readiness ACK, memory guard and cancellation remain. Real same-source Tk/F8 dual-model cold startup observed 21.13→3.37s and 8.45→3.71s with same edit counts, release-to-final 100.13/118.89ms; 30/30 regression, minimum monitored 9.867GiB. Not physical microphone or key acceptance, single observations. [Report](doc/reports/ASR-P0-Capture-startup-readiness-20261226.md).
+
+- P0 Windows 显式准备识别：用户点击后仅原模型进入60秒就绪，不采集声音。真实原双模型两条冻结公开PCM（F8 / 普通按钮）分别准备3385/3462ms，准备后到注入捕获均0.35ms；final 0/11、2/13，唯一显示/复制；33项回归通过，仍非物理麦克风，首次加载不消失且首稳仍未达300ms。取消/关闭/超时/RAM保护回收，原直接开始保留。见 [实际准备识别](doc/reports/ASR-P0-Explicit-prepared-capture-20261226.md)。

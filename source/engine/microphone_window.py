@@ -29,8 +29,8 @@ def controller(sd,device,*,enable_refiner=False,source=None):
                 try:
                     available=h.memory_floor(0);low[0]=min(low[0],available)
                     if available>=6.01 and not abort_startup:continue
-                    if available<6.01:halted.set()
-                except Exception:halted.set()
+                    if available<6.01:halted.set();cancel.set()
+                except Exception:halted.set();cancel.set()
                 for obj in list(handles):
                     try:
                         handle=getattr(obj,"h",None)
@@ -112,7 +112,7 @@ def controller(sd,device,*,enable_refiner=False,source=None):
                 raise StartupCancelled() from exc
             raise
     c=InputController(factory,source if source is not None else Microphone(sd,device),
-                      live=True,cancel_aware=True)
+                      live=True,cancel_aware=True,prepare_guard=lambda:h.memory_floor(6.01))
     c.monitor_low=low
     return c
 

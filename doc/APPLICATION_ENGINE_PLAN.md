@@ -116,3 +116,5 @@ Local F8 hold/release is available in the existing microphone window. Startup re
 2026-12-26: actual original mic factory + Tk F8 software gesture verified native dual models and final copy on two existing public inputs. Capture startup 21.13/8.45s is the highest-priority UX gap (not physical mic/key acceptance); do not equate software-release <500ms with whole press-to-result latency. [Report](reports/ASR-P0-Actual-hold-capture-20261226.md).
 
 2026-12-26: explicit SDK readiness and supervised memory replace the interactive per-gesture fixed sleep. Actual same-public-PCM startup observed 3.37/3.71s (prior 21.13/8.45s). Remaining startup and physical input UX are open; no automatic mic or system resident worker. [Result](reports/ASR-P0-Capture-startup-readiness-20261226.md).
+
+- Windows 实际录入采用显式“准备识别”（仅用户点击后加载模型、不采集麦克风、同一个 session 限时60秒接管）；不采用OS常驻/全局hook。原直接录入不变。实际两条冻结公开音频证据：首次准备 3.39/3.46s，准备后软件动作到注入捕获 0.35ms，首稳定 partial 1.72/.437s 仍未达300ms；未经真实麦克风验收。见 [实际窗口证据](reports/ASR-P0-Explicit-prepared-capture-20261226.md)。

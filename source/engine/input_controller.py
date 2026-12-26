@@ -34,11 +34,13 @@ class StartupCancelled(Exception):
 
 
 class InputController:
-    def __init__(self, factory, source, queue_size=64, *, live=False, cancel_aware=False):
+    def __init__(self, factory, source, queue_size=64, *, live=False, cancel_aware=False, prepare_guard=None, prepare_seconds=60):
         self.factory, self.source = factory, source
         self.queue_size = queue_size
         self.live = live
         self.cancel_aware = cancel_aware
+        self.prepare_guard = prepare_guard
+        self.prepare_seconds = prepare_seconds
         self.lock = threading.RLock()
         self.view = View()
         self.job = None
@@ -64,7 +66,21 @@ class InputController:
     def _view(self, **changes):
         self.view = View(**{**vars(self.view), **changes})
 
+    def prepare(self):
+        # One explicitly requested, bounded, single-use session; no capture.
+        if not self.live or self.prepare_guard is None:
+            return False
+        return self._start(prepare=True)
+
     def start(self):
+        with self.lock:
+            if not self.closed and self.job and self.view.state=="prepared":
+                self._view(state="starting")
+                self.job["capture"].set()
+                return True
+            return self._start(prepare=False)
+
+    def _start(self, *, prepare):
         with self.lock:
             if self.closed or (self.job and self.job["worker"].is_alive()):
                 return False
@@ -72,10 +88,11 @@ class InputController:
             job = {"id": rid, "q": queue.Queue(self.queue_size),
                    "cancel": threading.Event(), "end": threading.Event(),
                    "stop": threading.Event(), "source_done": threading.Event(),
+                   "prepared": prepare, "capture": threading.Event(),
                    "bytes": 0, "fault": "", "level_at": None, "level_percent": 0,
                    "quiet_bytes": 0, "recording_at": 0.0}
             self.job = job
-            self.view = View("starting", rid)
+            self.view = View("preparing" if prepare else "starting", rid)
             job["worker"] = threading.Thread(target=self._run, args=(job,), daemon=True)
             job["worker"].start()
             return True
@@ -138,7 +155,7 @@ class InputController:
     def cancel(self):
         with self.lock:
             if not self.job or self.view.state not in (
-                    "starting", "recording", "ready-to-stop", "finishing"):
+                    "preparing", "prepared", "starting", "recording", "ready-to-stop", "finishing"):
                 return False
             self.job["cancel"].set()
             self._view(state="cancelling", text="")
@@ -171,6 +188,16 @@ class InputController:
                 return
             for e in session.start():
                 self._event(job, e)
+            if job["prepared"]:
+                deadline=time.monotonic()+self.prepare_seconds
+                with self.lock:
+                    if job["cancel"].is_set():return
+                    self._view(state="prepared")
+                while not job["cancel"].is_set():
+                    self.prepare_guard()
+                    if time.monotonic()>=deadline:return
+                    if job["capture"].wait(.05):break
+                self.prepare_guard()
             with self.lock:
                 if job["cancel"].is_set():
                     return

@@ -95,7 +95,7 @@ class Window:
         self.dual=dual
         self.copy_sink=copy_sink if copy_sink is not None else self._clipboard_write
         root.title("CnYu OSE · 离线语音录入研究")
-        root.geometry("580x430" if live else "580x350")
+        root.geometry("640x455" if live else "580x350")
         body=ttk.Frame(root,padding=20);body.pack(fill="both",expand=True)
         ttk.Label(body,text="离线语音录入",font=("Microsoft YaHei UI",16)).pack(anchor="w")
         ttk.Label(body,text=("仅本机麦克风 · 流式+整句校正 · 不保存录音" if dual else "仅本机麦克风 · 流式识别单遍 · 不保存录音") if live else "公开样本回放 · 不使用麦克风或快捷键 · 仅手动复制结果").pack(anchor="w",pady=(4,14))
@@ -115,6 +115,11 @@ class Window:
             self.hold_notice=tk.StringVar(value="本窗口内按住 F8 录音，松开确认；加载未完成松开取消。")
             ttk.Label(body,textvariable=self.hold_notice).pack(anchor="w")
         buttons=ttk.Frame(body);buttons.pack(fill="x")
+        self.prepare=None
+        if live and controller.prepare_guard is not None:
+            self.prepare=ttk.Button(buttons,text="准备识别",command=controller.prepare)
+            self.prepare.pack(side="left",padx=(0,8))
+            ttk.Label(body,text="可先准备模型（不采集麦克风）；60秒内开始录入，取消或超时后释放。").pack(anchor="w",pady=(6,0))
         self.start=ttk.Button(buttons,text="开始",command=controller.start)
         self.stop=ttk.Button(buttons,text="停止并确认结果",command=controller.stop)
         self.cancel=ttk.Button(buttons,text="取消",command=controller.cancel)
@@ -173,7 +178,7 @@ class Window:
         v=self.controller.snapshot()
         if v!=self.last:
             self.copy_status.set("")
-            labels={"idle":"等待开始","starting":"加载本地模型","recording":"识别中（回放）",
+            labels={"preparing":"正在准备本地模型（未录音）","prepared":"模型已准备，可开始录入（未录音）","idle":"等待开始","starting":"加载本地模型","recording":"识别中（回放）",
                     "ready-to-stop":"回放结束，点击停止生成最终结果","finishing":"整句校正中",
                     "cancelling":"正在取消","cancelled":"已取消","final":"最终结果","error":"识别失败，请重新开始"}
             if self.live:
@@ -197,9 +202,10 @@ class Window:
             }
             self.level_notice.set("录音设备异常，请检查设备后重试" if v.state=="error" and v.error.startswith("capture") else messages[meter.state])
         busy=self.controller.job and self.controller.job["worker"].is_alive()
-        self.start.configure(state="disabled" if busy or self.closing else "normal")
+        self.start.configure(state="disabled" if (busy and v.state!="prepared") or self.closing else "normal")
+        if self.prepare is not None:self.prepare.configure(state="disabled" if busy or self.closing else "normal")
         self.stop.configure(state="normal" if (v.state=="ready-to-stop" or self.live and v.state=="recording") and not self.closing else "disabled")
-        self.cancel.configure(state="normal" if v.state in ("starting","recording","ready-to-stop","finishing") and not self.closing else "disabled")
+        self.cancel.configure(state="normal" if v.state in ("preparing","prepared","starting","recording","ready-to-stop","finishing") and not self.closing else "disabled")
         self.copy.configure(state="normal" if self._copy_available(v) else "disabled")
         if self.closing and self.controller.close():
             self.root.destroy();return
