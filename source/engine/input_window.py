@@ -193,6 +193,8 @@ class Window:
                 labels.update(recording="麦克风识别中",finishing="整句校正中" if self.dual else "正在生成最终结果")
             if v.final_source=="stream-fallback":
                 labels["final"]="最终结果（校正未完成，保留流式结果）"
+            if v.state in ("cancelling","finishing") and v.error=="capture release pending":
+                labels[v.state]="录音设备仍在释放，请等待（不会重新录音）"
             self.status.set(labels[v.state])
             self.text.configure(state="normal");self.text.delete("1.0","end")
             self.text.insert("1.0",v.text);self.text.configure(state="disabled")

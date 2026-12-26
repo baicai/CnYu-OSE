@@ -138,3 +138,6 @@ Existing Windows window supports explicit final-only edit, restore original and 
 
 ### 2026-12-26 bilingual terminology context
 Exact existing X-ASR BPE/Sherpa 2.0.1 actual compatibility: 5000/5000 token IDs matched official SentencePiece, lowercase English unknown and uppercase valid. Three fixed public ASCEND rows, 2 targets/1 negative, actual same-model context A/B 7/43 MER both, 2/2 terms already caught, no extras, 6 unique finals; context no quality gain, slower first stable, no default or private vocabulary storage. [Report](doc/reports/ASR-P0-XASR-bilingual-context-20261226.md).
+
+### 2026-12-27 capture release ownership
+Actual Windows Tk and injected PortAudio close red/green: a late source can no longer retire capture ownership at 2s; pending release blocks new Start/Prepare/Copy and successful close, Stop preserves accepted PCM, Cancel discards and releases models, true release permits next capture. 36/36 isolated tests, no actual microphone/model. [Report](doc/reports/ASR-P2-Capture-release-ownership-20261227.md).

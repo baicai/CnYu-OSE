@@ -87,7 +87,7 @@ class InputController:
             rid = uuid.uuid4().hex
             job = {"id": rid, "q": queue.Queue(self.queue_size),
                    "cancel": threading.Event(), "end": threading.Event(),
-                   "stop": threading.Event(), "source_done": threading.Event(),
+                   "stop": threading.Event(), "source_done": threading.Event(), "stop_at": None,
                    "prepared": prepare, "capture": threading.Event(),
                    "bytes": 0, "fault": "", "level_at": None, "level_percent": 0,
                    "quiet_bytes": 0, "recording_at": 0.0}
@@ -148,6 +148,7 @@ class InputController:
             job = self.job
             if not job or (self.view.state != "ready-to-stop" and not (self.live and self.view.state=="recording")):
                 return False
+            job["stop_at"]=time.monotonic()
             job["stop"].set()
             self._view(state="finishing")
             return True
@@ -174,7 +175,7 @@ class InputController:
             elif event.committable:
                 if self.view.finals or not job["stop"].is_set():
                     raise RuntimeError("unexpected final")
-                self._view(text=event.text, finals=1, state="final", final_source=event.source)
+                self._view(text=event.text, finals=1, state="final", final_source=event.source, error="")
             elif event.phase == "error":
                 raise RuntimeError("recognition failed")
 
@@ -210,9 +211,14 @@ class InputController:
                     pcm = job["q"].get(timeout=.05)
                 except queue.Empty:
                     if job["stop"].is_set() and job["source_done"].is_set():
+                        with self.lock:
+                            if self.view.error=="capture release pending":self._view(error="")
                         for e in session.finish(lambda e: self._event(job,e)):
                             self._event(job,e)
                         break
+                    if job["stop"].is_set() and job["stop_at"] is not None and time.monotonic()-job["stop_at"]>=2:
+                        with self.lock:
+                            if self.view.state=="finishing":self._view(error="capture release pending")
                     continue
                 for e in session.feed(pcm):
                     self._event(job,e)
@@ -239,12 +245,23 @@ class InputController:
             while True:
                 try: job["q"].get_nowait()
                 except queue.Empty: break
+            # A driver may block in stream open/close beyond the normal two
+            # second grace period. Keep this job's ownership until its capture
+            # producer really exits, even though model resources are released.
+            # The GUI continues polling and rejects Start, Prepare and Copy;
+            # close() may return False, never claim that hardware was released.
+            if producer and producer.is_alive():
+                with self.lock:
+                    if job is self.job:
+                        self._view(state="cancelling", text="", finals=0,
+                                   error="capture release pending")
+                producer.join()
             with self.lock:
                 if job is self.job:
                     if job["fault"]:
                         self._view(state="error", text="", finals=0, error=job["fault"])
                     elif self.view.state != "final":
-                        self._view(state="cancelled", text="")
+                        self._view(state="cancelled", text="", error="")
 
     def close(self, timeout=0):
         with self.lock:

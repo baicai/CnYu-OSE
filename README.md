@@ -15,3 +15,6 @@
 - 项目数据/复现样本/原始结果：D:\code\CNYU-OSE\data\workspace；下载和第三方缓存位于 _cache；TEMP/TMP 位于 _tmp；新隔离 Python 环境位于 _venvs。全部为 Git 忽略目录。
 - 每次新研究在 PowerShell 中先 dot-source D:\code\CNYU-OSE\source\tools\Use-OSEStorage.ps1，确保进程与子进程的缓存、临时目录、模型根均在D盘；使用 -CheckOnly 仅预检路径。禁止把测试文件、模型、缓存或venv写入C盘。原C盘已安装的Octop/SenseVoice/runtime可只读复用，禁止迁移、修改或删除。
 - 当前已实测模型仍保原D盘路径（历史复验脚本正在引用），及已安装C资产只读。未为目录调整重复复制大文件。新模型直接放新项目模型目录，最终按实际SHA和版本管理。详见复现规范。
+
+## Windows capture reliability
+Launch `D:\code\CNYU-OSE\source\tools\Start-MicrophoneWindow.ps1` for explicitly selected local audio input. If device release is delayed, the UI says it is still releasing, remains responsive, prevents a second capture and only completes close after the SDK returns. This is a safety behavior, not a guarantee that a hung driver will recover. [Regression proof](doc/reports/ASR-P2-Capture-release-ownership-20261227.md).

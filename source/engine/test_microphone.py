@@ -144,3 +144,47 @@ if __name__=="__main__":
     import sys
     if len(sys.argv)==2:actual(Path(sys.argv[1]))
     else:unittest.main()
+
+class ReleaseOwnershipTests(unittest.TestCase):
+    def test_delayed_device_release_blocks_new_capture_and_close(self):
+        import tkinter as tk
+        from input_window import Window
+        releasing=threading.Event();release=threading.Event();cleaned=threading.Event()
+        class SlowReleaseSDK(FakeSDK):
+            def RawInputStream(self,**kw):
+                stream=super().RawInputStream(**kw)
+                original_exit=type(stream).__exit__
+                def delayed(obj,*args):
+                    releasing.set();release.wait(8)
+                    return original_exit(obj,*args)
+                type(stream).__exit__=delayed
+                return stream
+        sdk=SlowReleaseSDK();copied=[]
+        c=InputController(lambda rid:(SpeechSession(rid,Dummy()),cleaned.set),Microphone(sdk,2),live=True,prepare_guard=lambda:None)
+        root=tk.Tk();root.withdraw();w=Window(root,c,live=True,copy_sink=copied.append)
+        try:
+            w.start.invoke();wait(sdk.entered.is_set,root);assert c.cancel();wait(releasing.is_set,root)
+            wait(cleaned.is_set,root,timeout=4)
+            old=c.job
+            assert old['worker'].is_alive(), 'capture owner retired while SDK __exit__ was still blocked'
+            wait(lambda:c.snapshot().error=="capture release pending" and "仍在释放" in w.status.get(),root)
+            assert not c.start() and not c.prepare()
+            wait(lambda:str(w.start.cget('state'))=='disabled',root)
+            assert str(w.prepare.cget('state'))=='disabled' and not w.copy_result()
+            assert sdk.opened==1 and sdk.closed==0
+            release.set();wait(lambda:not old['worker'].is_alive(),root)
+            assert sdk.closed==1 and c.snapshot().finals==0
+            release.clear();sdk.entered.clear();releasing.clear();assert c.start();wait(sdk.entered.is_set,root);assert c.stop()
+            wait(releasing.is_set,root);wait(lambda:c.snapshot().state=="finishing" and c.snapshot().error=="capture release pending",root,timeout=4)
+            assert not w.copy_result() and not c.start() and c.snapshot().finals==0
+            release.set();wait(lambda:not c.job['worker'].is_alive(),root)
+            assert c.snapshot().error==""
+            assert (sdk.opened,sdk.closed,c.snapshot().finals)==(2,2,1)
+            # Close must also wait for a distinct original blocked source.
+            release.clear();sdk.entered.clear();releasing.clear();cleaned.clear()
+            assert c.start();wait(sdk.entered.is_set,root);assert not c.close()
+            wait(releasing.is_set,root);wait(cleaned.is_set,root,timeout=4)
+            assert not c.close() and sdk.opened==3 and sdk.closed==2
+            release.set();wait(lambda:not c.job['worker'].is_alive(),root)
+            assert c.close() and sdk.closed==3 and not copied
+        finally:release.set();c.close(10);root.destroy()
