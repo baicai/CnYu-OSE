@@ -119,3 +119,6 @@ Existing live Tk host now displays an input level bar and low/silent input, miss
 
 ### 2026-12-26 actual Windows F8 pipeline / native models
 Real Tk local software press/release and original mic factory with frozen public PCM, both true Zipformer/FunASR finals and exact explicit copy (in-memory sink), 11 units 0 edits and 13 units 2 edits; release to final 112.30/110.87ms, first stable partial 1706.23/435.48ms, capture startup 21.13/8.45s. Two samples only, not physical mic/key experience. [Report](doc/reports/ASR-P0-Actual-hold-capture-20261226.md). Startup delay remains a usability blocker; no model/behavior changed.
+
+### 2026-12-26 interactive startup guard
+Removed 5-second fixed sleep from original live microphone session; original model readiness ACK, memory guard and cancellation remain. Real same-source Tk/F8 dual-model cold startup observed 21.13→3.37s and 8.45→3.71s with same edit counts, release-to-final 100.13/118.89ms; 30/30 regression, minimum monitored 9.867GiB. Not physical microphone or key acceptance, single observations. [Report](doc/reports/ASR-P0-Capture-startup-readiness-20261226.md).

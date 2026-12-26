@@ -29,6 +29,10 @@ class InputLevel:
     state: str = "inactive"
 
 
+class StartupCancelled(Exception):
+    """An explicitly cancelled startup, before capture is permitted."""
+
+
 class InputController:
     def __init__(self, factory, source, queue_size=64, *, live=False, cancel_aware=False):
         self.factory, self.source = factory, source
@@ -160,6 +164,8 @@ class InputController:
     def _run(self, job):
         session = cleanup = producer = None
         try:
+            if job["cancel"].is_set():
+                return
             session, cleanup = (self.factory(job["id"],job["cancel"]) if self.cancel_aware else self.factory(job["id"]))
             if job["cancel"].is_set():
                 return
@@ -183,6 +189,11 @@ class InputController:
                     continue
                 for e in session.feed(pcm):
                     self._event(job,e)
+        except StartupCancelled:
+            with self.lock:
+                if not job["cancel"].is_set():
+                    job["fault"] = "recognition failed"
+                    job["cancel"].set()
         except Exception:
             with self.lock:
                 job["fault"] = job["fault"] or "recognition failed"

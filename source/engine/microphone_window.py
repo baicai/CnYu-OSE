@@ -1,7 +1,7 @@
 """Optional mic window; explicit device and local refinement choice."""
 import threading, time, tkinter as tk
 from tkinter import ttk
-from input_controller import InputController
+from input_controller import InputController, StartupCancelled
 from input_window import Window, ROOT, SAMPLES
 from microphone import devices, Microphone
 from session import SpeechSession
@@ -14,17 +14,23 @@ def controller(sd,device,*,enable_refiner=False,source=None):
     low=[h.memory_floor(9 if enable_refiner else 8)]
     def factory(rid,cancel):
         floor=9 if enable_refiner else 8
-        h.memory_floor(floor);time.sleep(5);h.memory_floor(floor)
+        if cancel.is_set():
+            raise StartupCancelled()
+        # The mature adapters explicitly acknowledge readiness. Resource checks
+        # are enforced before starting them, while loading, and after readiness,
+        # rather than an unconditional five-second sleep on each user gesture.
+        h.memory_floor(floor)
         parent=ROOT/"data/workspace/_tmp"
-        handles=[];done=threading.Event();halted=threading.Event()
+        handles=[];done=threading.Event();halted=threading.Event();ready=threading.Event()
         native=stream=None
         def supervise():
             while not done.wait(.2):
+                abort_startup=cancel.is_set() and not ready.is_set()
                 try:
                     available=h.memory_floor(0);low[0]=min(low[0],available)
-                    if available>=6.01:continue
-                except Exception:pass
-                halted.set()
+                    if available>=6.01 and not abort_startup:continue
+                    if available<6.01:halted.set()
+                except Exception:halted.set()
                 for obj in list(handles):
                     try:
                         handle=getattr(obj,"h",None)
@@ -33,7 +39,7 @@ def controller(sd,device,*,enable_refiner=False,source=None):
                         p=getattr(obj,"p",None)
                         if p and p.poll() is None:p.terminate()
                     except OSError:pass
-                return
+                if halted.is_set():return
         class Guarded(h.Stream):
             def __init__(self):
                 handles.append(self);super().__init__(SAMPLES/"zipformer-98590b7",parent)
@@ -48,7 +54,9 @@ def controller(sd,device,*,enable_refiner=False,source=None):
             finally:
                 if native:native.close(force=True)
         try:
+            if cancel.is_set():raise StartupCancelled()
             stream=Guarded();h.memory_floor(6.01)
+            if cancel.is_set():raise StartupCancelled()
             if enable_refiner and not cancel.is_set():
                 try:
                     h.memory_floor(9)
@@ -57,6 +65,9 @@ def controller(sd,device,*,enable_refiner=False,source=None):
                 except Exception:
                     if native:native.close(force=True)
                     native=None
+            if halted.is_set():raise RuntimeError("RAM protection")
+            if cancel.is_set():raise StartupCancelled()
+            ready.set()
             def refine(request,pcm):
                 if not native or halted.is_set() or cancel.is_set():
                     raise RuntimeError("refiner unavailable")
@@ -93,10 +104,12 @@ def controller(sd,device,*,enable_refiner=False,source=None):
                     writer.join(1)
             return SpeechSession(rid,stream,refine if enable_refiner else None,
                                  fallback_on_refiner_error=enable_refiner),cleanup
-        except BaseException:
+        except BaseException as exc:
             cleanup()
             for obj in handles:
                 if isinstance(obj,h.Stream):obj.close()
+            if cancel.is_set() and not halted.is_set():
+                raise StartupCancelled() from exc
             raise
     c=InputController(factory,source if source is not None else Microphone(sd,device),
                       live=True,cancel_aware=True)
