@@ -86,3 +86,41 @@ if __name__=="__main__":
     import sys
     if len(sys.argv)==2:actual(Path(sys.argv[1]))
     else:unittest.main()
+
+class FinalEditTests(unittest.TestCase):
+    def test_explicit_edit_restore_and_new_session_isolation(self):
+        copied=[]
+        results=iter(["PCB draft", "new result"])
+        c=InputController(lambda rid:(SpeechSession(rid,Dummy(),lambda *a:next(results)),lambda:None),
+                          lambda rid,cb,cancel:cb(rid,b"ab"))
+        root=tk.Tk();root.withdraw();calls=prohibit_clipboard(root)
+        w=Window(root,c,copy_sink=copied.append)
+        try:
+            assert not w.edit_result() and not w.restore_result()
+            c.start();wait(lambda:c.snapshot().state=="ready-to-stop",root)
+            assert not w.edit_result()
+            assert c.stop();wait(lambda:str(w.copy.cget("state"))=="normal",root)
+            original=c.snapshot()
+            wait(lambda:str(w.edit.cget("state"))=="normal",root)
+            w.edit.invoke();assert str(w.text.cget("state"))=="normal"
+            w.text.delete("1.0","end");w.text.insert("1.0","PCB corrected")
+            wait(lambda:w.text.get("1.0","end-1c")=="PCB corrected",root)
+            assert c.snapshot()==original and original.finals==1
+            wait(lambda:w.copy.cget("text")=="复制修订文本",root)
+            w.copy.invoke();assert copied==["PCB corrected"] and w.copy_status.get()=="已复制修订文本"
+            w.text.delete("1.0","end");assert not w.copy_result()
+            wait(lambda:str(w.restore.cget("state"))=="normal",root)
+            w.restore.invoke();assert str(w.text.cget("state"))=="disabled"
+            assert w.copy_result() and copied==["PCB corrected","PCB draft"]
+            assert w.edit_result();w.text.delete("1.0","end");w.text.insert("1.0","discard me")
+            assert c.start();assert not w.copy_result() and not w.edit_result()
+            wait(lambda:c.snapshot().state=="ready-to-stop",root);assert c.stop()
+            wait(lambda:str(w.copy.cget("state"))=="normal" and c.snapshot().text=="new result",root)
+            assert str(w.text.cget("state"))=="disabled" and w.text.get("1.0","end-1c")=="new result"
+            assert w.copy_result() and copied[-1]=="new result"
+            assert w.edit_result();w.text.delete("1.0","end");w.text.insert("1.0","cancel me")
+            assert c.start();wait(lambda:c.snapshot().state=="ready-to-stop",root);assert c.cancel()
+            wait(lambda:w.last==c.snapshot() and c.snapshot().state=="cancelled",root)
+            assert not w.copy_result() and not w.restore_result() and not calls
+            assert copied==["PCB corrected","PCB draft","new result"]
+        finally:c.close(10);root.destroy()

@@ -95,7 +95,7 @@ class Window:
         self.dual=dual
         self.copy_sink=copy_sink if copy_sink is not None else self._clipboard_write
         root.title("CnYu OSE · 离线语音录入研究")
-        root.geometry("640x455" if live else "580x350")
+        root.geometry("640x490" if live else "580x385")
         body=ttk.Frame(root,padding=20);body.pack(fill="both",expand=True)
         ttk.Label(body,text="离线语音录入",font=("Microsoft YaHei UI",16)).pack(anchor="w")
         ttk.Label(body,text=("仅本机麦克风 · 流式+整句校正 · 不保存录音" if dual else "仅本机麦克风 · 流式识别单遍 · 不保存录音") if live else "公开样本回放 · 不使用麦克风或快捷键 · 仅手动复制结果").pack(anchor="w",pady=(4,14))
@@ -109,6 +109,7 @@ class Window:
         self.text=tk.Text(body,height=6,wrap="word",state="disabled",exportselection=False)
         # Explicit button is the sole output action. Selection stays local.
         self.text.bind("<<Copy>>",lambda event:"break")
+        self.text.bind("<<Cut>>",lambda event:"break")
         self.text.pack(fill="both",expand=True,pady=10)
         if live:
             ttk.Label(body,text="单次最多45秒；达到上限暂停录音，仍可确认或取消。").pack(anchor="w")
@@ -125,6 +126,11 @@ class Window:
         self.cancel=ttk.Button(buttons,text="取消",command=controller.cancel)
         self.copy=ttk.Button(buttons,text="复制识别结果",command=self.copy_result,state="disabled")
         for b in (self.start,self.stop,self.cancel,self.copy):b.pack(side="left",padx=(0,8))
+        self.editing=False
+        correction=ttk.Frame(body);correction.pack(fill="x",pady=(6,0))
+        self.edit=ttk.Button(correction,text="编辑结果",command=self.edit_result,state="disabled")
+        self.restore=ttk.Button(correction,text="还原原文",command=self.restore_result,state="disabled")
+        self.edit.pack(side="left",padx=(0,8));self.restore.pack(side="left")
         self.copy_status=tk.StringVar(value="")
         ttk.Label(body,textvariable=self.copy_status).pack(anchor="w",pady=(6,0))
         root.protocol("WM_DELETE_WINDOW",self.close)
@@ -178,6 +184,7 @@ class Window:
         v=self.controller.snapshot()
         if v!=self.last:
             self.copy_status.set("")
+            self.editing=False
             labels={"preparing":"正在准备本地模型（未录音）","prepared":"模型已准备，可开始录入（未录音）","idle":"等待开始","starting":"加载本地模型","recording":"识别中（回放）",
                     "ready-to-stop":"回放结束，点击停止生成最终结果","finishing":"整句校正中",
                     "cancelling":"正在取消","cancelled":"已取消","final":"最终结果","error":"识别失败，请重新开始"}
@@ -206,7 +213,12 @@ class Window:
         if self.prepare is not None:self.prepare.configure(state="disabled" if busy or self.closing else "normal")
         self.stop.configure(state="normal" if (v.state=="ready-to-stop" or self.live and v.state=="recording") and not self.closing else "disabled")
         self.cancel.configure(state="normal" if v.state in ("preparing","prepared","starting","recording","ready-to-stop","finishing") and not self.closing else "disabled")
-        self.copy.configure(state="normal" if self._copy_available(v) else "disabled")
+        available=self._copy_available(v)
+        result=self.text.get("1.0","end-1c")
+        self.copy.configure(state="normal" if available and result.strip() else "disabled",
+                            text="复制修订文本" if self.editing and result!=v.text else "复制识别结果")
+        self.edit.configure(state="normal" if available and not self.editing else "disabled")
+        self.restore.configure(state="normal" if available and self.editing else "disabled")
         if self.closing and self.controller.close():
             self.root.destroy();return
         self._refresh_timer=self.root.after(30,self.refresh)
@@ -215,20 +227,36 @@ class Window:
         return (not self.closing and v==self.last and v.state=="final"
                 and v.finals==1 and bool(v.text)
                 and (not job or not job["worker"].is_alive()))
+    def edit_result(self):
+        v=self.controller.snapshot()
+        if not self._copy_available(v):return False
+        self.editing=True
+        self.text.configure(state="normal")
+        self.text.focus_set()
+        self.copy_status.set("编辑仅影响本次复制文本，不修改原识别结果")
+        return True
+    def restore_result(self):
+        v=self.controller.snapshot()
+        if not self._copy_available(v) or not self.editing:return False
+        self.text.configure(state="normal");self.text.delete("1.0","end")
+        self.text.insert("1.0",v.text);self.text.configure(state="disabled")
+        self.editing=False;self.copy_status.set("")
+        return True
     def _clipboard_write(self,text):
         # No read, automatic copy, global hotkey or external app activation.
         self.root.clipboard_clear()
         self.root.clipboard_append(text)
     def copy_result(self):
         v=self.controller.snapshot()
-        if not self._copy_available(v) or self.text.get("1.0","end-1c")!=v.text:
-            return False
+        if not self._copy_available(v):return False
+        result=self.text.get("1.0","end-1c")
+        if not result.strip() or (not self.editing and result!=v.text):return False
         try:
-            self.copy_sink(v.text)
+            self.copy_sink(result)
         except Exception:
             self.copy_status.set("复制失败，请重试")
             return False
-        self.copy_status.set("已复制识别结果")
+        self.copy_status.set("已复制修订文本" if self.editing and result!=v.text else "已复制识别结果")
         return True
     def close(self):
         self.closing=True
