@@ -26,4 +26,4 @@ Evidence:
 - [first run](../evidence/calibrated-dpdfnet-20261226.json), SHA256 6057BEA90A26C5D3D967F2F9D33B195B348BC14EDFF0AA04F1FDAE0BC18F5588;
 - [fixed small-lag alignment repeat](../evidence/calibrated-dpdfnet-aligned-20261226.json), SHA256 7E8031E2F1EAD76F9B834F2B08CCC34DD3F10DFBD4C3E263EEAA5296F783FCB0.
 
-Reproducer `source/engine/verify_calibrated_dpdfnet.py <new D workspace evidence path> --enhance-only` for lightweight diagnostics (preflight≥8GiB +6.01GiB hard RT monitor); only omit --enhance-only in a later authorized suitable resource window, optional ASR independently gated ≥10GiB, verified original model and fresh utterance streams. No product default change and no model download. 
+Reproducer `source/engine/verify_calibrated_dpdfnet.py <new D workspace evidence path> --enhance-only` for lightweight diagnostics (preflight≥8GiB +6.01GiB hard RT monitor); only omit --enhance-only in a later authorized suitable resource window, optional ASR independently gated ≥10GiB, verified original model and fresh utterance streams. No product default change and no model download.
