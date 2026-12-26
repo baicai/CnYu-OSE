@@ -5,6 +5,9 @@ worker owns the session; GUI threads never call recognition directly.
 """
 from dataclasses import dataclass
 import queue
+import math
+import struct
+import time
 import threading
 import uuid
 from session import MAX_CHUNK, MAX_BYTES
@@ -19,6 +22,12 @@ class View:
     finals: int = 0
     error: str = ""
     final_source: str = ""
+
+@dataclass(frozen=True)
+class InputLevel:
+    percent: int = 0
+    state: str = "inactive"
+
 
 class InputController:
     def __init__(self, factory, source, queue_size=64, *, live=False, cancel_aware=False):
@@ -35,6 +44,19 @@ class InputController:
         with self.lock:
             return self.view
 
+    def input_level(self):
+        """Transient aggregate from accepted PCM only; no audio retention or VAD."""
+        with self.lock:
+            job=self.job
+            if not self.live or not job or self.view.state!="recording" or job["cancel"].is_set():
+                return InputLevel()
+            last=job["level_at"]
+            if last is None:
+                return InputLevel(state="no-frames" if time.monotonic()-job["recording_at"]>1 else "waiting")
+            if time.monotonic()-last>1:
+                return InputLevel(state="no-frames")
+            return InputLevel(job["level_percent"],"quiet" if job["quiet_bytes"]>=16000 else "signal" if job["level_percent"] else "waiting")
+
     def _view(self, **changes):
         self.view = View(**{**vars(self.view), **changes})
 
@@ -46,7 +68,8 @@ class InputController:
             job = {"id": rid, "q": queue.Queue(self.queue_size),
                    "cancel": threading.Event(), "end": threading.Event(),
                    "stop": threading.Event(), "source_done": threading.Event(),
-                   "bytes": 0, "fault": ""}
+                   "bytes": 0, "fault": "", "level_at": None, "level_percent": 0,
+                   "quiet_bytes": 0, "recording_at": 0.0}
             self.job = job
             self.view = View("starting", rid)
             job["worker"] = threading.Thread(target=self._run, args=(job,), daemon=True)
@@ -68,6 +91,13 @@ class InputController:
             try:
                 job["q"].put_nowait(pcm)
                 job["bytes"] += len(pcm)
+                if self.live:
+                    # PCM16 little-endian RMS; bounded 320 samples/frame.
+                    rms=math.sqrt(sum(sample*sample for (sample,) in struct.iter_unpack("<h",pcm))/(len(pcm)//2))
+                    db=20*math.log10(max(1.0,rms)/32768)
+                    job["level_percent"]=max(0,min(100,round((db+50)*2)))
+                    job["quiet_bytes"]=job["quiet_bytes"]+len(pcm) if db < -50 else 0
+                    job["level_at"]=time.monotonic()
                 return True
             except queue.Full:
                 job["fault"] = "capture queue overflow"
@@ -138,6 +168,7 @@ class InputController:
             with self.lock:
                 if job["cancel"].is_set():
                     return
+                job["recording_at"]=time.monotonic()
                 self._view(state="recording")
             producer = threading.Thread(target=self._source, args=(job,), daemon=True)
             producer.start()

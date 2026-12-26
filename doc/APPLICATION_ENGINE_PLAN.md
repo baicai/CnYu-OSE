@@ -110,3 +110,5 @@ Live capture at 45 seconds now closes the SDK stream exactly at the PCM budget a
 
 ### 2026-12-26 focused-window push-to-talk
 Local F8 hold/release is available in the existing microphone window. Startup release cancels, key repeat does not start a second capture, focus loss cancels, and ordinary Start/Stop remains independent. Actual Tk + injected frozen public PCM 26/26 tests passed. Physical mic/hardware acceptance remains pending; no global keys. [Report](reports/ASR-P0-Focused-hold-to-record-20261226.md).
+
+2026-12-26: existing Windows input host now includes a transient recording level meter and missing-input/device failure hints (actual Tk + injected public PCM 28/28 suites). Relative amplitude only, no second capture or recognition policy change. [Result](reports/ASR-P0-Capture-input-level-20261226.md).

@@ -95,12 +95,17 @@ class Window:
         self.dual=dual
         self.copy_sink=copy_sink if copy_sink is not None else self._clipboard_write
         root.title("CnYu OSE · 离线语音录入研究")
-        root.geometry("580x380" if live else "580x350")
+        root.geometry("580x430" if live else "580x350")
         body=ttk.Frame(root,padding=20);body.pack(fill="both",expand=True)
         ttk.Label(body,text="离线语音录入",font=("Microsoft YaHei UI",16)).pack(anchor="w")
         ttk.Label(body,text=("仅本机麦克风 · 流式+整句校正 · 不保存录音" if dual else "仅本机麦克风 · 流式识别单遍 · 不保存录音") if live else "公开样本回放 · 不使用麦克风或快捷键 · 仅手动复制结果").pack(anchor="w",pady=(4,14))
         self.status=tk.StringVar(value="等待开始")
         ttk.Label(body,textvariable=self.status).pack(anchor="w")
+        if live:
+            self.level=tk.IntVar(value=0)
+            self.level_notice=tk.StringVar(value="录音电平：未开始")
+            ttk.Label(body,textvariable=self.level_notice).pack(anchor="w",pady=(6,0))
+            ttk.Progressbar(body,variable=self.level,maximum=100,mode="determinate").pack(fill="x")
         self.text=tk.Text(body,height=6,wrap="word",state="disabled",exportselection=False)
         # Explicit button is the sole output action. Selection stays local.
         self.text.bind("<<Copy>>",lambda event:"break")
@@ -180,6 +185,17 @@ class Window:
             self.text.configure(state="normal");self.text.delete("1.0","end")
             self.text.insert("1.0",v.text);self.text.configure(state="disabled")
             self.last=v
+        if self.live:
+            meter=self.controller.input_level()
+            self.level.set(meter.percent)
+            messages={
+                "inactive":"录音电平：未采集",
+                "waiting":"录音电平：等待输入",
+                "signal":"录音电平：有输入",
+                "quiet":"录音电平：输入很低，请检查麦克风或靠近说话",
+                "no-frames":"录音电平：未收到音频，请检查录音设备",
+            }
+            self.level_notice.set("录音设备异常，请检查设备后重试" if v.state=="error" and v.error.startswith("capture") else messages[meter.state])
         busy=self.controller.job and self.controller.job["worker"].is_alive()
         self.start.configure(state="disabled" if busy or self.closing else "normal")
         self.stop.configure(state="normal" if (v.state=="ready-to-stop" or self.live and v.state=="recording") and not self.closing else "disabled")
