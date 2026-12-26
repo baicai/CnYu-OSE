@@ -51,6 +51,18 @@ def metadata(candidate=False):
     return {"sha256":expected,"metadata":entries}
 
 def ms(a,b):return round((b-a)*1000,3)
+
+def checkpoint(out,evidence):
+    out.write_text(json.dumps(evidence,indent=2),encoding="utf8")
+
+def cohort_preflight(out,evidence,cohort,check):
+    try:return check(10)
+    except RuntimeError as exc:
+        evidence["blocked_cohort"]=cohort
+        evidence["blocked_reason"]=str(exc)
+        checkpoint(out,evidence)
+        raise
+
 def main(out):
     out=require_d(out)
     assert out.is_relative_to(ROOT/"data/workspace") and not out.exists()
@@ -58,8 +70,10 @@ def main(out):
     _,items=verified_inputs(SAMPLES,include_all=True);verify_model(SAMPLES)
     rows=[]
     Base=h.Stream
+    evidence={"scope":"Actual prepared dual native Tk path with paced public 20ms PCM; worker readiness/decodes and Tk widget text update, not physical mic/display; no text/audio stored","preflight_gib":first,"encoder":metadata(),"complete":False,"rows":rows}
     for cohort,index in (("aishell",2),("ascend",0)):
-        gc.collect();floor=h.memory_floor(10)
+        gc.collect()
+        floor=cohort_preflight(out,evidence,cohort,h.memory_floor)
         row,pcm,_,ref=next(x for x in items if x[0]["cohort"]==cohort and x[0]["index"]==index)
         frames=[];consumed=[];requests=[];events=[];renders=[];clock={};sent=threading.Event()
         class ProbeStream(Base):
@@ -149,8 +163,11 @@ def main(out):
                     "preflight_gib":round(floor,3),"min_monitored_gib":round(c.monitor_low[0],3),"closed":c.close()}
             rows.append(result);print(json.dumps(result),flush=True)
         finally:c.close(30);w.close();h.Stream=Base
-        del w,root,c;gc.collect();h.memory_floor(6.01)
-    out.write_text(json.dumps({"scope":"Actual prepared dual native Tk path with paced public 20ms PCM; worker readiness/decodes and Tk widget text update, not physical mic/display; no text/audio stored","preflight_gib":first,"encoder":metadata(),"rows":rows},indent=2),encoding="utf8")
+        del w,root,c;gc.collect()
+        checkpoint(out,evidence)
+        h.memory_floor(6.01)
+    evidence["complete"]=True
+    checkpoint(out,evidence)
 if __name__=="__main__":
     if sys.argv[1:]==["--metadata"]:print(json.dumps({"incumbent":metadata(),"x_asr_existing":metadata(True)},indent=2))
     elif len(sys.argv)==2:main(Path(sys.argv[1]))
