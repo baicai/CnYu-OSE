@@ -123,3 +123,6 @@ Local F8 hold/release is available in the existing microphone window. Startup re
 
 ### 2026-12-26 explicit final text correction
 Existing Windows window supports explicit final-only edit, restore original and copy revised text, preserving the immutable model result and unique final; edits are session-local and never saved. Actual Tk synthetic fixture red/green and 35/35 isolated regression functions pass; final copy/edit button regression rechecked 2/2. No model loaded at RAM 9.79 GiB below 10 GiB gate; no accuracy or physical capture claim. [Report](reports/ASR-P0-Explicit-final-text-edit-20261226.md).
+
+### 2026-12-26 bilingual terminology context
+Exact existing X-ASR BPE/Sherpa 2.0.1 actual compatibility: 5000/5000 token IDs matched official SentencePiece, lowercase English unknown and uppercase valid. Three fixed public ASCEND rows, 2 targets/1 negative, actual same-model context A/B 7/43 MER both, 2/2 terms already caught, no extras, 6 unique finals; context no quality gain, slower first stable, no default or private vocabulary storage. [Report](reports/ASR-P0-XASR-bilingual-context-20261226.md).

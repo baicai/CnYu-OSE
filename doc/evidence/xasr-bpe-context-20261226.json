@@ -1,0 +1,113 @@
+{
+  "scope": "reference-derived targeted English phrase acceptance, 2 positives 1 negative, same existing X-ASR model and original fixed public ASCEND PCM, no audio/transcript output",
+  "terms": [
+    "BUSINESS",
+    "APPLICATIONS"
+  ],
+  "vocab_sha256": "87dc17294dc4a7b75568c14722acc16c7a4fde3221510f251061a4e2dfc84be9",
+  "cold_ms": 6540.217699992354,
+  "rows": [
+    {
+      "row": 667,
+      "audio_sha256": "2a1a75f1a57c20dd89077ef2cefa2c0fd948414196a2c2d4732d8e0c35b7e93a",
+      "arms": {
+        "base": {
+          "units": 13,
+          "edits": 1,
+          "truth_terms": 0,
+          "caught": 0,
+          "extra": 0,
+          "first_stable_ms": 694.4253999972716,
+          "finish_ms": 0.0943000050028786,
+          "clip_end_to_final_ms": 2.6919000060301457,
+          "finals": 1
+        },
+        "hot": {
+          "units": 13,
+          "edits": 1,
+          "truth_terms": 0,
+          "caught": 0,
+          "extra": 0,
+          "first_stable_ms": 1345.472199987853,
+          "finish_ms": 0.17180001304950565,
+          "clip_end_to_final_ms": 45.36570000113027,
+          "finals": 1
+        }
+      }
+    },
+    {
+      "row": 1153,
+      "audio_sha256": "77bb8feebc49cb50e22a39a951c0ccd2ea33c774583801d4e2948d78b420324b",
+      "arms": {
+        "hot": {
+          "units": 16,
+          "edits": 3,
+          "truth_terms": 1,
+          "caught": 1,
+          "extra": 0,
+          "first_stable_ms": 1192.4770999903558,
+          "finish_ms": 0.0833000085549429,
+          "clip_end_to_final_ms": 0.7914999994680372,
+          "finals": 1
+        },
+        "base": {
+          "units": 16,
+          "edits": 3,
+          "truth_terms": 1,
+          "caught": 1,
+          "extra": 0,
+          "first_stable_ms": 1174.8111999913817,
+          "finish_ms": 0.09359999967273325,
+          "clip_end_to_final_ms": 0.8472000015897763,
+          "finals": 1
+        }
+      }
+    },
+    {
+      "row": 1247,
+      "audio_sha256": "62cddb61b488fffebf2968c768269429a23d42d550d3d402ea713b8348ccd6da",
+      "arms": {
+        "base": {
+          "units": 14,
+          "edits": 3,
+          "truth_terms": 1,
+          "caught": 1,
+          "extra": 0,
+          "first_stable_ms": 1382.5359000038588,
+          "finish_ms": 0.18050000653602183,
+          "clip_end_to_final_ms": 61.01200000266527,
+          "finals": 1
+        },
+        "hot": {
+          "units": 14,
+          "edits": 3,
+          "truth_terms": 1,
+          "caught": 1,
+          "extra": 0,
+          "first_stable_ms": 1464.8329999909038,
+          "finish_ms": 0.0484000047435984,
+          "clip_end_to_final_ms": 31.865900001139202,
+          "finals": 1
+        }
+      }
+    }
+  ],
+  "preflight_gib": [
+    10.369754791259766,
+    10.593936920166016
+  ],
+  "min_gib": 10.208412170410156,
+  "peak": {
+    "peak_ws_bytes": 305872896,
+    "peak_commit_bytes": 326533120
+  },
+  "stderr_bytes": 0,
+  "sentencepiece_wheel_sha256": "4cdc7c36234fda305e85c32949c5211faaf8dd886096c7cea289ddc12a2d02de",
+  "bpe_model_sha256": "f3858eb428e082d7e89f13b0711c7a2ce195fa98dd5b80879645d346fb3e01e7",
+  "tokens_same_ids": 5000,
+  "lowercase_unknown_id": 4002,
+  "score": 1.5,
+  "active_paths": 4,
+  "decoder": "modified_beam_search",
+  "modeling_unit": "cjkchar+bpe"
+}
