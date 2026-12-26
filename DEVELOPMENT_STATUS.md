@@ -128,3 +128,5 @@ Removed 5-second fixed sleep from original live microphone session; original mod
 - 首稳定 partial 结构核查：原encoder SHA8fa764…2a9b metadata T39/shift32，官方模型以10ms特征帧并待完整chunk就绪，推断该权重首轮约≥390ms输入；实际逐阶段探针已准备，RAM 7.80<10GiB安全预检停止（未加载模型）。待资源允许再以原真实两条公开PCM验收，不改变300ms目标/稳定判据。[核证及待测脚本](doc/reports/ASR-P0-First-stable-partial-profile-pending-20261226.md)。
 
 - 首稳定 partial 实际逐阶段证据（普通话公开 PCM，仅一条）：首原生decode第21帧420ms，首次稳定第85帧1700ms，SDK 16.685ms、队列0.093ms、raw→Event0.038ms、Tk widget21.803ms。首稳定1734.194ms，0/11字错。实际证明当前模型完整窗/后续内容主导；没有软件硬等待可直接削掉1秒。第二条 RAM9.82<10GiB停止；研究脚本逐条checkpoint、34/34回归；原产品不改。[证据](doc/reports/ASR-P0-First-stable-partial-profile-pending-20261226.md)。
+
+- 低延迟因果模型候选筛选：X2原生80ms自适应token但8.86GB BF16/CUDA，不适当前Intel集显Windows；Scicom Tiny 160ms轻量ONNX有中英/普通话等混说，但初始完整窗未证<300ms、作者Mandarin CER25.5/25.6%、词尾P50 329/302ms；R2T2编码器非因果。没有适合当前端侧且能证更短初窗的成熟候选，未下载/启动新模型，不替换正式。[官方固定资产及筛选证据](doc/reports/ASR-P0-Causal-low-latency-candidate-screen-20261226.md)。
