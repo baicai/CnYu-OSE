@@ -130,3 +130,5 @@ Removed 5-second fixed sleep from original live microphone session; original mod
 - 首稳定 partial 实际逐阶段证据（普通话公开 PCM，仅一条）：首原生decode第21帧420ms，首次稳定第85帧1700ms，SDK 16.685ms、队列0.093ms、raw→Event0.038ms、Tk widget21.803ms。首稳定1734.194ms，0/11字错。实际证明当前模型完整窗/后续内容主导；没有软件硬等待可直接削掉1秒。第二条 RAM9.82<10GiB停止；研究脚本逐条checkpoint、34/34回归；原产品不改。[证据](doc/reports/ASR-P0-First-stable-partial-profile-pending-20261226.md)。
 
 - 低延迟因果模型候选筛选：X2原生80ms自适应token但8.86GB BF16/CUDA，不适当前Intel集显Windows；Scicom Tiny 160ms轻量ONNX有中英/普通话等混说，但初始完整窗未证<300ms、作者Mandarin CER25.5/25.6%、词尾P50 329/302ms；R2T2编码器非因果。没有适合当前端侧且能证更短初窗的成熟候选，未下载/启动新模型，不替换正式。[官方固定资产及筛选证据](doc/reports/ASR-P0-Causal-low-latency-candidate-screen-20261226.md)。
+
+- DPDFNet环境增强固定公开普通话+非音乐合成0/10dB噪声及干净控制：原真实SDK20ms块P95 3.38–3.56ms、输入输出74,672样本/零削波，峰值104.6MB WS/115.7MB commit；未证明波形改善，固定79样本小偏移后仍有残余相位/时间疑点，不能把波形指标当感知/ASR结论。独立ASR预检9.99<10GiB停止，校准复跑明确只增强，不改原默认。详见[精确结果与方法](doc/reports/ASR-P0-Calibrated-noise-DPDFNet-20261226.md)。

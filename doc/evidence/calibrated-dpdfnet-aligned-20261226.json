@@ -1,0 +1,182 @@
+{
+  "asr_requested": false,
+  "scope": "Frozen public AISHELL idx2 with deterministic synthetic non-musical additive noise; calibrated full-clip SNR, original clean reference; existing DPDFNet streaming SDK; optional same original Zipformer research stream, no physical device/audio/transcript persisted",
+  "model_sha256": "debaf0e8893479fca91b8b4c1eae8db195aa8980ccc9012f5809fde2b738151a",
+  "sdk": "2.0.1",
+  "fixture_sha256": "40d9795f338fe65596f77daf8dac2474231764ad2b8b4d708c03b544adf36680",
+  "seed": 20261226,
+  "numpy": "2.5.1",
+  "sample_rate": 16000,
+  "frame_samples": 320,
+  "cases": [
+    {
+      "target_snr_db": null,
+      "scale": 1.0,
+      "input_samples": 74672,
+      "output_samples": 74672,
+      "input_metrics": {
+        "snr_db": 266.74382530688854,
+        "si_sdr_db": 266.74382530688854,
+        "projection_gain": 1.0,
+        "rms_gain_db": 0.0,
+        "peak": 0.144378662109375
+      },
+      "output_metrics": {
+        "snr_db": -3.3497059006183743,
+        "si_sdr_db": -20.372775329281122,
+        "projection_gain": -0.09412969281155475,
+        "rms_gain_db": -0.11301642621003827,
+        "peak": 0.14764404296875
+      },
+      "snr_improvement_db": -270.0935312075069,
+      "si_sdr_improvement_db": -287.11660063616966,
+      "raw_clipped_samples": 0,
+      "enhanced_saturated_samples": 0,
+      "cross_correlation_lag_samples": 79,
+      "alignment_overlap_samples": 74593,
+      "aligned_input_metrics": {
+        "snr_db": 266.7484218538626,
+        "si_sdr_db": 266.7484218538626,
+        "projection_gain": 1.0,
+        "rms_gain_db": 0.0,
+        "peak": 0.144378662109375
+      },
+      "aligned_output_metrics": {
+        "snr_db": -1.6874087700323315,
+        "si_sdr_db": -11.649792843696304,
+        "projection_gain": 0.24974324876360068,
+        "rms_gain_db": -0.1130158784500575,
+        "peak": 0.14764404296875
+      },
+      "aligned_clean_input_exact": true,
+      "aligned_snr_improvement_db": null,
+      "aligned_si_sdr_improvement_db": null,
+      "cold_ms": 94.08029999758583,
+      "first_output": {
+        "input_pcm_samples": 320,
+        "wall_ms": 24.14850000059232
+      },
+      "compute_ms": 583.6643000366166,
+      "flush_ms": 2.3101999977370724,
+      "chunk_compute_p95_ms": 3.3811849971243646,
+      "wall_ms": 4669.798800008721
+    },
+    {
+      "target_snr_db": 10,
+      "scale": 1.0,
+      "input_samples": 74672,
+      "output_samples": 74672,
+      "input_metrics": {
+        "snr_db": 10.000026199123154,
+        "si_sdr_db": 10.007643207526872,
+        "projection_gain": 1.0008735066779666,
+        "rms_gain_db": 0.42081644091401527,
+        "peak": 0.144683837890625
+      },
+      "output_metrics": {
+        "snr_db": -3.3529140583700863,
+        "si_sdr_db": -20.28517666716906,
+        "projection_gain": -0.09506199751073977,
+        "rms_gain_db": -0.1142045648524965,
+        "peak": 0.14556884765625
+      },
+      "snr_improvement_db": -13.35294025749324,
+      "si_sdr_improvement_db": -30.292819874695933,
+      "raw_clipped_samples": 0,
+      "enhanced_saturated_samples": 0,
+      "cross_correlation_lag_samples": 79,
+      "alignment_overlap_samples": 74593,
+      "aligned_input_metrics": {
+        "snr_db": 10.003225597672591,
+        "si_sdr_db": 10.010833835582329,
+        "projection_gain": 1.0008725020268703,
+        "rms_gain_db": 0.4205182255785814,
+        "peak": 0.144683837890625
+      },
+      "aligned_output_metrics": {
+        "snr_db": -1.6795875054894374,
+        "si_sdr_db": -11.604263324172566,
+        "projection_gain": 0.25093681283924163,
+        "rms_gain_db": -0.11420401709251513,
+        "peak": 0.14556884765625
+      },
+      "aligned_clean_input_exact": false,
+      "aligned_snr_improvement_db": -11.682813103162028,
+      "aligned_si_sdr_improvement_db": -21.615097159754896,
+      "cold_ms": 78.56010000978131,
+      "first_output": {
+        "input_pcm_samples": 320,
+        "wall_ms": 23.853399994550273
+      },
+      "compute_ms": 593.207999918377,
+      "flush_ms": 2.479899994796142,
+      "chunk_compute_p95_ms": 3.4052950039040297,
+      "wall_ms": 4669.974199990975
+    },
+    {
+      "target_snr_db": 0,
+      "scale": 1.0,
+      "input_samples": 74672,
+      "output_samples": 74672,
+      "input_metrics": {
+        "snr_db": -1.1367207758949016e-05,
+        "si_sdr_db": 0.023991087789420003,
+        "projection_gain": 1.002763377729596,
+        "rms_gain_db": 3.0222902701431757,
+        "peak": 0.158172607421875
+      },
+      "output_metrics": {
+        "snr_db": -3.2882426447404383,
+        "si_sdr_db": -19.538554791514603,
+        "projection_gain": -0.10113292688452011,
+        "rms_gain_db": -0.3155623036382788,
+        "peak": 0.138031005859375
+      },
+      "snr_improvement_db": -3.288231277532679,
+      "si_sdr_improvement_db": -19.56254587930402,
+      "raw_clipped_samples": 0,
+      "enhanced_saturated_samples": 0,
+      "cross_correlation_lag_samples": 79,
+      "alignment_overlap_samples": 74593,
+      "aligned_input_metrics": {
+        "snr_db": 0.003189500486445338,
+        "si_sdr_db": 0.027164393842585396,
+        "projection_gain": 1.0027602017939599,
+        "rms_gain_db": 3.020680779543553,
+        "peak": 0.158172607421875
+      },
+      "aligned_output_metrics": {
+        "snr_db": -1.533662955824495,
+        "si_sdr_db": -11.305165768174668,
+        "projection_gain": 0.25319364993314203,
+        "rms_gain_db": -0.31556175587829743,
+        "peak": 0.138031005859375
+      },
+      "aligned_clean_input_exact": false,
+      "aligned_snr_improvement_db": -1.5368524563109403,
+      "aligned_si_sdr_improvement_db": -11.332330162017254,
+      "cold_ms": 92.72010000131559,
+      "first_output": {
+        "input_pcm_samples": 320,
+        "wall_ms": 23.516999994171783
+      },
+      "compute_ms": 618.4222999727353,
+      "flush_ms": 5.073899999842979,
+      "chunk_compute_p95_ms": 3.557515002466971,
+      "wall_ms": 4672.955000001821
+    }
+  ],
+  "asr_complete": false,
+  "fixed_alignment_from_clean_samples": 79,
+  "alignment_policy": "same clean-control lag for all cases; retain original-clock metrics and compare identical overlap",
+  "enhancement_complete": true,
+  "asr_blocked": "enhancement-only repeat for corrected alignment; ASR preflight not retried",
+  "preflight_gib": 10.04931640625,
+  "min_gib": 9.975982666015625,
+  "peak": {
+    "peak_ws_bytes": 104607744,
+    "peak_commit_bytes": 115695616
+  },
+  "worker_exit": 0,
+  "guard_hard_stop_gib": 6.01
+}

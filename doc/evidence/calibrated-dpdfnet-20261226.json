@@ -1,0 +1,125 @@
+{
+  "scope": "Frozen public AISHELL idx2 with deterministic synthetic non-musical additive noise; calibrated full-clip SNR, original clean reference; existing DPDFNet streaming SDK; optional same original Zipformer research stream, no physical device/audio/transcript persisted",
+  "model_sha256": "debaf0e8893479fca91b8b4c1eae8db195aa8980ccc9012f5809fde2b738151a",
+  "sdk": "2.0.1",
+  "fixture_sha256": "40d9795f338fe65596f77daf8dac2474231764ad2b8b4d708c03b544adf36680",
+  "seed": 20261226,
+  "numpy": "2.5.1",
+  "sample_rate": 16000,
+  "frame_samples": 320,
+  "cases": [
+    {
+      "target_snr_db": null,
+      "scale": 1.0,
+      "input_samples": 74672,
+      "output_samples": 74672,
+      "input_metrics": {
+        "snr_db": 266.74382530688854,
+        "si_sdr_db": 266.74382530688854,
+        "projection_gain": 1.0,
+        "rms_gain_db": 0.0,
+        "peak": 0.144378662109375
+      },
+      "output_metrics": {
+        "snr_db": -3.3497059006183743,
+        "si_sdr_db": -20.372775329281122,
+        "projection_gain": -0.09412969281155475,
+        "rms_gain_db": -0.11301642621003827,
+        "peak": 0.14764404296875
+      },
+      "snr_improvement_db": -270.0935312075069,
+      "si_sdr_improvement_db": -287.11660063616966,
+      "raw_clipped_samples": 0,
+      "enhanced_saturated_samples": 0,
+      "cross_correlation_lag_samples": 79,
+      "cold_ms": 113.56539999542292,
+      "first_output": {
+        "input_pcm_samples": 320,
+        "wall_ms": 26.030599998193793
+      },
+      "compute_ms": 591.539399974863,
+      "flush_ms": 2.374900010181591,
+      "chunk_compute_p95_ms": 3.749389995937235,
+      "wall_ms": 4670.29989999719
+    },
+    {
+      "target_snr_db": 10,
+      "scale": 1.0,
+      "input_samples": 74672,
+      "output_samples": 74672,
+      "input_metrics": {
+        "snr_db": 10.000026199123154,
+        "si_sdr_db": 10.007643207526872,
+        "projection_gain": 1.0008735066779666,
+        "rms_gain_db": 0.42081644091401527,
+        "peak": 0.144683837890625
+      },
+      "output_metrics": {
+        "snr_db": -3.3529140583700863,
+        "si_sdr_db": -20.28517666716906,
+        "projection_gain": -0.09506199751073977,
+        "rms_gain_db": -0.1142045648524965,
+        "peak": 0.14556884765625
+      },
+      "snr_improvement_db": -13.35294025749324,
+      "si_sdr_improvement_db": -30.292819874695933,
+      "raw_clipped_samples": 0,
+      "enhanced_saturated_samples": 0,
+      "cross_correlation_lag_samples": 79,
+      "cold_ms": 92.5853999942774,
+      "first_output": {
+        "input_pcm_samples": 320,
+        "wall_ms": 24.566399995819665
+      },
+      "compute_ms": 622.4044000409776,
+      "flush_ms": 2.907800007960759,
+      "chunk_compute_p95_ms": 3.5797050019027665,
+      "wall_ms": 4670.275099997525
+    },
+    {
+      "target_snr_db": 0,
+      "scale": 1.0,
+      "input_samples": 74672,
+      "output_samples": 74672,
+      "input_metrics": {
+        "snr_db": -1.1367207758949016e-05,
+        "si_sdr_db": 0.023991087789420003,
+        "projection_gain": 1.002763377729596,
+        "rms_gain_db": 3.0222902701431757,
+        "peak": 0.158172607421875
+      },
+      "output_metrics": {
+        "snr_db": -3.2882426447404383,
+        "si_sdr_db": -19.538554791514603,
+        "projection_gain": -0.10113292688452011,
+        "rms_gain_db": -0.3155623036382788,
+        "peak": 0.138031005859375
+      },
+      "snr_improvement_db": -3.288231277532679,
+      "si_sdr_improvement_db": -19.56254587930402,
+      "raw_clipped_samples": 0,
+      "enhanced_saturated_samples": 0,
+      "cross_correlation_lag_samples": 79,
+      "cold_ms": 64.87709999782965,
+      "first_output": {
+        "input_pcm_samples": 320,
+        "wall_ms": 24.496099998941645
+      },
+      "compute_ms": 617.2094000503421,
+      "flush_ms": 2.305700007127598,
+      "chunk_compute_p95_ms": 3.7220400008664,
+      "wall_ms": 4669.879299995955
+    }
+  ],
+  "asr_complete": false,
+  "enhancement_complete": true,
+  "asr_blocked": "research RAM floor 9.99 of 10 GiB",
+  "preflight_gib": 10.121131896972656,
+  "min_gib": 9.93109130859375,
+  "peak": {
+    "peak_ws_bytes": 104083456,
+    "peak_commit_bytes": 115228672
+  },
+  "worker_exit": 0,
+  "guard_hard_stop_gib": 6.01
+}
