@@ -109,7 +109,13 @@ def arm(stage,mode):
             if w._refresh_timer is not None:root.after_cancel(w._refresh_timer)
             root.destroy()
         except tk.TclError:pass
-    assert c.close(1)
+    # WarmRuntime.close intentionally returns False while its actual model
+    # disposal thread is still running; wait for real disposal, not a flag reset.
+    deadline=time.monotonic()+30
+    while not c.close(1):
+        if time.monotonic()>=deadline:raise RuntimeError("bounded actual model disposal wait")
+        time.sleep(.05)
+    assert not c.warm_runtime.warm and not c.warm_runtime.disposing
     (stage/(mode+'.json')).write_text(json.dumps(result,indent=2),encoding='utf8')
 
 
