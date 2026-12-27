@@ -137,7 +137,7 @@ class Window:
         ttk.Label(body,textvariable=self.copy_status).pack(anchor="w",pady=(6,0))
         root.protocol("WM_DELETE_WINDOW",self.close)
         self.last=None;self.closing=False
-        self._hold_key_down=False;self._hold_request=None;self._refresh_timer=None
+        self._hold_key_down=False;self._hold_request=None;self._withdrawn_request=None;self._refresh_timer=None
         if live:
             root.bind("<KeyPress-F8>",self.press_to_record,add="+")
             root.bind("<KeyRelease-F8>",self.release_to_finish,add="+")
@@ -151,30 +151,38 @@ class Window:
         self._hold_key_down=True
         if not self.closing and self.controller.start():
             self._hold_request=self.controller.snapshot().request_id
+            self._withdrawn_request=None
             self.hold_notice.set("请保持按住 F8，等待录音就绪后说话。")
         return "break"
     def release_to_finish(self,event=None):
         self._hold_key_down=False
         rid=self._hold_request;self._hold_request=None
-        view=self.controller.snapshot()
-        if not self.closing and rid and rid==view.request_id:
-            if view.state in ("recording","ready-to-stop"):
-                self.controller.stop()
+        if not self.closing and rid:
+            result=self.controller.release_hold(rid)
+            if result=="finish":
                 self.hold_notice.set("已松开 F8，正在确认本次结果。")
-            elif view.state=="starting":
-                # Do not start capturing after the physical gesture ended.
-                self.controller.cancel()
-                self.hold_notice.set("加载尚未完成，已取消；本次不产生识别结果。")
+            elif result=="withdrawn":
+                self._withdrawn_request=rid
+                self.hold_notice.set("已取消本次录音，模型继续准备；准备好后重新按住 F8。")
+            elif result=="cancelled":
+                self.hold_notice.set("启动尚未完成，已取消；本次不会产生识别结果。")
         return "break"
     def _hold_focus_out(self,event=None):
         # Tk also emits FocusOut when focus moves between own child controls.
         # Check the settled focus on the next idle before cancelling.
-        if self._hold_request:
+        if self._hold_request or self._withdrawn_request:
             self.root.after_idle(self._cancel_if_focus_lost)
     def _cancel_if_focus_lost(self):
-        if self.closing or not self._hold_request:return
+        if self.closing or not (self._hold_request or self._withdrawn_request):return
         focus=self.root.focus_get()
         if focus is not None and focus.winfo_toplevel()==self.root:return
+        if self._withdrawn_request and not self._hold_request:
+            rid=self._withdrawn_request;self._withdrawn_request=None
+            view=self.controller.snapshot()
+            if rid==view.request_id and view.state in ("preparing","prepared"):
+                self.controller.cancel()
+                self.hold_notice.set("已离开窗口，准备已取消。")
+            return
         rid=self._hold_request;self._hold_request=None
         if rid==self.controller.snapshot().request_id:
             self.controller.cancel()
@@ -184,6 +192,8 @@ class Window:
 
     def refresh(self):
         v=self.controller.snapshot()
+        if self._withdrawn_request and (v.request_id!=self._withdrawn_request or v.state not in ("preparing","prepared")):
+            self._withdrawn_request=None
         if v!=self.last:
             self.copy_status.set("")
             self.editing=False
@@ -271,7 +281,7 @@ class Window:
         return True
     def close(self):
         self.closing=True
-        self._hold_request=None
+        self._hold_request=None;self._withdrawn_request=None;self._withdrawn_request=None
         if self._refresh_timer is not None:
             self.root.after_cancel(self._refresh_timer)
             self._refresh_timer=None

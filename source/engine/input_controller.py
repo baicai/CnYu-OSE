@@ -90,6 +90,26 @@ class InputController:
                 return True
             return self._start(prepare=False)
 
+    def release_hold(self, rid):
+        """Atomically end this F8 intent; never start capture after release.
+
+        A product prewarm may continue without the mic. Ordinary Cancel still
+        cancels the whole worker, and research controllers retain old semantics.
+        """
+        with self.lock:
+            if self.closed or not self.job or self.job["id"]!=rid:
+                return None
+            if self.view.state in ("recording", "ready-to-stop"):
+                return "finish" if self.stop() else None
+            if self.view.state!="starting":
+                return None
+            if self.start_during_prepare and self.prepare_guard is not None:
+                self.job["capture"].clear()
+                self.job["prepared"]=True
+                self._view(state="prepared" if self.job["prepared_ready"] else "preparing")
+                return "withdrawn"
+            return "cancelled" if self.cancel() else None
+
     def _start(self, *, prepare):
         with self.lock:
             if self.closed or (self.job and self.job["worker"].is_alive()):
@@ -98,9 +118,10 @@ class InputController:
             job = {"id": rid, "q": queue.Queue(self.queue_size),
                    "cancel": threading.Event(), "end": threading.Event(),
                    "stop": threading.Event(), "source_done": threading.Event(), "stop_at": None,
-                   "prepared": prepare, "capture": threading.Event(),
+                   "prepared": prepare, "prepared_ready": False, "capture": threading.Event(),
                    "bytes": 0, "fault": "", "level_at": None, "level_percent": 0,
                    "quiet_bytes": 0, "recording_at": 0.0}
+            if not prepare:job["capture"].set()
             self.job = job
             self.view = View("preparing" if prepare else "starting", rid)
             job["worker"] = threading.Thread(target=self._run, args=(job,), daemon=True)
@@ -137,6 +158,7 @@ class InputController:
 
     def _source(self, job):
         try:
+            if job["cancel"].is_set() or job["stop"].is_set():return
             if self.live:
                 self.source(job["id"], self.callback, job["cancel"], job["stop"])
             else:
@@ -199,21 +221,31 @@ class InputController:
                 return
             for e in session.start():
                 self._event(job, e)
-            if job["prepared"]:
+            # Product cold Start and explicitly prepared Start use the same
+            # capture-intent gate, so a short F8 gesture can withdraw even if
+            # model construction is still in progress. Read intent and commit
+            # recording under one lock; a wake from Event.wait isn't authority.
+            if job["prepared"] or self.start_during_prepare and self.prepare_guard is not None:
                 deadline=time.monotonic()+self.prepare_seconds
                 with self.lock:
                     if job["cancel"].is_set():return
-                    if not job["capture"].is_set(): self._view(state="prepared")
-                while not job["cancel"].is_set():
+                    job["prepared_ready"]=True
+                    if not job["capture"].is_set():self._view(state="prepared")
+                while True:
                     self.prepare_guard()
-                    if time.monotonic()>=deadline:return
-                    if job["capture"].wait(.05):break
-                self.prepare_guard()
-            with self.lock:
-                if job["cancel"].is_set():
-                    return
-                job["recording_at"]=time.monotonic()
-                self._view(state="recording")
+                    with self.lock:
+                        if job["cancel"].is_set():return
+                        if time.monotonic()>=deadline:return
+                        if job["capture"].is_set():
+                            job["recording_at"]=time.monotonic()
+                            self._view(state="recording")
+                            break
+                    job["capture"].wait(.05)
+            else:
+                with self.lock:
+                    if job["cancel"].is_set():return
+                    job["recording_at"]=time.monotonic()
+                    self._view(state="recording")
             producer = threading.Thread(target=self._source, args=(job,), daemon=True)
             producer.start()
             while not job["cancel"].is_set():

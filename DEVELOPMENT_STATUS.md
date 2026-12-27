@@ -146,3 +146,6 @@ Actual Windows Tk and injected PortAudio close red/green: a late source can no l
 
 ### 2026-12-27 native WeNet dynamic streaming chunk research
 Actual pinned CPU WeNet AISHELL2 INT8 49.88MB with Sherpa 2.0.1, default16/4 vs supported dynamic4/16: decoder PCM700→220ms; same four public clips, stable partial all improved vs own default but all still >300ms (545.78–1186.14ms), same Mandarin1/27 mixed10/30 edits, worse than existing default0/27,8/30. Eight unique finals, guarded work completed; no product change, commercial rights not cleared. [Report](doc/reports/ASR-P0-WeNet-dynamic-chunk-20261227.md).
+
+### 2026-12-28 F8 early release prewarm intent (candidate)
+Original local Tk red: early F8 release cancelled the loading worker. New product controller atomically withdraws only capture intent, preserves bounded prewarm, starts no microphone until new explicit F8/Start; explicit Cancel/focus/close/memory still releases. Actual Tk and existing 48 unit regressions PASS, exact old-state red. Pinned real model/PCM comparison script prepared but **not run** (commit memory below guard); no measured speed or physical device acceptance claim. [Report](doc/reports/ASR-P2-F8-intent-prewarm-20261228.md).
