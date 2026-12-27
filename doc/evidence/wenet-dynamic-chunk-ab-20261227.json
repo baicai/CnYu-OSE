@@ -1,0 +1,217 @@
+{
+  "scope": "exact existing four public PCM, native same streaming weight default16/left4 vs chunk4/left16; no real microphone, no model or product default changes",
+  "arms": [
+    {
+      "chunk_size": 16,
+      "left_chunks": 4,
+      "sdk": "2.0.1",
+      "model_sha256": "b5bfb4a559b3efa80ff973b55989d897b617ebc533e31ff5c05974fed0103a4d",
+      "metadata": {
+        "onnx.infer": "onnxruntime.quant",
+        "model_type": "wenet_ctc",
+        "version": "1",
+        "model_author": "wenet",
+        "comment": "streaming",
+        "url": "https://wenet.org.cn/downloads?models=wenet&version=aishell_u2pp_conformer_exp.tar.gz",
+        "chunk_size": "16",
+        "left_chunks": "4",
+        "head": "4",
+        "num_blocks": "12",
+        "output_size": "256",
+        "cnn_module_kernel": "8",
+        "right_context": "6",
+        "subsampling_factor": "4",
+        "vocab_size": "5235"
+      },
+      "model_load_ms": 288.3138000033796,
+      "results": [
+        {
+          "cohort": "aishell-stratified-20261224",
+          "row": 358,
+          "fixture_sha256": "ab51c312c06c8769a675ddb7aed31d91b439f427e3f19334d8af0a4ad06ce177",
+          "units": 17,
+          "edits": 1,
+          "first_decode_pcm_ms": 700,
+          "first_nonempty_ms": 1354.848100017989,
+          "first_stable_ms": 1354.848100017989,
+          "decode_compute_rtf": 0.021924585409607268,
+          "finish_to_final_ms": 0.03589998232200742,
+          "clip_end_to_final_ms": 9.36050000553923,
+          "partial_events": 7,
+          "finals": 1
+        },
+        {
+          "cohort": "aishell-stratified-20261224",
+          "row": 1076,
+          "fixture_sha256": "31beabae21bfe78e5d853d64cfde90b90d888a691b925eb7d8f8f5aa8ce8bd6e",
+          "units": 10,
+          "edits": 0,
+          "first_decode_pcm_ms": 700,
+          "first_nonempty_ms": 1352.028799999971,
+          "first_stable_ms": 1352.028799999971,
+          "decode_compute_rtf": 0.021031016432162788,
+          "finish_to_final_ms": 0.0824000162538141,
+          "clip_end_to_final_ms": 0.6328000118953625,
+          "partial_events": 5,
+          "finals": 1
+        },
+        {
+          "cohort": "ascend-mixed-20261224",
+          "row": 667,
+          "fixture_sha256": "2a1a75f1a57c20dd89077ef2cefa2c0fd948414196a2c2d4732d8e0c35b7e93a",
+          "units": 13,
+          "edits": 4,
+          "first_decode_pcm_ms": 700,
+          "first_nonempty_ms": 714.5245999854524,
+          "first_stable_ms": 714.5245999854524,
+          "decode_compute_rtf": 0.019755745604031785,
+          "finish_to_final_ms": 0.026399997295811772,
+          "clip_end_to_final_ms": 0.6047000037510131,
+          "partial_events": 6,
+          "finals": 1
+        },
+        {
+          "cohort": "ascend-mixed-20261224",
+          "row": 748,
+          "fixture_sha256": "db649e263cad3e365ae184c20151b109ddd3f94083dfdd09982077b86270d39e",
+          "units": 17,
+          "edits": 6,
+          "first_decode_pcm_ms": 700,
+          "first_nonempty_ms": 709.6422000031453,
+          "first_stable_ms": 709.6422000031453,
+          "decode_compute_rtf": 0.015273993708919617,
+          "finish_to_final_ms": 0.04539999645203352,
+          "clip_end_to_final_ms": 0.846000002929781,
+          "partial_events": 4,
+          "finals": 1
+        }
+      ],
+      "preflight_physical_commit_gib": [
+        [
+          12.045345306396484,
+          10.608200073242188
+        ],
+        [
+          12.066638946533203,
+          10.626178741455078
+        ]
+      ],
+      "min_physical_commit_gib": [
+        11.850276947021484,
+        10.311431884765625
+      ],
+      "resources": {
+        "peak_ws_bytes": 139862016,
+        "peak_commit_bytes": 158343168
+      },
+      "stderr_bytes": 0,
+      "worker_exit": 0
+    },
+    {
+      "chunk_size": 4,
+      "left_chunks": 16,
+      "sdk": "2.0.1",
+      "model_sha256": "b5bfb4a559b3efa80ff973b55989d897b617ebc533e31ff5c05974fed0103a4d",
+      "metadata": {
+        "onnx.infer": "onnxruntime.quant",
+        "model_type": "wenet_ctc",
+        "version": "1",
+        "model_author": "wenet",
+        "comment": "streaming",
+        "url": "https://wenet.org.cn/downloads?models=wenet&version=aishell_u2pp_conformer_exp.tar.gz",
+        "chunk_size": "16",
+        "left_chunks": "4",
+        "head": "4",
+        "num_blocks": "12",
+        "output_size": "256",
+        "cnn_module_kernel": "8",
+        "right_context": "6",
+        "subsampling_factor": "4",
+        "vocab_size": "5235"
+      },
+      "model_load_ms": 403.4594999975525,
+      "results": [
+        {
+          "cohort": "aishell-stratified-20261224",
+          "row": 358,
+          "fixture_sha256": "ab51c312c06c8769a675ddb7aed31d91b439f427e3f19334d8af0a4ad06ce177",
+          "units": 17,
+          "edits": 1,
+          "first_decode_pcm_ms": 220,
+          "first_nonempty_ms": 1027.6838000281714,
+          "first_stable_ms": 1027.6838000281714,
+          "decode_compute_rtf": 0.03731153542055032,
+          "finish_to_final_ms": 7.0398999960161746,
+          "clip_end_to_final_ms": 7.550900021567664,
+          "partial_events": 17,
+          "finals": 1
+        },
+        {
+          "cohort": "aishell-stratified-20261224",
+          "row": 1076,
+          "fixture_sha256": "31beabae21bfe78e5d853d64cfde90b90d888a691b925eb7d8f8f5aa8ce8bd6e",
+          "units": 10,
+          "edits": 0,
+          "first_decode_pcm_ms": 220,
+          "first_nonempty_ms": 1186.1395000014454,
+          "first_stable_ms": 1186.1395000014454,
+          "decode_compute_rtf": 0.03702035374324825,
+          "finish_to_final_ms": 0.028499984182417393,
+          "clip_end_to_final_ms": 0.3366999982388208,
+          "partial_events": 10,
+          "finals": 1
+        },
+        {
+          "cohort": "ascend-mixed-20261224",
+          "row": 667,
+          "fixture_sha256": "2a1a75f1a57c20dd89077ef2cefa2c0fd948414196a2c2d4732d8e0c35b7e93a",
+          "units": 13,
+          "edits": 4,
+          "first_decode_pcm_ms": 220,
+          "first_nonempty_ms": 545.7789000065532,
+          "first_stable_ms": 545.7789000065532,
+          "decode_compute_rtf": 0.03578260967563102,
+          "finish_to_final_ms": 0.04610000178217888,
+          "clip_end_to_final_ms": 0.49060000805223325,
+          "partial_events": 13,
+          "finals": 1
+        },
+        {
+          "cohort": "ascend-mixed-20261224",
+          "row": 748,
+          "fixture_sha256": "db649e263cad3e365ae184c20151b109ddd3f94083dfdd09982077b86270d39e",
+          "units": 17,
+          "edits": 6,
+          "first_decode_pcm_ms": 220,
+          "first_nonempty_ms": 550.6215000059456,
+          "first_stable_ms": 550.6215000059456,
+          "decode_compute_rtf": 0.0413117924344187,
+          "finish_to_final_ms": 0.030899973353371024,
+          "clip_end_to_final_ms": 0.6990999903062622,
+          "partial_events": 14,
+          "finals": 1
+        }
+      ],
+      "preflight_physical_commit_gib": [
+        [
+          12.043716430664062,
+          10.584583282470703
+        ],
+        [
+          12.03201675415039,
+          10.58251953125
+        ]
+      ],
+      "min_physical_commit_gib": [
+        11.26055908203125,
+        9.769405364990234
+      ],
+      "resources": {
+        "peak_ws_bytes": 136953856,
+        "peak_commit_bytes": 157376512
+      },
+      "stderr_bytes": 0,
+      "worker_exit": 0
+    }
+  ]
+}
