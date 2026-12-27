@@ -117,10 +117,12 @@ class Window:
             ttk.Label(body,textvariable=self.hold_notice).pack(anchor="w")
         buttons=ttk.Frame(body);buttons.pack(fill="x")
         self.prepare=None
+        self.warm_notice=None
         if live and controller.prepare_guard is not None:
             self.prepare=ttk.Button(buttons,text="准备识别",command=controller.prepare)
             self.prepare.pack(side="left",padx=(0,8))
-            ttk.Label(body,text="可先准备模型（不采集麦克风）；60秒内开始录入，取消或超时后释放。").pack(anchor="w",pady=(6,0))
+            self.warm_notice=tk.StringVar(value="加载模型不采集麦克风。")
+            ttk.Label(body,textvariable=self.warm_notice).pack(anchor="w",pady=(6,0))
         self.start=ttk.Button(buttons,text="开始",command=controller.start)
         self.stop=ttk.Button(buttons,text="停止并确认结果",command=controller.stop)
         self.cancel=ttk.Button(buttons,text="取消",command=controller.cancel)
@@ -201,6 +203,11 @@ class Window:
             self.text.configure(state="normal");self.text.delete("1.0","end")
             self.text.insert("1.0",v.text);self.text.configure(state="disabled")
             self.last=v
+        if self.warm_notice is not None:
+            pool=getattr(self.controller,"warm_runtime",None)
+            if pool:
+                self.warm_notice.set("模型已驻留，可快速开始；空闲3分钟或内存不足自动释放。" if pool.warm else "准备模型不采集麦克风；点击开始或按住 F8 才开始录音。")
+            else:self.warm_notice.set("手动准备模型，不采集麦克风；60秒内开始录入。")
         if self.live:
             meter=self.controller.input_level()
             self.level.set(meter.percent)
@@ -213,7 +220,7 @@ class Window:
             }
             self.level_notice.set("录音设备异常，请检查设备后重试" if v.state=="error" and v.error.startswith("capture") else messages[meter.state])
         busy=self.controller.job and self.controller.job["worker"].is_alive()
-        self.start.configure(state="disabled" if (busy and v.state!="prepared") or self.closing else "normal")
+        self.start.configure(state="disabled" if (busy and v.state!="prepared" and not (v.state=="preparing" and self.controller.start_during_prepare)) or self.closing else "normal")
         if self.prepare is not None:self.prepare.configure(state="disabled" if busy or self.closing else "normal")
         self.stop.configure(state="normal" if (v.state=="ready-to-stop" or self.live and v.state=="recording") and not self.closing else "disabled")
         self.cancel.configure(state="normal" if v.state in ("preparing","prepared","starting","recording","ready-to-stop","finishing") and not self.closing else "disabled")

@@ -141,3 +141,5 @@ Exact existing X-ASR BPE/Sherpa 2.0.1 actual compatibility: 5000/5000 token IDs 
 
 ### 2026-12-27 capture release ownership
 Actual Windows Tk and injected PortAudio close red/green: a late source can no longer retire capture ownership at 2s; pending release blocks new Start/Prepare/Copy and successful close, Stop preserves accepted PCM, Cancel discards and releases models, true release permits next capture. 36/36 isolated tests, no actual microphone/model. [Report](doc/reports/ASR-P2-Capture-release-ownership-20261227.md).
+
+- 2026-12-27：实际录入窗口启动延迟修复。进入后自动准备模型（不采麦），成功结果后保留流式/校正模型最多180秒空闲、低内存释放，下一条新会话复用。固定公开PCM/Tk实测冷2.13s单遍、双遍3.83–16.95s；暖态输入源调用0.31–4.36ms，双遍两条冷暖文本哈希一致。真实设备开流仍待用户验收。[报告](doc/reports/ASR-P2-microphone-warm-start-20261227.md)。

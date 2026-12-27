@@ -35,13 +35,15 @@ class StartupCancelled(Exception):
 
 
 class InputController:
-    def __init__(self, factory, source, queue_size=64, *, live=False, cancel_aware=False, prepare_guard=None, prepare_seconds=60):
+    def __init__(self, factory, source, queue_size=64, *, live=False, cancel_aware=False, prepare_guard=None, prepare_seconds=60, start_during_prepare=False, idle_close=None):
         self.factory, self.source = factory, source
         self.queue_size = queue_size
         self.live = live
         self.cancel_aware = cancel_aware
         self.prepare_guard = prepare_guard
         self.prepare_seconds = prepare_seconds
+        self.start_during_prepare = start_during_prepare
+        self.idle_close = idle_close
         self.lock = threading.RLock()
         self.view = View()
         self.job = None
@@ -82,7 +84,7 @@ class InputController:
 
     def start(self):
         with self.lock:
-            if not self.closed and self.job and self.view.state=="prepared":
+            if not self.closed and self.job and (self.view.state=="prepared" or self.start_during_prepare and self.view.state=="preparing"):
                 self._view(state="starting")
                 self.job["capture"].set()
                 return True
@@ -201,7 +203,7 @@ class InputController:
                 deadline=time.monotonic()+self.prepare_seconds
                 with self.lock:
                     if job["cancel"].is_set():return
-                    self._view(state="prepared")
+                    if not job["capture"].is_set(): self._view(state="prepared")
                 while not job["cancel"].is_set():
                     self.prepare_guard()
                     if time.monotonic()>=deadline:return
@@ -278,7 +280,8 @@ class InputController:
             self.closed = True
             self.cancel()
             job = self.job
+        idle_done=self.idle_close() if self.idle_close else True
         if job:
             job["worker"].join(timeout)
-            return not job["worker"].is_alive()
-        return True
+            return not job["worker"].is_alive() and idle_done
+        return idle_done

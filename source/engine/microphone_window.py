@@ -8,28 +8,92 @@ from session import SpeechSession
 import verify_local_engine as h
 from runtime_memory import RuntimeMemoryGuard, RuntimeMemoryError
 
-def controller(sd,device,*,enable_refiner=False,source=None):
+WARM_IDLE_SECONDS=180
+
+class WarmRuntime:
+    """Exactly one idle finished adapter pair; never holds captured PCM."""
+    def __init__(self, guard, seconds=WARM_IDLE_SECONDS):
+        self.guard=guard;self.seconds=seconds;self.cv=threading.Condition();self.slot=None
+        self.closed=False;self.disposing=False
+    @property
+    def warm(self):return self.slot is not None
+    @staticmethod
+    def dispose(pair):
+        stream,native=pair
+        try:
+            if stream:stream.close()
+        finally:
+            if native:native.close(force=True)
+    def _dispose(self,pair):
+        try:self.dispose(pair)
+        finally:
+            with self.cv:self.disposing=False;self.cv.notify_all()
+    def take(self):
+        with self.cv:
+            while self.disposing:self.cv.wait(.1)
+            if self.closed:raise StartupCancelled()
+            slot,self.slot=self.slot,None
+            self.cv.notify_all()
+            return slot[0] if slot else None
+    def store(self,pair):
+        with self.cv:
+            if self.closed or self.slot or self.disposing:return False
+            try:self.guard()
+            except Exception:return False
+            slot=(pair,time.monotonic()+self.seconds);self.slot=slot
+        def monitor():
+            while True:
+                with self.cv:
+                    if self.slot is not slot:return
+                    try:self.guard();expired=time.monotonic()>=slot[1]
+                    except Exception:expired=True
+                    if not expired:self.cv.wait(.2);continue
+                    self.slot=None;self.disposing=True
+                self._dispose(pair);return
+        threading.Thread(target=monitor,daemon=True).start();return True
+    def close(self):
+        with self.cv:
+            self.closed=True;slot,self.slot=self.slot,None;self.cv.notify_all()
+            if slot:self.disposing=True
+            done=not self.disposing
+        if slot:threading.Thread(target=self._dispose,args=(slot[0],),daemon=True).start()
+        return done
+
+
+def controller(sd,device,*,enable_refiner=False,source=None,product_mode=None,warm_seconds=WARM_IDLE_SECONDS):
     """Both live mic and public replay use this exact session factory."""
     import base64,json,queue
     from session import checked_text
     # Explicit public replay/research keeps its original high resource limits.
     # Only a real, user-selected microphone uses the bounded product policy.
-    guard=RuntimeMemoryGuard(enable_refiner) if source is None else None
+    product=source is None if product_mode is None else product_mode
+    guard=RuntimeMemoryGuard(enable_refiner) if product else None
     start_guard=guard.start if guard else lambda:h.memory_floor(9 if enable_refiner else 8)
     run_guard=guard.running if guard else lambda:h.memory_floor(6.01)
     refiner_guard=guard.start_refiner if guard else lambda:h.memory_floor(9)
     refiner_ready_guard=guard.running if guard else lambda:h.memory_floor(9)
     low=[start_guard()]
+    pool=WarmRuntime(run_guard,warm_seconds) if product else None
     def factory(rid,cancel):
         if cancel.is_set():
             raise StartupCancelled()
         # The mature adapters explicitly acknowledge readiness. Resource checks
         # are enforced before starting them, while loading, and after readiness,
         # rather than an unconditional five-second sleep on each user gesture.
-        start_guard()
+        reused=pool.take() if pool else None
+        if reused and (reused[0].p is None or reused[0].p.poll() is not None):
+            pool.dispose(reused);reused=None
+        if reused:
+            try:run_guard()
+            except BaseException:
+                pool.dispose(reused);raise
+        else:start_guard()
         parent=ROOT/"data/workspace/_tmp"
         handles=[];done=threading.Event();halted=threading.Event();ready=threading.Event()
-        native=stream=None
+        native=stream=session=None
+        if reused:
+            stream,native=reused
+            handles.extend(x for x in reused if x is not None)
         def supervise():
             while not done.wait(.2):
                 abort_startup=cancel.is_set() and not ready.is_set()
@@ -55,20 +119,25 @@ def controller(sd,device,*,enable_refiner=False,source=None):
             def chunk(self,pcm):
                 try:run_guard()
                 except RuntimeMemoryError as exc:
-                    c.resource_failure(rid,str(exc));raise
+                    c.resource_failure(self.active_rid,str(exc));raise
                 return super().chunk(pcm)
         watch=threading.Thread(target=supervise,daemon=True);watch.start()
         def cleanup():
             done.set();watch.join(1)
-            try:
-                if stream:stream.close()
-            finally:
-                if native:native.close(force=True)
+            if pool and session is not None and session.state=="final" and not halted.is_set() and stream and stream.p is not None and stream.p.poll() is None:
+                if native and (native.p is None or native.p.poll() is not None):native.close(force=True);retained_native=None
+                else:retained_native=native
+                if pool.store((stream,retained_native)):return
+            WarmRuntime.dispose((stream,native))
         try:
             if cancel.is_set():raise StartupCancelled()
-            stream=Guarded();run_guard()
+            if stream is None:stream=Guarded()
+            stream.active_rid=rid
+            run_guard()
             if cancel.is_set():raise StartupCancelled()
-            if enable_refiner and not cancel.is_set():
+            if native and (native.p is None or native.p.poll() is not None):
+                native.close(force=True);native=None
+            if enable_refiner and native is None and not cancel.is_set():
                 try:
                     refiner_guard()
                     native=h.resident.Session(ROOT/"data/workspace/funasr-native-20261224",session_pcm=True)
@@ -113,8 +182,9 @@ def controller(sd,device,*,enable_refiner=False,source=None):
                     raise
                 finally:
                     writer.join(1)
-            return SpeechSession(rid,stream,refine if enable_refiner else None,
-                                 fallback_on_refiner_error=enable_refiner),cleanup
+            session=SpeechSession(rid,stream,refine if enable_refiner else None,
+                                  fallback_on_refiner_error=enable_refiner)
+            return session,cleanup
         except BaseException as exc:
             cleanup()
             for obj in handles:
@@ -123,7 +193,10 @@ def controller(sd,device,*,enable_refiner=False,source=None):
                 raise StartupCancelled() from exc
             raise
     c=InputController(factory,source if source is not None else Microphone(sd,device),
-                      live=True,cancel_aware=True,prepare_guard=run_guard)
+                      live=True,cancel_aware=True,prepare_guard=run_guard,
+                      prepare_seconds=warm_seconds if pool else 60,start_during_prepare=bool(pool),
+                      idle_close=pool.close if pool else None)
+    c.warm_runtime=pool
     c.monitor_low=low
     return c
 
@@ -151,6 +224,7 @@ def main():
             info.set("无法初始化录音组件，请检查设备后重试。");return
         frame.destroy()
         Window(root,selected_controller,live=True,dual=enabled)
+        root.after_idle(selected_controller.prepare)
     ttk.Button(frame,text="进入录入窗口",command=enter,state="normal" if options else "disabled").pack(anchor="w",pady=8)
     root.mainloop()
 if __name__=="__main__":main()

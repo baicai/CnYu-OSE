@@ -1,0 +1,155 @@
+{
+  "ose-warm-start-20261227": {
+    "scope": "real pinned local models/Tk, public PCM only, no physical microphone or clipboard",
+    "rows": [
+      {
+        "mode": "cold-start",
+        "source": "stream",
+        "click_to_capture_ms": 2133.98,
+        "prewarm_ms": null,
+        "fixture_sha256": "40d9795f338fe65596f77daf8dac2474231764ad2b8b4d708c03b544adf36680",
+        "final_edits": 0,
+        "finals": 1,
+        "final_source": "stream",
+        "retained": false,
+        "worker_pid": null,
+        "min_available_gib": 10.719100952148438
+      },
+      {
+        "mode": "prepared-first",
+        "source": "stream",
+        "click_to_capture_ms": 0.64,
+        "prewarm_ms": 2289.99,
+        "fixture_sha256": "40d9795f338fe65596f77daf8dac2474231764ad2b8b4d708c03b544adf36680",
+        "final_edits": 0,
+        "finals": 1,
+        "final_source": "stream",
+        "retained": true,
+        "worker_pid": 28112,
+        "min_available_gib": 10.606170654296875
+      },
+      {
+        "mode": "warm-reused",
+        "source": "stream",
+        "click_to_capture_ms": 4.36,
+        "prewarm_ms": 2289.99,
+        "fixture_sha256": "2a1a75f1a57c20dd89077ef2cefa2c0fd948414196a2c2d4732d8e0c35b7e93a",
+        "final_edits": 2,
+        "finals": 1,
+        "final_source": "stream",
+        "retained": true,
+        "worker_pid": 28112,
+        "min_available_gib": 10.558666229248047
+      }
+    ]
+  },
+  "ose-warm-start-dual-20261227": {
+    "scope": "real pinned local models/Tk, public PCM only, no physical microphone or clipboard",
+    "rows": [
+      {
+        "mode": "cold-start",
+        "source": "refiner",
+        "click_to_capture_ms": 16954.97,
+        "prewarm_ms": null,
+        "fixture_sha256": "40d9795f338fe65596f77daf8dac2474231764ad2b8b4d708c03b544adf36680",
+        "final_edits": 0,
+        "finals": 1,
+        "final_source": "refiner",
+        "retained": false,
+        "worker_pid": null,
+        "min_available_gib": 9.531364440917969
+      },
+      {
+        "mode": "prepared-first",
+        "source": "refiner",
+        "click_to_capture_ms": 0.31,
+        "prewarm_ms": 4250.62,
+        "fixture_sha256": "40d9795f338fe65596f77daf8dac2474231764ad2b8b4d708c03b544adf36680",
+        "final_edits": 0,
+        "finals": 1,
+        "final_source": "refiner",
+        "retained": true,
+        "worker_pid": 9648,
+        "min_available_gib": 9.553058624267578
+      },
+      {
+        "mode": "warm-reused",
+        "source": "refiner",
+        "click_to_capture_ms": 1.53,
+        "prewarm_ms": 4250.62,
+        "fixture_sha256": "2a1a75f1a57c20dd89077ef2cefa2c0fd948414196a2c2d4732d8e0c35b7e93a",
+        "final_edits": 2,
+        "finals": 1,
+        "final_source": "refiner",
+        "retained": true,
+        "worker_pid": 9648,
+        "min_available_gib": 9.553058624267578
+      }
+    ]
+  },
+  "ose-warm-equivalence-dual-20261227": {
+    "scope": "real pinned local models/Tk, public PCM only, no physical microphone or clipboard",
+    "rows": [
+      {
+        "text_sha256": "f94742b7a0e4d233e1969fc6be7b3d644f68c99754ebdc7ce6376ac92bf09609",
+        "mode": "cold-start",
+        "source": "refiner",
+        "click_to_capture_ms": 3834.79,
+        "prewarm_ms": null,
+        "fixture_sha256": "40d9795f338fe65596f77daf8dac2474231764ad2b8b4d708c03b544adf36680",
+        "final_edits": 0,
+        "finals": 1,
+        "final_source": "refiner",
+        "retained": false,
+        "worker_pid": null,
+        "refiner_pid": null,
+        "min_available_gib": 9.680877685546875
+      },
+      {
+        "text_sha256": "cbcaa0cb09d2eaf645cd460a1a12a9b7da9ac8030dd9dfd8e668f6bd6a32770f",
+        "mode": "cold-start",
+        "source": "refiner",
+        "click_to_capture_ms": 12200.24,
+        "prewarm_ms": null,
+        "fixture_sha256": "2a1a75f1a57c20dd89077ef2cefa2c0fd948414196a2c2d4732d8e0c35b7e93a",
+        "final_edits": 2,
+        "finals": 1,
+        "final_source": "refiner",
+        "retained": false,
+        "worker_pid": null,
+        "refiner_pid": null,
+        "min_available_gib": 9.680877685546875
+      },
+      {
+        "text_sha256": "f94742b7a0e4d233e1969fc6be7b3d644f68c99754ebdc7ce6376ac92bf09609",
+        "mode": "prepared-first",
+        "source": "refiner",
+        "click_to_capture_ms": 0.55,
+        "prewarm_ms": 11494.8,
+        "fixture_sha256": "40d9795f338fe65596f77daf8dac2474231764ad2b8b4d708c03b544adf36680",
+        "final_edits": 0,
+        "finals": 1,
+        "final_source": "refiner",
+        "retained": true,
+        "worker_pid": 22988,
+        "refiner_pid": 13248,
+        "min_available_gib": 9.972511291503906
+      },
+      {
+        "text_sha256": "cbcaa0cb09d2eaf645cd460a1a12a9b7da9ac8030dd9dfd8e668f6bd6a32770f",
+        "mode": "warm-reused",
+        "source": "refiner",
+        "click_to_capture_ms": 3.36,
+        "prewarm_ms": 11494.8,
+        "fixture_sha256": "2a1a75f1a57c20dd89077ef2cefa2c0fd948414196a2c2d4732d8e0c35b7e93a",
+        "final_edits": 2,
+        "finals": 1,
+        "final_source": "refiner",
+        "retained": true,
+        "worker_pid": 22988,
+        "refiner_pid": 13248,
+        "min_available_gib": 9.957965850830078
+      }
+    ]
+  }
+}
