@@ -1,0 +1,47 @@
+{
+  "scope": "actual Tk, original pinned local model, same public PCM only, no physical device/key or clipboard, research resource floor9GiB and running floor6.01GiB",
+  "results": [
+    {
+      "mode": "baseline",
+      "fixture_sha256": "40d9795f338fe65596f77daf8dac2474231764ad2b8b4d708c03b544adf36680",
+      "first_early_release_capture_count": 0,
+      "first_early_release_final_count": 0,
+      "second_click_to_source_ms": 1581.8726999859791,
+      "factory_invocations": 2,
+      "same_initial_job": false,
+      "ready_worker_count": 1,
+      "finals": 1,
+      "final_digest": "f94742b7a0e4d233e1969fc6be7b3d644f68c99754ebdc7ce6376ac92bf09609",
+      "final_edits": 0,
+      "memory_start_physical_commit_gib": [
+        10.909591674804688,
+        10.769115447998047
+      ],
+      "memory_min_physical_commit_gib": [
+        10.430709838867188,
+        10.159210205078125
+      ]
+    },
+    {
+      "mode": "candidate",
+      "fixture_sha256": "40d9795f338fe65596f77daf8dac2474231764ad2b8b4d708c03b544adf36680",
+      "first_early_release_capture_count": 0,
+      "first_early_release_final_count": 0,
+      "second_click_to_source_ms": 0.44720000005327165,
+      "factory_invocations": 1,
+      "same_initial_job": true,
+      "ready_worker_count": 1,
+      "finals": 1,
+      "final_digest": "f94742b7a0e4d233e1969fc6be7b3d644f68c99754ebdc7ce6376ac92bf09609",
+      "final_edits": 0,
+      "memory_start_physical_commit_gib": [
+        10.818470001220703,
+        10.66571044921875
+      ],
+      "memory_min_physical_commit_gib": [
+        10.54129409790039,
+        10.363868713378906
+      ]
+    }
+  ]
+}

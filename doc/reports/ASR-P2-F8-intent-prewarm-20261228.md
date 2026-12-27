@@ -15,3 +15,16 @@
 运行：dot-source `source/tools/Use-OSEStorage.ps1`；在原唯一 D 项目中创建专用 `data/workspace/_tmp/f8-release-prewarm-20261228`，再 `python -B source/engine/verify_f8_withdrawn_warm.py <该目录精确路径>`。原有模型路径、PCM、无真实设备/键盘/剪贴板权限，真实用户需重开本地体验窗后可以验收，当前仍待。
 
 2026-12-28 02:09 CST: admission 11.60GiB physical / 10.33GiB commit. Actual baseline with pinned local model/public PCM/Tk reached every business assertion (early release captured no input; later explicit recording produced one final), but the fixture incorrectly treated asynchronous `WarmRuntime.close()` as synchronous and exited before persisting timing evidence. Candidate arm did not start. The fixture now waits bounded 30 seconds for real model disposal and asserts idle slot/disposal gone, without weakening business or resource criteria. No comparative latency claim or repeat model load this window.
+
+2026-12-28 03:20 CST: actual paired local model run PASS (`0f6fc5e85ef41c022c2ae71ffaad049e2cfb8868`; old fixed source `956b6bb099ee03f8086016a670aa207a2b8e475c`). One baseline and one candidate arm, same pinned Zipformer and public PCM SHA `40d9795f338fe65596f77daf8dac2474231764ad2b8b4d708c03b544adf36680`.
+
+| Actual Tk F8 fixture, same PCM | old | fixed |
+|---|---:|---:|
+| Early release capture/final count | 0/0 | 0/0 |
+| Second explicit F8 click to PCM acquisition source (ms) | 1581.8727 | 0.4472 |
+| Factory invocations | 2 | 1 |
+| Used original initial job | no | yes |
+| Final count / text edit count | 1/0 | 1/0 |
+| Minimum physical / commit GiB | 10.43 / 10.16 | 10.54 / 10.36 |
+
+Both final digests exactly `f94742b7a0e4d233e1969fc6be7b3d644f68c99754ebdc7ce6376ac92bf09609`, both arm stderr empty, actual asynchronous model disposal completed. Evidence `doc/evidence/f8-intent-prewarm-actual-20261228.json` SHA256 `37ac99570963c08aa47cd7f54c32ae5835f7ad4a6b0796583b48c2fd282ebe09`. These are single paired source-call delays after the candidate has warmed; not physical microphone capture latency, first text latency, overall ASR latency or a percentile/general population estimate. No physical mic, physical key or clipboard access; no model download. Real user microphone acceptance remains outstanding.
