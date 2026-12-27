@@ -28,4 +28,4 @@
 | Minimum physical / commit GiB | 10.43 / 10.16 | 10.54 / 10.36 |
 
 Both final digests exactly `f94742b7a0e4d233e1969fc6be7b3d644f68c99754ebdc7ce6376ac92bf09609`, both arm stderr empty, actual asynchronous model disposal completed. Evidence `doc/evidence/f8-intent-prewarm-actual-20261228.json` SHA256 `37ac99570963c08aa47cd7f54c32ae5835f7ad4a6b0796583b48c2fd282ebe09`. These are single paired source-call delays after the candidate has warmed; not physical microphone capture latency, first text latency, overall ASR latency or a percentile/general population estimate. No physical mic, physical key or clipboard access; no model download. Real user microphone acceptance remains outstanding.
-Git normalizes raw Windows CRLF evidence to LF; Git blob SHA256 7962f12f310a6b112730c98f4168a62213bc4995e7824e366f3aaa058b8cfc0 (same JSON values, raw file digest above).
+Git normalizes raw Windows CRLF evidence to LF; Git blob SHA256 b7962f12f310a6b112730c98f4168a62213bc4995e7824e366f3aaa058b8cfc0 (same JSON values, raw file digest above).
