@@ -100,7 +100,7 @@ class Window:
         ttk.Label(body,text="离线语音录入",font=("Microsoft YaHei UI",16)).pack(anchor="w")
         ttk.Label(body,text=("仅本机麦克风 · 流式+整句校正 · 不保存录音" if dual else "仅本机麦克风 · 流式识别单遍 · 不保存录音") if live else "公开样本回放 · 不使用麦克风或快捷键 · 仅手动复制结果").pack(anchor="w",pady=(4,14))
         self.status=tk.StringVar(value="等待开始")
-        ttk.Label(body,textvariable=self.status).pack(anchor="w")
+        ttk.Label(body,textvariable=self.status,wraplength=590).pack(anchor="w")
         if live:
             self.level=tk.IntVar(value=0)
             self.level_notice=tk.StringVar(value="录音电平：未开始")
@@ -195,6 +195,8 @@ class Window:
                 labels["final"]="最终结果（校正未完成，保留流式结果）"
             if v.state in ("cancelling","finishing") and v.error=="capture release pending":
                 labels[v.state]="录音设备仍在释放，请等待（不会重新录音）"
+            if self.live and v.state=="error" and (v.error.startswith(("启动识别内存不足", "识别运行内存不足", "启动整句校正内存不足", "无法读取系统内存状态"))):
+                labels["error"]=v.error+" 释放内存后重试。"
             self.status.set(labels[v.state])
             self.text.configure(state="normal");self.text.delete("1.0","end")
             self.text.insert("1.0",v.text);self.text.configure(state="disabled")

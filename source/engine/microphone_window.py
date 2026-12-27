@@ -6,20 +6,27 @@ from input_window import Window, ROOT, SAMPLES
 from microphone import devices, Microphone
 from session import SpeechSession
 import verify_local_engine as h
+from runtime_memory import RuntimeMemoryGuard, RuntimeMemoryError
 
 def controller(sd,device,*,enable_refiner=False,source=None):
     """Both live mic and public replay use this exact session factory."""
     import base64,json,queue
     from session import checked_text
-    low=[h.memory_floor(9 if enable_refiner else 8)]
+    # Explicit public replay/research keeps its original high resource limits.
+    # Only a real, user-selected microphone uses the bounded product policy.
+    guard=RuntimeMemoryGuard(enable_refiner) if source is None else None
+    start_guard=guard.start if guard else lambda:h.memory_floor(9 if enable_refiner else 8)
+    run_guard=guard.running if guard else lambda:h.memory_floor(6.01)
+    refiner_guard=guard.start_refiner if guard else lambda:h.memory_floor(9)
+    refiner_ready_guard=guard.running if guard else lambda:h.memory_floor(9)
+    low=[start_guard()]
     def factory(rid,cancel):
-        floor=9 if enable_refiner else 8
         if cancel.is_set():
             raise StartupCancelled()
         # The mature adapters explicitly acknowledge readiness. Resource checks
         # are enforced before starting them, while loading, and after readiness,
         # rather than an unconditional five-second sleep on each user gesture.
-        h.memory_floor(floor)
+        start_guard()
         parent=ROOT/"data/workspace/_tmp"
         handles=[];done=threading.Event();halted=threading.Event();ready=threading.Event()
         native=stream=None
@@ -27,9 +34,11 @@ def controller(sd,device,*,enable_refiner=False,source=None):
             while not done.wait(.2):
                 abort_startup=cancel.is_set() and not ready.is_set()
                 try:
-                    available=h.memory_floor(0);low[0]=min(low[0],available)
-                    if available>=6.01 and not abort_startup:continue
-                    if available<6.01:halted.set();cancel.set()
+                    available=run_guard() if guard else h.memory_floor(0);low[0]=min(low[0],available)
+                    if (guard or available>=6.01) and not abort_startup:continue
+                    if not guard and available<6.01:halted.set();cancel.set()
+                except RuntimeMemoryError as exc:
+                    halted.set();c.resource_failure(rid,str(exc));cancel.set()
                 except Exception:halted.set();cancel.set()
                 for obj in list(handles):
                     try:
@@ -44,7 +53,9 @@ def controller(sd,device,*,enable_refiner=False,source=None):
             def __init__(self):
                 handles.append(self);super().__init__(SAMPLES/"zipformer-98590b7",parent)
             def chunk(self,pcm):
-                h.memory_floor(6.01)
+                try:run_guard()
+                except RuntimeMemoryError as exc:
+                    c.resource_failure(rid,str(exc));raise
                 return super().chunk(pcm)
         watch=threading.Thread(target=supervise,daemon=True);watch.start()
         def cleanup():
@@ -55,13 +66,13 @@ def controller(sd,device,*,enable_refiner=False,source=None):
                 if native:native.close(force=True)
         try:
             if cancel.is_set():raise StartupCancelled()
-            stream=Guarded();h.memory_floor(6.01)
+            stream=Guarded();run_guard()
             if cancel.is_set():raise StartupCancelled()
             if enable_refiner and not cancel.is_set():
                 try:
-                    h.memory_floor(9)
+                    refiner_guard()
                     native=h.resident.Session(ROOT/"data/workspace/funasr-native-20261224",session_pcm=True)
-                    handles.append(native);native.start();h.memory_floor(9)
+                    handles.append(native);native.start();refiner_ready_guard()
                 except Exception:
                     if native:native.close(force=True)
                     native=None
@@ -112,7 +123,7 @@ def controller(sd,device,*,enable_refiner=False,source=None):
                 raise StartupCancelled() from exc
             raise
     c=InputController(factory,source if source is not None else Microphone(sd,device),
-                      live=True,cancel_aware=True,prepare_guard=lambda:h.memory_floor(6.01))
+                      live=True,cancel_aware=True,prepare_guard=run_guard)
     c.monitor_low=low
     return c
 
@@ -127,15 +138,19 @@ def main():
     use_refiner=tk.BooleanVar(value=False)
     ttk.Checkbutton(frame,text="启用整句校正（需要更多内存）",variable=use_refiner).pack(anchor="w")
     info=tk.StringVar(value="选择设备后进入录入窗口，再点击开始。" if options else "未找到支持 16kHz 单声道的录音设备。")
-    ttk.Label(frame,textvariable=info).pack(anchor="w")
+    ttk.Label(frame,textvariable=info,wraplength=520).pack(anchor="w")
     def enter():
         selected=choice.current()
         if selected<0:return
-        try:h.memory_floor(9 if use_refiner.get() else 8)
-        except Exception:info.set("当前内存不足，未打开麦克风。");return
         enabled=use_refiner.get()
+        try:
+            selected_controller=controller(sd,options[selected][0],enable_refiner=enabled)
+        except RuntimeMemoryError as exc:
+            info.set(str(exc));return
+        except Exception:
+            info.set("无法初始化录音组件，请检查设备后重试。");return
         frame.destroy()
-        Window(root,controller(sd,options[selected][0],enable_refiner=enabled),live=True,dual=enabled)
+        Window(root,selected_controller,live=True,dual=enabled)
     ttk.Button(frame,text="进入录入窗口",command=enter,state="normal" if options else "disabled").pack(anchor="w",pady=8)
     root.mainloop()
 if __name__=="__main__":main()

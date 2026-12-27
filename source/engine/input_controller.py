@@ -11,6 +11,7 @@ import time
 import threading
 import uuid
 from session import MAX_CHUNK, MAX_BYTES
+from runtime_memory import RuntimeMemoryError
 
 @dataclass(frozen=True)
 class View:
@@ -45,6 +46,13 @@ class InputController:
         self.view = View()
         self.job = None
         self.closed = False
+
+    def resource_failure(self, rid, message):
+        """A trusted local memory guard can terminate only its own active job."""
+        with self.lock:
+            if self.job and rid==self.job["id"] and self.view.state not in ("final","error","cancelled"):
+                self.job["fault"] = message
+                self.job["cancel"].set()
 
     def snapshot(self):
         with self.lock:
@@ -227,6 +235,8 @@ class InputController:
                 if not job["cancel"].is_set():
                     job["fault"] = "recognition failed"
                     job["cancel"].set()
+        except RuntimeMemoryError as exc:
+            self.resource_failure(job["id"],str(exc))
         except Exception:
             with self.lock:
                 job["fault"] = job["fault"] or "recognition failed"
