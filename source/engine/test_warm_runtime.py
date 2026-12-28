@@ -41,9 +41,11 @@ class Tests(unittest.TestCase):
             def guard():
                 if low.is_set():raise RuntimeError('pressure')
             class Stream:
-                def close(self):closed.append(1)
+                def __init__(self):self.p=Process()
+                def close(self):self.p.dead=True;closed.append(1)
             class Native:
-                def close(self,force=False):self.force=force;closed.append(2)
+                def __init__(self):self.p=Process()
+                def close(self,force=False):self.p.dead=True;self.force=force;closed.append(2)
             pool=WarmRuntime(guard,.1 if case=='expiry' else 180)
             pair=(Stream(),Native());self.assertTrue(pool.store(pair));self.assertTrue(pool.warm)
             if case=='take':

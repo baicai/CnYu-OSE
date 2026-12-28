@@ -15,8 +15,19 @@ class WarmRuntime:
     def __init__(self, guard, seconds=WARM_IDLE_SECONDS):
         self.guard=guard;self.seconds=seconds;self.cv=threading.Condition();self.slot=None
         self.closed=False;self.disposing=False
+    @staticmethod
+    def _alive(adapter):
+        try:return adapter is not None and adapter.p is not None and adapter.p.poll() is None
+        except Exception:return False
+    def readiness(self,refiner_required=False):
+        with self.cv:
+            if self.closed or self.slot is None or not self._alive(self.slot[0][0]):
+                return "cold"
+            if refiner_required and not self._alive(self.slot[0][1]):
+                return "stream-only"
+            return "ready"
     @property
-    def warm(self):return self.slot is not None
+    def warm(self):return self.readiness()=="ready"
     @staticmethod
     def dispose(pair):
         stream,native=pair
@@ -37,7 +48,7 @@ class WarmRuntime:
             return slot[0] if slot else None
     def store(self,pair):
         with self.cv:
-            if self.closed or self.slot or self.disposing:return False
+            if self.closed or self.slot or self.disposing or not self._alive(pair[0]):return False
             try:self.guard()
             except Exception:return False
             slot=(pair,time.monotonic()+self.seconds);self.slot=slot
@@ -45,7 +56,7 @@ class WarmRuntime:
             while True:
                 with self.cv:
                     if self.slot is not slot:return
-                    try:self.guard();expired=time.monotonic()>=slot[1]
+                    try:self.guard();expired=time.monotonic()>=slot[1] or not self._alive(pair[0])
                     except Exception:expired=True
                     if not expired:self.cv.wait(.2);continue
                     self.slot=None;self.disposing=True

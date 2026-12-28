@@ -218,7 +218,14 @@ class Window:
         if self.warm_notice is not None:
             pool=getattr(self.controller,"warm_runtime",None)
             if pool:
-                self.warm_notice.set("模型已驻留，可快速开始；空闲3分钟或内存不足自动释放。" if pool.warm else "准备模型不采集麦克风；点击开始或按住 F8 才开始录音。")
+                readiness=pool.readiness(self.dual)
+                if readiness=="ready":
+                    notice="模型已驻留，可快速开始；空闲3分钟或内存不足自动释放。"
+                elif readiness=="stream-only":
+                    notice="流式模型仍在；校正模型需重新准备，下次开始时将尝试加载。"
+                else:
+                    notice="准备模型不采集麦克风；点击开始或按住 F8 才开始录音。"
+                self.warm_notice.set(notice)
             else:self.warm_notice.set("手动准备模型，不采集麦克风；60秒内开始录入。")
         if self.live:
             meter=self.controller.input_level()

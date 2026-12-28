@@ -157,3 +157,11 @@ explicit retry runs normally; no false result/copy, cancellation and release
 ownership unchanged. 49/49 across 13 isolated unit-test processes. No real
 mic or model (memory gate not met); see
 [report](doc/reports/ASR-P0-No-audio-feedback-20261228.md).
+
+### 2026-12-28 idle model readiness
+Actual Tk previously claimed dead idle adapters were fully warm. Idle monitor
+now disposes a dead stream pair, and dual-mode status distinguishes a live
+stream from an unavailable refiner. No automatic reload/capture, resource
+limits and healthy reuse unchanged. 50/50 tests across 14 independent
+processes, three controlled lifecycle subcases; no actual model or mic.
+[Report](doc/reports/ASR-P0-Idle-runtime-readiness-20261228.md).
