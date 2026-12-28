@@ -149,3 +149,11 @@ Actual pinned CPU WeNet AISHELL2 INT8 49.88MB with Sherpa 2.0.1, default16/4 vs 
 
 ### 2026-12-28 F8 early release prewarm intent (candidate)
 Original local Tk red: early F8 release cancelled the loading worker. New product controller atomically withdraws only capture intent, preserves bounded prewarm, starts no microphone until new explicit F8/Start; explicit Cancel/focus/close/memory still releases. Actual Tk and existing 48 unit regressions PASS, exact old-state red. Pinned real model/PCM comparison script prepared but **not run** (commit memory below guard); no measured speed or physical device acceptance claim. [Report](doc/reports/ASR-P2-F8-intent-prewarm-20261228.md).
+
+### 2026-12-28 no-audio capture feedback
+Actual Tk button/F8 zero-frame stop previously gave generic recognition failure.
+Now reports no audio, retains the device hint, skips final inference, and
+explicit retry runs normally; no false result/copy, cancellation and release
+ownership unchanged. 49/49 across 13 isolated unit-test processes. No real
+mic or model (memory gate not met); see
+[report](doc/reports/ASR-P0-No-audio-feedback-20261228.md).

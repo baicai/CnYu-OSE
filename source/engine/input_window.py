@@ -209,6 +209,8 @@ class Window:
                 labels[v.state]="录音设备仍在释放，请等待（不会重新录音）"
             if self.live and v.state=="error" and (v.error.startswith(("启动识别内存不足", "识别运行内存不足", "启动整句校正内存不足", "无法读取系统内存状态"))):
                 labels["error"]=v.error+" 释放内存后重试。"
+            if self.live and v.state=="error" and v.error=="capture no audio":
+                labels["error"]="未收到音频，未生成识别结果；请检查麦克风或等待有输入后重试。"
             self.status.set(labels[v.state])
             self.text.configure(state="normal");self.text.delete("1.0","end")
             self.text.insert("1.0",v.text);self.text.configure(state="disabled")
@@ -228,7 +230,8 @@ class Window:
                 "quiet":"录音电平：输入很低，请检查麦克风或靠近说话",
                 "no-frames":"录音电平：未收到音频，请检查录音设备",
             }
-            self.level_notice.set("录音设备异常，请检查设备后重试" if v.state=="error" and v.error.startswith("capture") else messages[meter.state])
+            self.level_notice.set(messages["no-frames"] if v.state=="error" and v.error=="capture no audio" else
+                                  "录音设备异常，请检查设备后重试" if v.state=="error" and v.error.startswith("capture") else messages[meter.state])
         busy=self.controller.job and self.controller.job["worker"].is_alive()
         self.start.configure(state="disabled" if (busy and v.state!="prepared" and not (v.state=="preparing" and self.controller.start_during_prepare)) or self.closing else "normal")
         if self.prepare is not None:self.prepare.configure(state="disabled" if busy or self.closing else "normal")

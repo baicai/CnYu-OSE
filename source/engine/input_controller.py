@@ -254,6 +254,10 @@ class InputController:
                 except queue.Empty:
                     if job["stop"].is_set() and job["source_done"].is_set():
                         with self.lock:
+                            if job["cancel"].is_set():break
+                            if self.live and not job["bytes"]:
+                                job["fault"]="capture no audio"
+                                break
                             if self.view.error=="capture release pending":self._view(error="")
                         for e in session.finish(lambda e: self._event(job,e)):
                             self._event(job,e)
