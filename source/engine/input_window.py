@@ -240,6 +240,14 @@ class Window:
             self.level_notice.set(messages["no-frames"] if v.state=="error" and v.error=="capture no audio" else
                                   "录音设备异常，请检查设备后重试" if v.state=="error" and v.error.startswith("capture") else messages[meter.state])
         busy=self.controller.job and self.controller.job["worker"].is_alive()
+        # A final event is visible before the worker finishes closing or
+        # retaining its resources. Explain why the controls are still disabled,
+        # without resetting the rendered result or overriding the fallback.
+        if v.state=="final":
+            final_label=("最终结果（校正未完成，保留流式结果）"
+                         if v.final_source=="stream-fallback" else "最终结果")
+            label=final_label+"，正在释放本次录入资源，请稍候。" if busy else final_label
+            if self.status.get()!=label:self.status.set(label)
         self.start.configure(state="disabled" if (busy and v.state!="prepared" and not (v.state=="preparing" and self.controller.start_during_prepare)) or self.closing else "normal")
         if self.prepare is not None:self.prepare.configure(state="disabled" if busy or self.closing else "normal")
         self.stop.configure(state="normal" if (v.state=="ready-to-stop" or self.live and v.state=="recording") and not self.closing else "disabled")

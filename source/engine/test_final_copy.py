@@ -17,6 +17,30 @@ def prohibit_clipboard(root):
     return calls
 
 class Tests(unittest.TestCase):
+    def test_complete_result_visible_while_cleanup_is_pending(self):
+        entered=threading.Event();release=threading.Event();copied=[]
+        def cleanup():
+            entered.set();release.wait(5)
+        c=InputController(lambda rid:(SpeechSession(rid,Dummy(),lambda *a:"fixture result"),cleanup),
+                          lambda rid,cb,cancel:cb(rid,b"ab"))
+        root=tk.Tk();root.withdraw();calls=prohibit_clipboard(root)
+        w=Window(root,c,copy_sink=copied.append)
+        try:
+            self.assertTrue(c.start());wait(lambda:c.snapshot().state=="ready-to-stop",root,timeout=2)
+            self.assertTrue(c.stop());wait(entered.is_set,root,timeout=2)
+            wait(lambda:w.last==c.snapshot(),root,timeout=2)
+            self.assertEqual(w.text.get("1.0","end-1c"),"fixture result")
+            self.assertIn("\u6b63\u5728\u91ca\u653e",w.status.get())
+            self.assertEqual(str(w.start.cget("state")),"disabled")
+            self.assertEqual(str(w.copy.cget("state")),"disabled")
+            self.assertFalse(w.copy_result());self.assertFalse(c.start())
+            release.set();wait(lambda:str(w.copy.cget("state"))=="normal",root,timeout=2)
+            self.assertEqual(w.status.get(),"\u6700\u7ec8\u7ed3\u679c")
+            self.assertTrue(w.copy_result());self.assertEqual(copied,["fixture result"])
+            self.assertEqual(calls,[])
+        finally:
+            release.set();c.close(10);root.destroy()
+
     def test_final_only_copy_and_failure_recovery(self):
         seen=[];fails=[True]
         def sink(text):
